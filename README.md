@@ -49,7 +49,7 @@ Run the tests with `python -m pytest backend`.
 | `data/careers.json` | 1,610 majors and their careers | NCES and BLS crosswalk; O*NET 31.1 Database (CC BY 4.0) |
 | `data/catalog.json` | 61 exams, activities, quiz | College Board 2026 scores. Which classes fit a major, how heavy they are and the activity list are our own advice |
 
-**To double-check a rule:** open its link, compare it, then add a line to `data/verified.txt` and run `python collector/build_credit.py`. The builder needs the saved college pages in `data/raw`, which aren't in the repo.
+**To double-check a rule:** run `python collector/check_rules.py uva` (or another college). It shows one rule at a time next to the official page. Then run `python collector/build_credit.py`. The builder needs the saved college pages in `data/raw`, which aren't in the repo.
 
 ## Money and privacy
 

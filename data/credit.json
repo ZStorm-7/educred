@@ -824,7 +824,7 @@
      },
      "kind": "credit",
      "credits": 3.0,
-     "note": "",
+     "note": "With a 4 on Physics 1 and 2, you can ask to change both to PHYS 2010 and 2020.",
      "school": "arts",
      "once": "",
      "courses": [
@@ -844,7 +844,7 @@
      },
      "kind": "credit",
      "credits": 3.0,
-     "note": "",
+     "note": "With a 4 on Physics 1 and 2, you can ask to change both to PHYS 2010 and 2020.",
      "school": "arts",
      "once": "",
      "courses": [
@@ -1012,8 +1012,8 @@
      },
      "kind": "credit",
      "credits": 3.0,
-     "note": "",
-     "school": "",
+     "note": "The page lists this for the College of Arts & Sciences.",
+     "school": "arts",
      "once": "",
      "courses": [
       {
@@ -1032,8 +1032,8 @@
      },
      "kind": "credit",
      "credits": 4.0,
-     "note": "",
-     "school": "",
+     "note": "The page lists this for the College of Arts & Sciences.",
+     "school": "arts",
      "once": "",
      "courses": [
       {

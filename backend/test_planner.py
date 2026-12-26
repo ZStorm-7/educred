@@ -217,3 +217,8 @@ def test_florida_stops_at_45_and_gives_every_public_university_the_same():
 def test_most_counts_exams_already_taken():
     s = student(taken={"hug": 4, "bio": 4}, most=5)
     assert len(p.solve(s)[0]) == 3
+
+
+def test_uva_statistics_is_not_for_engineering():
+    assert credits("uva", {"stats": 5}, "life") == 4
+    assert credits("uva", {"stats": 5}, "engineering") == 0

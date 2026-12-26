@@ -15,6 +15,8 @@ import json
 import re
 from pathlib import Path
 
+from check_rules import confirmed, row_id, says
+
 CHECKED = "2026-12-26"
 
 COLLEGES = {
@@ -63,8 +65,8 @@ calcab | 5 | APMA 1090 | 3 | Engineering students only. | engineering
 calcbc | 4 | APMA 1090 | 3 | Engineering students only. | engineering
 calcbc | 5 | APMA 1090, APMA 1110 | 7 | Engineering students only. | engineering
 music | 4 | ~MUSI 2000T | 3
-phys1 | 4 | ~PHYS 1000T | 3 | | arts
-phys2 | 4 | ~PHYS 1000T | 3 | | arts
+phys1 | 4 | ~PHYS 1000T | 3 | With a 4 on Physics 1 and 2, you can ask to change both to PHYS 2010 and 2020. | arts
+phys2 | 4 | ~PHYS 1000T | 3 | With a 4 on Physics 1 and 2, you can ask to change both to PHYS 2010 and 2020. | arts
 phys1 | 4 | PHYS 1429 | 1 | Engineering students only. | engineering
 phys2 | 4 | PHYS 2419 | 1 | Engineering students only. | engineering
 physcm | 4 | PHYS 1425 | 3
@@ -72,8 +74,8 @@ physcem | 4 | PHYS 2415 | 3
 psych | 3 | PSYC 1010 | 3
 spanlang | 4 | SPAN 2010, SPAN 2020 | 6
 spanlit | 4 | SPAN 2010, SPAN 2020 | 6
-stats | 4 | STAT 1120 | 3
-stats | 5 | STAT 2120 | 4
+stats | 4 | STAT 1120 | 3 | The page lists this for the College of Arts & Sciences. | arts
+stats | 5 | STAT 2120 | 4 | The page lists this for the College of Arts & Sciences. | arts
 ib_art | 7 | ~ARTS 1000T | 3
 ib_bio | 6 | BIOL 2100, BIOL 2200 | 8
 ib_bus | 6 | COMM 1800 | 3
@@ -1042,11 +1044,7 @@ def parse(line):
 
 def main():
     ids = {c["name"]: c["id"] for c in json.loads(Path("data/colleges.json").read_text())["colleges"]}
-    checked_by_hand = {}
-    for line in Path("data/verified.txt").read_text().splitlines():
-        if line.strip() and not line.startswith("#"):
-            row, _, day = [p.strip() for p in line.split("|")]
-            checked_by_hand[tuple(row.split())] = day
+    checked_by_hand = confirmed()
     out, missing = [], []
     for key, c in COLLEGES.items():
         text = Path("data/raw", c["raw"]).read_text()
@@ -1061,9 +1059,10 @@ def main():
             is_ib = any(e.startswith("ib_") for e in r["exams"])
             r["source_url"] = c["ap"] if (not is_ib or c["ib"] == "same") else c["ib"]
             r["policy_year"] = c["year"]
-            # A person has to compare the row with the live page before this turns true
-            scores = "+".join(str(s) for s in r["exams"].values())
-            day = checked_by_hand.get((key, "+".join(r["exams"]), scores))
+            # A person has to compare the row with the live page before this turns true.
+            # If the rule was changed after that, it needs checking again.
+            text_then, day = checked_by_hand.get(row_id(key, r), ("", ""))
+            day = day if text_then == says(r) else ""
             r["verified"] = bool(day)
             r["checked_on"] = day or CHECKED
         for i, (name, short) in enumerate(c.get("names") or [(c["name"], c["short"])]):

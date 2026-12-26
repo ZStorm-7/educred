@@ -1,3 +1,2 @@
-# Rows a person compared with the live college page. One per line:
-# college exam score | who checked | date
-# Example:  uva calcbc 4 | your first name | 2026-12-27
+# Rules a person compared with the college page. collector/check_rules.py adds these.
+# rule | what it said | who checked | date
