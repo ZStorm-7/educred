@@ -1,0 +1,56 @@
+import { useEffect, useRef } from "react";
+
+export const Logo = () => (
+  <a className="logo" href="#/home"><img src="/favicon.svg" alt="" width="28" height="28" />Educred</a>
+);
+
+export const Waiting = ({ text = "Working on it" }) => <p className="waiting" role="status">{text}…</p>;
+
+export const Failed = ({ onRetry }) => (
+  <div className="empty" role="alert">
+    <h2>We couldn't reach the server</h2>
+    <p>Your answers are safe. Check your internet connection, then try again.</p>
+    <button type="button" className="btn" onClick={onRetry}>Try again</button>
+  </div>
+);
+
+// Each school subject keeps one color on every screen
+const COLORS = {
+  "Math & computing": "sky", Science: "mint", English: "pink", "History & social science": "butter",
+  Arts: "peach", "World languages": "lime", Capstone: "stone",
+};
+export const color = (subject) => `c-${COLORS[subject] ?? "stone"}`;
+
+export const FIT = { core: "Part of your major", helpful: "Helps your major", other: "Extra credit" };
+
+export function Sheet({ title, onClose, children }) {
+  const box = useRef(null);
+  useEffect(() => {
+    const dialog = box.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+  return (
+    <dialog ref={box} className="sheet" aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onClick={(e) => e.target === box.current && onClose()}>
+      <div className="sheet-body">
+        <button type="button" className="close" onClick={onClose} aria-label="Close">×</button>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+
+export function Choices({ label, value, options, onChange }) {
+  return (
+    <div className="toggle" role="group" aria-label={label}>
+      {options.map(([id, text]) => (
+        <button key={String(id)} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>{text}</button>
+      ))}
+    </div>
+  );
+}
+
+export const Out = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noreferrer">{children}<span className="sr"> (opens in a new tab)</span></a>
+);

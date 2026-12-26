@@ -1,0 +1,2030 @@
+{
+ "checked_on": "2026-12-26",
+ "score_year": 2026,
+ "scores_url": "https://apstudents.collegeboard.org/about-ap-scores/score-distributions",
+ "exams": [
+  {
+   "id": "afam",
+   "name": "African American Studies",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 10,
+   "load": 2,
+   "about": "African American history, culture and politics, using original sources.",
+   "passed": 77.0,
+   "four_up": 51.1,
+   "five": 20.5
+  },
+  {
+   "id": "arthist",
+   "name": "Art History",
+   "program": "AP",
+   "subject": "Arts",
+   "grade": 10,
+   "load": 2,
+   "about": "How to look at and write about art from around the world.",
+   "passed": 67.0,
+   "four_up": 41.2,
+   "five": 15.6
+  },
+  {
+   "id": "art2d",
+   "name": "2-D Art and Design",
+   "program": "AP",
+   "subject": "Arts",
+   "grade": 10,
+   "load": 2,
+   "about": "A portfolio of your own photos, graphics or prints. There is no written exam.",
+   "passed": 84.4,
+   "four_up": 41.7,
+   "five": 11.9
+  },
+  {
+   "id": "art3d",
+   "name": "3-D Art and Design",
+   "program": "AP",
+   "subject": "Arts",
+   "grade": 10,
+   "load": 2,
+   "about": "A portfolio of your own sculpture or 3-D work. There is no written exam.",
+   "passed": 74.4,
+   "four_up": 31.5,
+   "five": 6.7
+  },
+  {
+   "id": "draw",
+   "name": "Drawing",
+   "program": "AP",
+   "subject": "Arts",
+   "grade": 10,
+   "load": 2,
+   "about": "A portfolio of your own drawing and painting. There is no written exam.",
+   "passed": 82.9,
+   "four_up": 47.0,
+   "five": 15.9
+  },
+  {
+   "id": "music",
+   "name": "Music Theory",
+   "program": "AP",
+   "subject": "Arts",
+   "grade": 10,
+   "load": 2,
+   "about": "Reading, writing and hearing how music works. It helps to read music already.",
+   "passed": 58.9,
+   "four_up": 35.3,
+   "five": 18.5
+  },
+  {
+   "id": "lang",
+   "name": "English Language and Composition",
+   "program": "AP",
+   "subject": "English",
+   "grade": 11,
+   "load": 2,
+   "about": "Reading nonfiction closely and writing clear arguments.",
+   "passed": 74.4,
+   "four_up": 41.8,
+   "five": 14.7
+  },
+  {
+   "id": "lit",
+   "name": "English Literature and Composition",
+   "program": "AP",
+   "subject": "English",
+   "grade": 11,
+   "load": 2,
+   "about": "Reading novels, plays and poems and writing about them.",
+   "passed": 72.8,
+   "four_up": 42.2,
+   "five": 15.9
+  },
+  {
+   "id": "apush",
+   "name": "United States History",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 10,
+   "load": 3,
+   "about": "US history from 1491 to today, with a lot of reading and essays.",
+   "passed": 73.4,
+   "four_up": 50.0,
+   "five": 13.6
+  },
+  {
+   "id": "euro",
+   "name": "European History",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 10,
+   "load": 3,
+   "about": "Europe from about 1450 to today.",
+   "passed": 72.9,
+   "four_up": 48.1,
+   "five": 15.0
+  },
+  {
+   "id": "world",
+   "name": "World History: Modern",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 9,
+   "load": 2,
+   "about": "World history from about 1200 to today.",
+   "passed": 65.8,
+   "four_up": 49.7,
+   "five": 13.6
+  },
+  {
+   "id": "hug",
+   "name": "Human Geography",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 9,
+   "load": 1,
+   "about": "Where people live, why they move, and how places change.",
+   "passed": 66.9,
+   "four_up": 45.7,
+   "five": 20.0
+  },
+  {
+   "id": "usgov",
+   "name": "US Government and Politics",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 10,
+   "load": 2,
+   "about": "How the US government works and why.",
+   "passed": 75.6,
+   "four_up": 51.0,
+   "five": 23.4
+  },
+  {
+   "id": "compgov",
+   "name": "Comparative Government and Politics",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How six countries run their governments.",
+   "passed": 71.0,
+   "four_up": 39.7,
+   "five": 15.4
+  },
+  {
+   "id": "macro",
+   "name": "Macroeconomics",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How a whole economy works: jobs, prices, growth.",
+   "passed": 68.5,
+   "four_up": 44.3,
+   "five": 22.1
+  },
+  {
+   "id": "micro",
+   "name": "Microeconomics",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How people and companies make choices.",
+   "passed": 70.4,
+   "four_up": 48.6,
+   "five": 23.7
+  },
+  {
+   "id": "psych",
+   "name": "Psychology",
+   "program": "AP",
+   "subject": "History & social science",
+   "grade": 10,
+   "load": 1,
+   "about": "How people think, feel and act.",
+   "passed": 74.3,
+   "four_up": 50.2,
+   "five": 16.0
+  },
+  {
+   "id": "seminar",
+   "name": "Seminar",
+   "program": "AP",
+   "subject": "Capstone",
+   "grade": 10,
+   "load": 2,
+   "about": "Researching a topic, working in a team and presenting.",
+   "passed": 84.6,
+   "four_up": 29.7,
+   "five": 9.8
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "program": "AP",
+   "subject": "Capstone",
+   "grade": 11,
+   "load": 3,
+   "about": "Your own year-long research project. Seminar comes first.",
+   "passed": 89.9,
+   "four_up": 47.7,
+   "five": 16.8
+  },
+  {
+   "id": "precalc",
+   "name": "Precalculus",
+   "program": "AP",
+   "subject": "Math & computing",
+   "grade": 10,
+   "load": 2,
+   "about": "Functions and modeling, to get ready for calculus.",
+   "passed": 82.4,
+   "four_up": 58.0,
+   "five": 28.9
+  },
+  {
+   "id": "calcab",
+   "name": "Calculus AB",
+   "program": "AP",
+   "subject": "Math & computing",
+   "grade": 10,
+   "load": 3,
+   "about": "About one semester of college calculus.",
+   "passed": 65.7,
+   "four_up": 49.8,
+   "five": 21.2
+  },
+  {
+   "id": "calcbc",
+   "name": "Calculus BC",
+   "program": "AP",
+   "subject": "Math & computing",
+   "grade": 10,
+   "load": 3,
+   "about": "About two semesters of college calculus. It includes all of AB.",
+   "passed": 81.3,
+   "four_up": 68.5,
+   "five": 47.1
+  },
+  {
+   "id": "stats",
+   "name": "Statistics",
+   "program": "AP",
+   "subject": "Math & computing",
+   "grade": 10,
+   "load": 2,
+   "about": "Collecting data and deciding what it shows.",
+   "passed": 63.2,
+   "four_up": 41.0,
+   "five": 18.0
+  },
+  {
+   "id": "csa",
+   "name": "Computer Science A",
+   "program": "AP",
+   "subject": "Math & computing",
+   "grade": 10,
+   "load": 2,
+   "about": "Programming in Java.",
+   "passed": 67.7,
+   "four_up": 52.0,
+   "five": 25.8
+  },
+  {
+   "id": "csp",
+   "name": "Computer Science Principles",
+   "program": "AP",
+   "subject": "Math & computing",
+   "grade": 9,
+   "load": 1,
+   "about": "How computers and the internet work, with beginner coding.",
+   "passed": 62.4,
+   "four_up": 33.3,
+   "five": 10.9
+  },
+  {
+   "id": "bio",
+   "name": "Biology",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 10,
+   "load": 3,
+   "about": "Cells, genetics, evolution and ecosystems, with labs.",
+   "passed": 71.1,
+   "four_up": 40.6,
+   "five": 15.4
+  },
+  {
+   "id": "chem",
+   "name": "Chemistry",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 10,
+   "load": 3,
+   "about": "Atoms, reactions and energy, with labs. Take regular chemistry first.",
+   "passed": 76.9,
+   "four_up": 47.1,
+   "five": 16.7
+  },
+  {
+   "id": "env",
+   "name": "Environmental Science",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 10,
+   "load": 2,
+   "about": "How the planet's systems work and how people change them.",
+   "passed": 70.5,
+   "four_up": 43.8,
+   "five": 14.3
+  },
+  {
+   "id": "phys1",
+   "name": "Physics 1",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 10,
+   "load": 3,
+   "about": "Motion, force and energy, using algebra.",
+   "passed": 69.3,
+   "four_up": 45.3,
+   "five": 20.5
+  },
+  {
+   "id": "phys2",
+   "name": "Physics 2",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Electricity, light, heat and more, using algebra.",
+   "passed": 74.6,
+   "four_up": 52.2,
+   "five": 22.7
+  },
+  {
+   "id": "physcm",
+   "name": "Physics C: Mechanics",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Motion and force using calculus.",
+   "passed": 74.1,
+   "four_up": 47.0,
+   "five": 22.1
+  },
+  {
+   "id": "physcem",
+   "name": "Physics C: Electricity and Magnetism",
+   "program": "AP",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Electricity and magnetism using calculus.",
+   "passed": 74.4,
+   "four_up": 50.2,
+   "five": 26.2
+  },
+  {
+   "id": "chinese",
+   "name": "Chinese Language and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Speaking, reading and writing Chinese.",
+   "passed": 86.7,
+   "four_up": 69.4,
+   "five": 50.8
+  },
+  {
+   "id": "french",
+   "name": "French Language and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Speaking, reading and writing French.",
+   "passed": 72.1,
+   "four_up": 39.1,
+   "five": 15.6
+  },
+  {
+   "id": "german",
+   "name": "German Language and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Speaking, reading and writing German.",
+   "passed": 71.3,
+   "four_up": 46.2,
+   "five": 27.4
+  },
+  {
+   "id": "italian",
+   "name": "Italian Language and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Speaking, reading and writing Italian.",
+   "passed": 71.6,
+   "four_up": 45.0,
+   "five": 23.1
+  },
+  {
+   "id": "japanese",
+   "name": "Japanese Language and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Speaking, reading and writing Japanese.",
+   "passed": 74.0,
+   "four_up": 59.1,
+   "five": 48.4
+  },
+  {
+   "id": "latin",
+   "name": "Latin",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Translating and discussing Latin authors.",
+   "passed": 74.4,
+   "four_up": 50.5,
+   "five": 21.3
+  },
+  {
+   "id": "spanlang",
+   "name": "Spanish Language and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Speaking, reading and writing Spanish.",
+   "passed": 82.5,
+   "four_up": 52.0,
+   "five": 21.5
+  },
+  {
+   "id": "spanlit",
+   "name": "Spanish Literature and Culture",
+   "program": "AP",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 3,
+   "about": "Reading Spanish and Latin American literature in Spanish.",
+   "passed": 70.9,
+   "four_up": 43.8,
+   "five": 20.8
+  },
+  {
+   "id": "ib_mathaa",
+   "name": "Mathematics: Analysis and Approaches HL",
+   "program": "IB",
+   "subject": "Math & computing",
+   "grade": 11,
+   "load": 3,
+   "about": "Calculus, algebra and proof."
+  },
+  {
+   "id": "ib_mathai",
+   "name": "Mathematics: Applications and Interpretation HL",
+   "program": "IB",
+   "subject": "Math & computing",
+   "grade": 11,
+   "load": 3,
+   "about": "Statistics, modeling and using math on real problems."
+  },
+  {
+   "id": "ib_cs",
+   "name": "Computer Science HL",
+   "program": "IB",
+   "subject": "Math & computing",
+   "grade": 11,
+   "load": 3,
+   "about": "Programming and how computers solve problems."
+  },
+  {
+   "id": "ib_bio",
+   "name": "Biology HL",
+   "program": "IB",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Cells, genetics, ecology and the human body, with labs."
+  },
+  {
+   "id": "ib_chem",
+   "name": "Chemistry HL",
+   "program": "IB",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Atoms, reactions and energy, with labs."
+  },
+  {
+   "id": "ib_phys",
+   "name": "Physics HL",
+   "program": "IB",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Motion, waves, energy and particles, with labs."
+  },
+  {
+   "id": "ib_eng",
+   "name": "English A: Language and Literature HL",
+   "program": "IB",
+   "subject": "English",
+   "grade": 11,
+   "load": 2,
+   "about": "Reading literature, media and speeches closely."
+  },
+  {
+   "id": "ib_englit",
+   "name": "English A: Literature HL",
+   "program": "IB",
+   "subject": "English",
+   "grade": 11,
+   "load": 2,
+   "about": "Reading novels, plays and poems closely."
+  },
+  {
+   "id": "ib_hist",
+   "name": "History of the Americas HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 3,
+   "about": "History with a focus on the Americas."
+  },
+  {
+   "id": "ib_econ",
+   "name": "Economics HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How people, companies and countries use money."
+  },
+  {
+   "id": "ib_psych",
+   "name": "Psychology HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How people think, feel and act."
+  },
+  {
+   "id": "ib_geo",
+   "name": "Geography HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "People, places and the environment."
+  },
+  {
+   "id": "ib_glopol",
+   "name": "Global Politics HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "Power, rights and conflict around the world."
+  },
+  {
+   "id": "ib_bus",
+   "name": "Business Management HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How organizations run."
+  },
+  {
+   "id": "ib_anth",
+   "name": "Social and Cultural Anthropology HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "How different societies live."
+  },
+  {
+   "id": "ib_phil",
+   "name": "Philosophy HL",
+   "program": "IB",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "Big questions and how to argue about them."
+  },
+  {
+   "id": "ib_spanb",
+   "name": "Spanish B HL",
+   "program": "IB",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "Spanish for students who already know some."
+  },
+  {
+   "id": "ib_frenb",
+   "name": "French B HL",
+   "program": "IB",
+   "subject": "World languages",
+   "grade": 11,
+   "load": 2,
+   "about": "French for students who already know some."
+  },
+  {
+   "id": "ib_art",
+   "name": "Visual Arts HL",
+   "program": "IB",
+   "subject": "Arts",
+   "grade": 11,
+   "load": 2,
+   "about": "Making and studying art."
+  },
+  {
+   "id": "ib_music",
+   "name": "Music HL",
+   "program": "IB",
+   "subject": "Arts",
+   "grade": 11,
+   "load": 2,
+   "about": "Making and studying music."
+  },
+  {
+   "id": "ib_film",
+   "name": "Film HL",
+   "program": "IB",
+   "subject": "Arts",
+   "grade": 11,
+   "load": 2,
+   "about": "Making and studying film."
+  }
+ ],
+ "families": {
+  "engineering": {
+   "name": "Engineering",
+   "core": [
+    "calcbc",
+    "calcab",
+    "physcm",
+    "physcem",
+    "chem",
+    "csa",
+    "phys1",
+    "ib_mathaa",
+    "ib_phys",
+    "ib_chem"
+   ],
+   "helpful": [
+    "stats",
+    "csp",
+    "phys2",
+    "lang",
+    "precalc",
+    "ib_cs",
+    "micro"
+   ],
+   "classes": [
+    "Honors Physics",
+    "Honors Chemistry",
+    "Precalculus, then calculus if offered",
+    "Engineering design, robotics or CAD",
+    "Intro to programming"
+   ]
+  },
+  "computing": {
+   "name": "Computer science and IT",
+   "core": [
+    "calcbc",
+    "calcab",
+    "csa",
+    "stats",
+    "ib_mathaa",
+    "ib_cs"
+   ],
+   "helpful": [
+    "csp",
+    "physcm",
+    "physcem",
+    "phys1",
+    "lang",
+    "precalc",
+    "ib_phys",
+    "ib_mathai",
+    "micro"
+   ],
+   "classes": [
+    "Programming (any language)",
+    "Precalculus, then calculus if offered",
+    "Statistics",
+    "Honors Physics",
+    "Cybersecurity or web design"
+   ]
+  },
+  "math": {
+   "name": "Math, statistics and data",
+   "core": [
+    "calcbc",
+    "calcab",
+    "stats",
+    "csa",
+    "ib_mathaa",
+    "ib_mathai",
+    "ib_cs"
+   ],
+   "helpful": [
+    "csp",
+    "micro",
+    "macro",
+    "physcm",
+    "lang",
+    "precalc",
+    "ib_econ",
+    "ib_phys"
+   ],
+   "classes": [
+    "Precalculus, then calculus if offered",
+    "Statistics",
+    "Programming",
+    "Honors Physics or Economics"
+   ]
+  },
+  "physical": {
+   "name": "Physics, chemistry and earth science",
+   "core": [
+    "calcbc",
+    "calcab",
+    "physcm",
+    "physcem",
+    "chem",
+    "phys1",
+    "ib_mathaa",
+    "ib_phys",
+    "ib_chem"
+   ],
+   "helpful": [
+    "phys2",
+    "stats",
+    "csa",
+    "env",
+    "bio",
+    "lang",
+    "precalc",
+    "ib_cs",
+    "ib_bio"
+   ],
+   "classes": [
+    "Honors Chemistry",
+    "Honors Physics",
+    "Precalculus, then calculus if offered",
+    "Earth science or astronomy"
+   ]
+  },
+  "life": {
+   "name": "Biology and pre-med",
+   "core": [
+    "bio",
+    "chem",
+    "calcab",
+    "stats",
+    "phys1",
+    "phys2",
+    "calcbc",
+    "ib_bio",
+    "ib_chem",
+    "ib_mathaa",
+    "ib_phys"
+   ],
+   "helpful": [
+    "psych",
+    "env",
+    "lang",
+    "csp",
+    "precalc",
+    "ib_psych",
+    "ib_mathai"
+   ],
+   "classes": [
+    "Honors Biology",
+    "Honors Chemistry",
+    "Anatomy and physiology",
+    "Statistics",
+    "Honors Physics"
+   ]
+  },
+  "health": {
+   "name": "Nursing and health careers",
+   "core": [
+    "bio",
+    "chem",
+    "stats",
+    "psych",
+    "ib_bio",
+    "ib_chem",
+    "ib_psych",
+    "ib_mathai"
+   ],
+   "helpful": [
+    "lang",
+    "calcab",
+    "spanlang",
+    "precalc",
+    "env",
+    "hug",
+    "ib_spanb",
+    "ib_mathaa",
+    "phys1"
+   ],
+   "classes": [
+    "Honors Biology",
+    "Honors Chemistry",
+    "Anatomy and physiology",
+    "Health science or CNA program",
+    "Spanish",
+    "Statistics"
+   ]
+  },
+  "business": {
+   "name": "Business and economics",
+   "core": [
+    "micro",
+    "macro",
+    "calcab",
+    "stats",
+    "calcbc",
+    "ib_econ",
+    "ib_mathaa",
+    "ib_bus",
+    "ib_mathai"
+   ],
+   "helpful": [
+    "lang",
+    "psych",
+    "usgov",
+    "csp",
+    "hug",
+    "spanlang",
+    "precalc",
+    "ib_eng",
+    "ib_spanb"
+   ],
+   "classes": [
+    "Personal finance or accounting",
+    "Economics",
+    "Statistics",
+    "Marketing or entrepreneurship",
+    "Public speaking"
+   ]
+  },
+  "social": {
+   "name": "Psychology and social science",
+   "core": [
+    "psych",
+    "stats",
+    "hug",
+    "ib_psych",
+    "ib_anth",
+    "ib_mathai"
+   ],
+   "helpful": [
+    "bio",
+    "lang",
+    "usgov",
+    "world",
+    "apush",
+    "micro",
+    "seminar",
+    "research",
+    "afam",
+    "ib_bio",
+    "ib_glopol",
+    "ib_geo"
+   ],
+   "classes": [
+    "Psychology or sociology",
+    "Statistics",
+    "Honors English",
+    "Honors Biology"
+   ]
+  },
+  "law": {
+   "name": "Law, politics and public service",
+   "core": [
+    "usgov",
+    "compgov",
+    "apush",
+    "lang",
+    "ib_glopol",
+    "ib_hist",
+    "ib_eng"
+   ],
+   "helpful": [
+    "macro",
+    "micro",
+    "world",
+    "euro",
+    "lit",
+    "stats",
+    "seminar",
+    "research",
+    "psych",
+    "spanlang",
+    "afam",
+    "ib_econ",
+    "ib_phil",
+    "ib_englit"
+   ],
+   "classes": [
+    "Honors Government",
+    "Honors US History",
+    "Debate or public speaking",
+    "Economics",
+    "Law or criminal justice elective"
+   ]
+  },
+  "humanities": {
+   "name": "English, history and languages",
+   "core": [
+    "lang",
+    "lit",
+    "apush",
+    "world",
+    "euro",
+    "spanlang",
+    "french",
+    "ib_eng",
+    "ib_englit",
+    "ib_hist",
+    "ib_spanb",
+    "ib_frenb"
+   ],
+   "helpful": [
+    "spanlit",
+    "latin",
+    "chinese",
+    "german",
+    "italian",
+    "japanese",
+    "arthist",
+    "seminar",
+    "research",
+    "afam",
+    "hug",
+    "ib_phil"
+   ],
+   "classes": [
+    "Honors English",
+    "Creative writing",
+    "A third or fourth year of one language",
+    "Honors History",
+    "Philosophy"
+   ]
+  },
+  "communication": {
+   "name": "Media, journalism and communication",
+   "core": [
+    "lang",
+    "stats",
+    "psych",
+    "ib_eng",
+    "ib_film",
+    "ib_psych"
+   ],
+   "helpful": [
+    "lit",
+    "usgov",
+    "macro",
+    "seminar",
+    "art2d",
+    "csp",
+    "spanlang",
+    "hug",
+    "ib_englit",
+    "ib_glopol"
+   ],
+   "classes": [
+    "Journalism, yearbook or newspaper",
+    "Public speaking",
+    "Video or photography",
+    "Honors English"
+   ]
+  },
+  "design": {
+   "name": "Art, design and architecture",
+   "core": [
+    "art2d",
+    "draw",
+    "art3d",
+    "arthist",
+    "ib_art"
+   ],
+   "helpful": [
+    "calcab",
+    "phys1",
+    "csp",
+    "psych",
+    "lang",
+    "physcm",
+    "ib_film",
+    "ib_mathaa"
+   ],
+   "classes": [
+    "Drawing and painting",
+    "Graphic design or photography",
+    "Ceramics or 3-D design",
+    "Geometry and physics (for architecture)"
+   ]
+  },
+  "performing": {
+   "name": "Music, theater, dance and film",
+   "core": [
+    "music",
+    "ib_music",
+    "ib_film"
+   ],
+   "helpful": [
+    "arthist",
+    "lit",
+    "lang",
+    "french",
+    "italian",
+    "german",
+    "psych",
+    "ib_englit"
+   ],
+   "classes": [
+    "Band, choir or orchestra",
+    "Theater or dance",
+    "Music technology",
+    "Film or video production"
+   ]
+  },
+  "education": {
+   "name": "Teaching and education",
+   "core": [
+    "psych",
+    "lang",
+    "stats",
+    "ib_psych",
+    "ib_eng"
+   ],
+   "helpful": [
+    "usgov",
+    "apush",
+    "bio",
+    "lit",
+    "spanlang",
+    "hug",
+    "calcab",
+    "env",
+    "world",
+    "ib_hist",
+    "ib_bio",
+    "ib_spanb"
+   ],
+   "classes": [
+    "Teacher cadet program",
+    "Child development",
+    "Psychology",
+    "Honors classes in the subject you'd teach"
+   ]
+  },
+  "environment": {
+   "name": "Environment and agriculture",
+   "core": [
+    "env",
+    "bio",
+    "chem",
+    "stats",
+    "ib_bio",
+    "ib_chem",
+    "ib_geo"
+   ],
+   "helpful": [
+    "hug",
+    "calcab",
+    "phys1",
+    "macro",
+    "lang",
+    "csp",
+    "ib_mathai",
+    "ib_mathaa"
+   ],
+   "classes": [
+    "Honors Biology",
+    "Agriculture or horticulture",
+    "Earth science",
+    "Statistics",
+    "Geographic information systems (GIS)"
+   ]
+  },
+  "trades": {
+   "name": "Skilled trades, aviation and transportation",
+   "core": [
+    "phys1",
+    "precalc",
+    "calcab",
+    "ib_phys"
+   ],
+   "helpful": [
+    "csp",
+    "stats",
+    "lang",
+    "physcm",
+    "env",
+    "ib_mathai"
+   ],
+   "classes": [
+    "Career and technical education in the trade",
+    "Shop, welding or automotive",
+    "Applied math",
+    "Honors Physics"
+   ]
+  },
+  "general": {
+   "name": "Undecided or mixed",
+   "core": [
+    "lang",
+    "stats",
+    "psych",
+    "ib_eng",
+    "ib_mathai",
+    "ib_psych"
+   ],
+   "helpful": [
+    "calcab",
+    "bio",
+    "usgov",
+    "micro",
+    "csp",
+    "env",
+    "hug",
+    "apush",
+    "world",
+    "ib_bio",
+    "ib_econ",
+    "ib_hist"
+   ],
+   "classes": [
+    "Four years of English, math, science and history",
+    "A second language",
+    "One new elective each year to see what you like"
+   ]
+  }
+ },
+ "activities": [
+  {
+   "name": "Science Olympiad",
+   "url": "https://www.soinc.org",
+   "kind": "compete",
+   "families": [
+    "engineering",
+    "physical",
+    "life",
+    "environment",
+    "health"
+   ],
+   "about": "Team science and engineering events at school, state and national level.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "FIRST Robotics",
+   "url": "https://www.firstinspires.org",
+   "kind": "build",
+   "families": [
+    "engineering",
+    "computing",
+    "trades"
+   ],
+   "about": "Design, build and program a robot with a team.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Congressional App Challenge",
+   "url": "https://www.congressionalappchallenge.us",
+   "kind": "build",
+   "families": [
+    "computing",
+    "math",
+    "design"
+   ],
+   "about": "Make an app and enter it through your member of Congress.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "USA Computing Olympiad",
+   "url": "https://usaco.org",
+   "kind": "compete",
+   "families": [
+    "computing",
+    "math"
+   ],
+   "about": "Online programming contests, from beginner to very hard.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "CyberPatriot",
+   "url": "https://www.uscyberpatriot.org",
+   "kind": "compete",
+   "families": [
+    "computing",
+    "law"
+   ],
+   "about": "Teams find and fix security problems in computers.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Hack Club",
+   "url": "https://hackclub.com",
+   "kind": "build",
+   "families": [
+    "computing",
+    "engineering",
+    "design"
+   ],
+   "about": "A network of coding clubs and hackathons run by teenagers.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Technovation",
+   "url": "https://technovationchallenge.org",
+   "kind": "build",
+   "families": [
+    "computing",
+    "business"
+   ],
+   "about": "Girls work in teams to build an app that solves a problem.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "CS50 from Harvard",
+   "url": "https://cs50.harvard.edu/x/",
+   "kind": "learn",
+   "families": [
+    "computing",
+    "math",
+    "engineering"
+   ],
+   "about": "A free online college computer science course.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Kaggle Learn",
+   "url": "https://www.kaggle.com/learn",
+   "kind": "learn",
+   "families": [
+    "math",
+    "computing",
+    "business"
+   ],
+   "about": "Free short lessons in data and machine learning.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "AMC math competitions",
+   "url": "https://maa.org/student-programs/amc/",
+   "kind": "compete",
+   "families": [
+    "math",
+    "engineering",
+    "computing",
+    "physical"
+   ],
+   "about": "Math contests given at many high schools.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "National Science Bowl",
+   "url": "https://science.osti.gov/wdts/nsb",
+   "kind": "compete",
+   "families": [
+    "physical",
+    "life",
+    "engineering",
+    "math",
+    "environment"
+   ],
+   "about": "A fast science and math quiz for school teams.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "F=ma and Physics Olympiad",
+   "url": "https://www.aapt.org/physicsteam",
+   "kind": "compete",
+   "families": [
+    "physical",
+    "engineering"
+   ],
+   "about": "The contest that leads to the US Physics Team.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Chemistry Olympiad",
+   "url": "https://www.acs.org/education/olympiad.html",
+   "kind": "compete",
+   "families": [
+    "physical",
+    "life",
+    "health"
+   ],
+   "about": "Chemistry contests run through local chemistry groups.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "USA Biology Olympiad",
+   "url": "https://usabo-trc.org",
+   "kind": "compete",
+   "families": [
+    "life",
+    "health",
+    "environment"
+   ],
+   "about": "A national biology contest given at schools.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Science fair and ISEF",
+   "url": "https://www.societyforscience.org/isef/",
+   "kind": "create",
+   "families": [
+    "life",
+    "physical",
+    "engineering",
+    "environment",
+    "health",
+    "social",
+    "math"
+   ],
+   "about": "Do your own research and show it at a science fair.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "HOSA: Future Health Professionals",
+   "url": "https://hosa.org",
+   "kind": "compete",
+   "families": [
+    "health",
+    "life"
+   ],
+   "about": "A student group with health skills events and leadership.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Red Cross volunteering",
+   "url": "https://www.redcross.org/volunteer/become-a-volunteer.html",
+   "kind": "help",
+   "families": [
+    "health",
+    "life",
+    "law",
+    "social"
+   ],
+   "about": "Help at blood drives or with disaster relief.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Mental Health First Aid",
+   "url": "https://mentalhealthfirstaid.org",
+   "kind": "learn",
+   "families": [
+    "health",
+    "social",
+    "education"
+   ],
+   "about": "Training in how to help someone who is struggling.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Best Buddies",
+   "url": "https://bestbuddies.org",
+   "kind": "help",
+   "families": [
+    "education",
+    "social",
+    "health"
+   ],
+   "about": "Friendships between students with and without disabilities.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "DECA",
+   "url": "https://www.deca.org",
+   "kind": "compete",
+   "families": [
+    "business",
+    "communication"
+   ],
+   "about": "Business role-plays and projects, up to an international event.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "FBLA",
+   "url": "https://www.fbla.org",
+   "kind": "compete",
+   "families": [
+    "business",
+    "computing",
+    "communication"
+   ],
+   "about": "Business, finance and technology contests.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "National Economics Challenge",
+   "url": "https://econchallenge.unl.edu",
+   "kind": "compete",
+   "families": [
+    "business",
+    "law",
+    "math"
+   ],
+   "about": "Teams answer economics questions.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "The Stock Market Game",
+   "url": "https://www.stockmarketgame.org",
+   "kind": "learn",
+   "families": [
+    "business",
+    "math"
+   ],
+   "about": "Invest pretend money and see what happens.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Mock trial",
+   "url": "https://www.nationalmocktrial.org",
+   "kind": "compete",
+   "families": [
+    "law",
+    "communication",
+    "humanities"
+   ],
+   "about": "Act as lawyers and witnesses in a practice trial.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Speech and debate",
+   "url": "https://www.speechanddebate.org",
+   "kind": "compete",
+   "families": [
+    "law",
+    "communication",
+    "humanities",
+    "social",
+    "business"
+   ],
+   "about": "Argue, persuade and present in front of judges.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Model UN",
+   "url": "https://www.un.org/en/mun",
+   "kind": "compete",
+   "families": [
+    "law",
+    "social",
+    "humanities"
+   ],
+   "about": "Represent a country and debate world problems.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "American Legion youth programs",
+   "url": "https://www.legion.org/youth",
+   "kind": "learn",
+   "families": [
+    "law",
+    "humanities"
+   ],
+   "about": "Includes Boys State and a speech contest about the Constitution.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "National History Day",
+   "url": "https://nhd.org",
+   "kind": "create",
+   "families": [
+    "humanities",
+    "law",
+    "social",
+    "education"
+   ],
+   "about": "Research a topic and make a film, exhibit, website or paper.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Scholastic Art & Writing Awards",
+   "url": "https://www.artandwriting.org",
+   "kind": "compete",
+   "families": [
+    "humanities",
+    "design",
+    "communication"
+   ],
+   "about": "Send in your own art or writing.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Poetry Out Loud",
+   "url": "https://www.poetryoutloud.org",
+   "kind": "compete",
+   "families": [
+    "humanities",
+    "performing"
+   ],
+   "about": "Learn poems by heart and perform them.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "NSLI-Y language program",
+   "url": "https://www.nsliforyouth.org",
+   "kind": "learn",
+   "families": [
+    "humanities",
+    "law"
+   ],
+   "about": "A US government scholarship to learn a language abroad.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "School newspaper or yearbook",
+   "url": "https://studentpress.org",
+   "kind": "create",
+   "families": [
+    "communication",
+    "humanities",
+    "design"
+   ],
+   "about": "Report, photograph, edit and publish with your school.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "YoungArts",
+   "url": "https://youngarts.org",
+   "kind": "compete",
+   "families": [
+    "performing",
+    "design",
+    "humanities"
+   ],
+   "about": "A national award for young artists.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "International Thespian Society",
+   "url": "https://www.schooltheatre.org",
+   "kind": "create",
+   "families": [
+    "performing"
+   ],
+   "about": "An honor society for school theater.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Educators Rising",
+   "url": "https://educatorsrising.org",
+   "kind": "learn",
+   "families": [
+    "education"
+   ],
+   "about": "A student group for future teachers.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Tutoring younger students",
+   "url": "https://www.volunteermatch.org",
+   "kind": "help",
+   "families": [
+    "education",
+    "humanities",
+    "math",
+    "social"
+   ],
+   "about": "Find a local tutoring program, or ask your old middle school.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Envirothon",
+   "url": "https://envirothon.org",
+   "kind": "compete",
+   "families": [
+    "environment",
+    "life"
+   ],
+   "about": "Teams solve problems about forests, soil, water and wildlife.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "FFA",
+   "url": "https://www.ffa.org",
+   "kind": "compete",
+   "families": [
+    "environment",
+    "business",
+    "trades"
+   ],
+   "about": "Farming, food and natural resources projects and events.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "4-H",
+   "url": "https://4-h.org",
+   "kind": "create",
+   "families": [
+    "environment",
+    "education",
+    "life"
+   ],
+   "about": "Hands-on projects and community clubs.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Zooniverse",
+   "url": "https://www.zooniverse.org",
+   "kind": "help",
+   "families": [
+    "life",
+    "physical",
+    "environment",
+    "humanities"
+   ],
+   "about": "Help real researchers sort photos and records online.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "ACE Mentor Program",
+   "url": "https://www.acementor.org",
+   "kind": "work",
+   "families": [
+    "design",
+    "engineering",
+    "trades"
+   ],
+   "about": "Work with architects, engineers and builders on a project.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "SkillsUSA",
+   "url": "https://www.skillsusa.org",
+   "kind": "compete",
+   "families": [
+    "trades",
+    "engineering",
+    "design",
+    "health"
+   ],
+   "about": "Contests in trade and technical skills.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Habitat for Humanity",
+   "url": "https://www.habitat.org/volunteer",
+   "kind": "help",
+   "families": [
+    "trades",
+    "design",
+    "engineering",
+    "social"
+   ],
+   "about": "Help build homes. Age limits depend on the site.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "AOPA for students",
+   "url": "https://www.aopa.org/training-and-safety/students",
+   "kind": "learn",
+   "families": [
+    "trades",
+    "engineering"
+   ],
+   "about": "How to start learning to fly.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Civil Air Patrol cadets",
+   "url": "https://www.gocivilairpatrol.com",
+   "kind": "learn",
+   "families": [
+    "trades",
+    "engineering",
+    "law"
+   ],
+   "about": "Flying, leadership and emergency service for teens.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Khan Academy",
+   "url": "https://www.khanacademy.org",
+   "kind": "learn",
+   "families": [
+    "all"
+   ],
+   "about": "Free lessons for almost every class, plus SAT practice.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "VolunteerMatch",
+   "url": "https://www.volunteermatch.org",
+   "kind": "help",
+   "families": [
+    "all"
+   ],
+   "about": "Search for volunteer work near you.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "Job shadow someone",
+   "url": "https://www.onetonline.org",
+   "kind": "work",
+   "families": [
+    "all"
+   ],
+   "about": "Look up a career here, then ask someone who does it if you can follow them for a day.",
+   "checked_on": "2026-12-26"
+  },
+  {
+   "name": "OpenStax",
+   "url": "https://openstax.org",
+   "kind": "learn",
+   "families": [
+    "all"
+   ],
+   "about": "Free college textbooks. Read a chapter to test if you like a major.",
+   "checked_on": "2026-12-26"
+  }
+ ],
+ "quiz": [
+  {
+   "ask": "Which project sounds most fun?",
+   "options": [
+    {
+     "text": "Build a robot or a bridge",
+     "families": [
+      "engineering",
+      "trades"
+     ]
+    },
+    {
+     "text": "Make an app or a game",
+     "families": [
+      "computing",
+      "design"
+     ]
+    },
+    {
+     "text": "Run a small business",
+     "families": [
+      "business",
+      "communication"
+     ]
+    },
+    {
+     "text": "Put on a show or an art exhibit",
+     "families": [
+      "performing",
+      "design"
+     ]
+    },
+    {
+     "text": "Study how a disease spreads",
+     "families": [
+      "life",
+      "health",
+      "math"
+     ]
+    },
+    {
+     "text": "Argue a case in front of a judge",
+     "families": [
+      "law",
+      "humanities"
+     ]
+    }
+   ]
+  },
+  {
+   "ask": "What do friends come to you for?",
+   "options": [
+    {
+     "text": "Fixing things",
+     "families": [
+      "engineering",
+      "trades",
+      "computing"
+     ]
+    },
+    {
+     "text": "Advice",
+     "families": [
+      "social",
+      "health",
+      "education"
+     ]
+    },
+    {
+     "text": "Help with homework",
+     "families": [
+      "education",
+      "math",
+      "humanities"
+     ]
+    },
+    {
+     "text": "Ideas",
+     "families": [
+      "design",
+      "communication",
+      "performing"
+     ]
+    },
+    {
+     "text": "Getting organized",
+     "families": [
+      "business",
+      "law"
+     ]
+    },
+    {
+     "text": "Random facts",
+     "families": [
+      "physical",
+      "life",
+      "humanities"
+     ]
+    }
+   ]
+  },
+  {
+   "ask": "Pick the class you'd keep if you could keep one.",
+   "options": [
+    {
+     "text": "Math",
+     "families": [
+      "math",
+      "engineering",
+      "computing"
+     ]
+    },
+    {
+     "text": "Science",
+     "families": [
+      "life",
+      "physical",
+      "health",
+      "environment"
+     ]
+    },
+    {
+     "text": "English or a language",
+     "families": [
+      "humanities",
+      "communication",
+      "law"
+     ]
+    },
+    {
+     "text": "History or government",
+     "families": [
+      "law",
+      "humanities",
+      "social"
+     ]
+    },
+    {
+     "text": "Art, music or theater",
+     "families": [
+      "design",
+      "performing"
+     ]
+    },
+    {
+     "text": "Shop, tech or business",
+     "families": [
+      "trades",
+      "business",
+      "computing"
+     ]
+    }
+   ]
+  },
+  {
+   "ask": "Where would you like to work?",
+   "options": [
+    {
+     "text": "In a hospital or clinic",
+     "families": [
+      "health",
+      "life"
+     ]
+    },
+    {
+     "text": "Outside",
+     "families": [
+      "environment",
+      "trades"
+     ]
+    },
+    {
+     "text": "In a lab",
+     "families": [
+      "life",
+      "physical",
+      "engineering"
+     ]
+    },
+    {
+     "text": "In an office with a team",
+     "families": [
+      "business",
+      "law",
+      "computing"
+     ]
+    },
+    {
+     "text": "In a school or community center",
+     "families": [
+      "education",
+      "social"
+     ]
+    },
+    {
+     "text": "In a studio or on a stage",
+     "families": [
+      "design",
+      "performing",
+      "communication"
+     ]
+    }
+   ]
+  },
+  {
+   "ask": "What matters most to you in a job?",
+   "options": [
+    {
+     "text": "Helping people directly",
+     "families": [
+      "health",
+      "education",
+      "social"
+     ]
+    },
+    {
+     "text": "Solving hard problems",
+     "families": [
+      "engineering",
+      "math",
+      "computing",
+      "physical"
+     ]
+    },
+    {
+     "text": "Being creative",
+     "families": [
+      "design",
+      "performing",
+      "communication",
+      "humanities"
+     ]
+    },
+    {
+     "text": "Earning well",
+     "families": [
+      "business",
+      "computing",
+      "engineering"
+     ]
+    },
+    {
+     "text": "Making things fair",
+     "families": [
+      "law",
+      "social",
+      "education"
+     ]
+    },
+    {
+     "text": "Protecting nature",
+     "families": [
+      "environment",
+      "life"
+     ]
+    }
+   ]
+  }
+ ]
+}

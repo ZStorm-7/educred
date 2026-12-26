@@ -1,0 +1,3 @@
+# Rows a person compared with the live college page. One per line:
+# college exam score | who checked | date
+# Example:  uva calcbc 4 | your first name | 2026-12-27

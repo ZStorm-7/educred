@@ -1,0 +1,6 @@
+# Only for the data scripts. The website itself doesn't need these.
+firecrawl==4.63.0
+python-dotenv==1.2.5
+requests==2.34.2
+openpyxl
+beautifulsoup4

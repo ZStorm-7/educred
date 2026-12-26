@@ -17,6 +17,13 @@ FIELDS = {
     "website": "school.school_url",
     "admission_rate": "latest.admissions.admission_rate.overall",
     "students": "latest.student.size",
+    "graduation_rate": "latest.completion.consumer_rate",
+    "net_price": "latest.cost.avg_net_price.overall",
+    "earnings": "latest.earnings.10_yrs_after_entry.median",
+    "math_low": "latest.admissions.sat_scores.25th_percentile.math",
+    "math_high": "latest.admissions.sat_scores.75th_percentile.math",
+    "reading_low": "latest.admissions.sat_scores.25th_percentile.critical_reading",
+    "reading_high": "latest.admissions.sat_scores.75th_percentile.critical_reading",
 }
 
 load_dotenv()

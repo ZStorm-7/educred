@@ -1,0 +1,44 @@
+"""Checks the web addresses the site uses."""
+from fastapi.testclient import TestClient
+
+from backend.main import app
+
+web = TestClient(app)
+ANSWERS = dict(grade=10, family="life", math="algebra2", program="ap", offered=["bio", "chem", "stats", "psych", "lang"],
+               colleges=[234076, 233921, 166683], limit=2)
+
+
+def test_plan_works_end_to_end():
+    reply = web.post("/api/plan", json=ANSWERS)
+    assert reply.status_code == 200
+    body = reply.json()
+    assert [y["grade"] for y in body["years"]] == [11, 12]
+    assert {t["short"] for t in body["totals"]} == {"UVA", "Virginia Tech", "MIT"}
+
+
+def test_plan_refuses_bad_answers():
+    assert web.post("/api/plan", json={**ANSWERS, "grade": 40}).status_code == 422
+    assert web.post("/api/plan", json={**ANSWERS, "family": "wizardry"}).status_code == 422
+
+
+def test_major_search_by_name_and_by_career():
+    assert "Computer Science" in web.get("/api/majors?q=computer sci").json()[0]["title"]
+    assert web.get("/api/majors?q=dentist").json()
+    assert web.get("/api/majors?q=zzzz").json() == []
+
+
+def test_major_page_lists_careers_with_sources():
+    cip = web.get("/api/majors?q=registered nursing").json()[0]["cip"]
+    body = web.get(f"/api/major/{cip}").json()
+    assert body["careers"] and body["sources"]
+    assert web.get("/api/major/00.0000").status_code == 404
+
+
+def test_suggestions_stay_in_the_state_and_range():
+    found = web.get("/api/suggest?state=VA&group=safety").json()
+    assert found and all(c["state"] == "VA" and c["admission_rate"] >= .75 for c in found)
+
+
+def test_credit_rules_only_for_covered_colleges():
+    assert web.get("/api/credit/234076").json()["short"] == "UVA"
+    assert web.get("/api/credit/1").status_code == 404

@@ -1,0 +1,186 @@
+"""Checks the solver against brute force: try every possible plan, keep the best."""
+import itertools
+import random
+
+import pytest
+
+from backend import planner as p
+
+BY_KEY = {c["key"]: c["id"] for c in p.CREDIT["colleges"]}
+AP = [e for e, i in p.EXAMS.items() if i["program"] == "AP"]
+
+
+def student(**changes):
+    base = dict(grade=10, family="computing", math="precalc", taken={}, offered=AP, languages=[],
+                colleges=[(BY_KEY["uva"], 3), (BY_KEY["vt"], 2.5), (BY_KEY["gmu"], 2)], limit=3, scores={},
+                guess=4, priority="best", ap_too=False, heavy_limit=None)
+    return {**base, **changes}
+
+
+def allowed(plan, s):
+    """The rules again, written separately and in plain Python."""
+    done, years = s["taken"], p.years_left(s)
+    if any(list(plan.values()).count(y) > s["limit"] for y in years):
+        return False
+    if any(a in plan and b in plan for a, b in p.ONE_OF):
+        return False
+    if "research" in plan and "seminar" not in done and not plan.get("seminar", 99) < plan["research"]:
+        return False
+    if "phys2" in plan and "phys1" not in done and not plan.get("phys1", 99) < plan["phys2"]:
+        return False
+    if "physcem" in plan and "physcm" not in done and not plan.get("physcm", 99) <= plan["physcem"]:
+        return False
+    for first, later in p.BEFORE:
+        if first in plan and later in plan and plan[first] >= plan[later]:
+            return False
+    calc = min(plan.get("calcab", 99), plan.get("calcbc", 99))
+    if s["math"] != "calculus" and not {"calcab", "calcbc"} & set(done):
+        if any(e in plan and calc > plan[e] for e in p.NEEDS_CALCULUS):
+            return False
+    if sum(e in p.LANGUAGES for e in plan) > 1:
+        return False
+    if s["heavy_limit"] is not None:
+        if any(sum(p.EXAMS[e]["load"] == 3 for e, y in plan.items() if y == year) > s["heavy_limit"] for year in years):
+            return False
+    return True
+
+
+def best_awards(rows, college, family):
+    """Try every set of rows that don't clash."""
+    def go(i, kept):
+        if i == len(rows):
+            return sum(p.award_value(r, college, family) for r in kept)
+        best = go(i + 1, kept)
+        fits_cap = not college["cap"] or sum(r["credits"] for r in kept) + rows[i]["credits"] <= college["cap"]
+        if fits_cap and not any(p.clash(rows[i], r) for r in kept):
+            best = max(best, go(i + 1, kept + [rows[i]]))
+        return best
+    return go(0, [])
+
+
+def every_plan(s):
+    """Yield (plan, value at each college, small extra points) for all plans that follow the rules."""
+    options = {}
+    for exam, year in p.choices(s):
+        options.setdefault(exam, [None]).append(year)
+    remembered = {}
+    for years in itertools.product(*options.values()):
+        plan = {e: y for e, y in zip(options, years) if y is not None}
+        if not allowed(plan, s):
+            continue
+        key = frozenset(plan)
+        if key not in remembered:
+            scores = {**s["taken"], **{e: p.expected(e, s["scores"].get(e, s["guess"])) for e in plan}}
+            remembered[key] = [best_awards(p.usable_awards(p.COLLEGES[c], scores, s["family"]), p.COLLEGES[c], s["family"])
+                               for c, _ in s["colleges"]]
+        extra = sum(p.FIT[p.fit(e, s["family"])] - p.EFFORT * p.EXAMS[e]["load"] - .01 * y for e, y in plan.items())
+        yield plan, remembered[key], extra
+
+
+def brute_force(s):
+    plans = list(every_plan(s))
+    weights = [w for _, w in s["colleges"]]
+    average = lambda v: sum(a * b for a, b in zip(v, weights)) / sum(weights)
+    if s["priority"] == "best":
+        return max(average(v) + extra for _, v, extra in plans)
+    # The most possible at one college alone also includes the small extra points
+    tops = []
+    for i in range(len(weights)):
+        tops.append(max(plans, key=lambda x: x[1][i] + x[2])[1][i])
+    usable = [i for i, t in enumerate(tops) if t > 0]
+    if not usable:
+        return max(average(v) + extra for _, v, extra in plans)
+    return max(p.SAFE_WEIGHT * min(v[i] / tops[i] for i in usable) + .25 * average(v) + extra for _, v, extra in plans)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_solver_finds_the_same_best_as_brute_force(seed):
+    pick = random.Random(seed)
+    s = student(grade=pick.choice([9, 10, 11]), family=pick.choice(list(p.FAMILIES)),
+                math=pick.choice(["algebra2", "precalc", "calculus"]), offered=pick.sample(AP, 6),
+                languages=["spanlang", "french"], limit=pick.choice([1, 2, 3]), guess=pick.choice([3, 4, 5]),
+                heavy_limit=pick.choice([None, 1, 2]), priority=pick.choice(["best", "safe"]),
+                colleges=[(BY_KEY[k], w) for k, w in zip(pick.sample(list(BY_KEY), 3), [3, 2.5, 2])])
+    assert p.solve(s)[2] == pytest.approx(brute_force(s), abs=1e-3)
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_every_plan_follows_the_rules(seed):
+    pick = random.Random(100 + seed)
+    s = student(grade=pick.choice([8, 9, 10, 11, 12]), family=pick.choice(list(p.FAMILIES)),
+                math=pick.choice(list(p.YEARS_TO_CALC)), limit=pick.randint(0, 6), guess=pick.randint(3, 5),
+                priority=pick.choice(["best", "safe"]), heavy_limit=pick.choice([None, 1, 2]))
+    plan, awards, _ = p.solve(s)
+    assert allowed(plan, s)
+    for rows in awards.values():
+        assert not any(p.clash(a, b) for a, b in itertools.combinations(rows, 2))
+
+
+def credits(key, scores, family="life"):
+    s = student(colleges=[(BY_KEY[key], 1)], taken=scores, offered=[], family=family)
+    return sum(r["credits"] for r in p.solve(s)[1][BY_KEY[key]])
+
+
+def test_calculus_ab_and_bc_never_count_twice():
+    assert credits("uva", {"calcab": 5, "calcbc": 4}) == 8
+
+
+def test_uva_engineering_uses_its_own_calculus_rules():
+    assert credits("uva", {"calcbc": 4}, "life") == 8
+    assert credits("uva", {"calcbc": 4}, "engineering") == 3
+
+
+def test_mit_needs_both_physics_c_exams():
+    assert credits("mit", {"physcm": 5}) == 0
+    assert credits("mit", {"physcm": 5, "physcem": 5}) == 12
+
+
+def test_mit_gives_nothing_for_biology():
+    assert credits("mit", {"bio": 5}) == 0
+
+
+def test_virginia_tech_stops_at_38_hours():
+    top = {e: 5 for e in ["bio", "chem", "calcbc", "apush", "world", "euro", "lang", "env", "arthist"]}
+    assert credits("vt", top) <= 38
+
+
+def test_virginia_tech_counts_one_english_exam():
+    assert credits("vt", {"lang": 4, "lit": 4}) == 6
+
+
+def test_stanford_physics_is_capped_by_shared_courses():
+    assert credits("stanford", {"phys1": 5, "phys2": 5, "physcm": 5, "physcem": 5}) <= 8
+
+
+def test_lower_scores_never_give_more_credit():
+    for c in p.CREDIT["colleges"]:
+        for family in ("life", "engineering"):
+            for exam in AP:
+                values = []
+                for score in (3, 4, 5):
+                    rows = p.usable_awards(c, {exam: score}, family)
+                    values.append(max((r["credits"] for r in rows), default=0))
+                assert values == sorted(values), (c["key"], exam, values)
+
+
+def test_no_exams_still_gives_an_answer():
+    result = p.make_plan(student(offered=[]))
+    assert all(y["classes"] == [] for y in result["years"])
+    assert result["family"]["classes"]
+
+
+def test_college_without_rules_still_gives_a_plan():
+    result = p.make_plan(student(colleges=[(1, 3)]))
+    assert result["totals"] == [] and any(y["classes"] for y in result["years"])
+
+
+def test_ib_plan_picks_at_most_three_higher_levels():
+    ib = [e for e in p.EXAMS if e.startswith("ib_")]
+    assert 1 <= len(p.make_plan(student(offered=ib))["ib"]) <= 3
+
+
+def test_every_row_has_a_source_and_date_and_is_marked():
+    for c in p.CREDIT["colleges"]:
+        for r in c["rows"]:
+            assert r["source_url"].startswith("https://") and r["checked_on"] and r["verified"] in (True, False)
+            assert all(e in p.EXAMS for e in r["exams"])
