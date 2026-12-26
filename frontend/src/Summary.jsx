@@ -34,7 +34,7 @@ export default function Summary({ profile, catalog }) {
           <tbody>{plan.totals.map((t) => <tr key={t.id}><th scope="row">{t.short}</th><td data-label="Expected">{number(t.credits)} {t.unit}</td><td data-label="One point lower">{number(t.low_credits)} {t.unit}</td><td data-label="Rules read on">{day(t.checked_on)}</td></tr>)}</tbody></table></section>}
       <section><h2>Outside class</h2>{profile.saved.length ? <ul className="ticks">{profile.saved.map((s) => <li key={s}>{s}{profile.done.includes(s) ? " (done)" : ""}</li>)}</ul>
         : <p>Nothing added yet. <a className="no-print" href="#/journey">Choose activities</a></p>}</section>
-      <section><h2>Questions to ask</h2><ul className="ticks">{ask.map((q) => <li key={q}>{q}</li>)}</ul></section>
+      <section><h2>Questions to ask</h2><ul className="dots">{ask.map((q) => <li key={q}>{q}</li>)}</ul></section>
       <p className="hint">Made with Educred, a student project. Credit rules come from official college pages and haven't all been double-checked. Confirm with the college.</p>
     </div>
   );

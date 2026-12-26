@@ -137,6 +137,7 @@ button.tile:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgb(28 42 3
 .amount { font-weight: 600; } .amount small { font-weight: 400; }
 .ticks, .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .ticks li { padding-left: 28px; position: relative; } .ticks li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 7px; height: 12px; border: solid var(--green); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.dots { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .plain li { padding: 10px 0; border-top: 1px solid var(--line); } .plain strong { display: block; }
 
 /* Class details */
@@ -186,6 +187,7 @@ button.tile:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgb(28 42 3
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 @media print {
-  .bar, .foot, .notice, .no-print { display: none !important; } body { font-size: 11pt; background: #fff; } .page { padding: 0; } .page section { margin-top: 16px; break-inside: avoid; }
-  h1 { font-size: 22pt; } h2 { font-size: 14pt; } .schedule { gap: 8px; margin-top: 14px; } .year { padding: 8px; } .tile { min-height: 0; padding: 8px; } .tile, .year { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .rules th, .rules td { padding: 5px 8px 5px 0; }
+  .bar, .foot, .notice, .no-print { display: none !important; } body { font-size: 10pt; line-height: 1.4; background: #fff; } .page { padding: 0; } .page section { margin-top: 16px; break-inside: avoid; }
+  .tile strong { font-size: 11pt; } .tile span, small, .hint { font-size: 9pt; } .lead { display: none; } .about { margin-top: 10px; } .about div { padding: 4px 0; } .year { gap: 5px; } .year h2 { font-size: 12pt; } .tile { gap: 2px; } .page .hint { margin-top: 14px; }
+  h1 { font-size: 22pt; } h2 { font-size: 14pt; } .schedule { gap: 8px; margin-top: 14px; } .year { padding: 8px; } .tile { min-height: 0; padding: 8px; } .tile, .year { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .rules th, .rules td { padding: 3px 8px 3px 0; } .rules { margin-top: 0; } .page section { margin-top: 12px; } .page section > h2 { margin-bottom: 6px; } .ticks, .dots { gap: 3px; } .page .hint { max-width: none; }
 }

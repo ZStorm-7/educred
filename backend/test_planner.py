@@ -86,14 +86,14 @@ def brute_force(s):
     # The most possible at one college alone also includes the small extra points
     tops = []
     for i in range(len(weights)):
-        tops.append(max(plans, key=lambda x: x[1][i] + x[2])[1][i])
+        tops.append(max(plans, key=lambda x: (round(x[1][i] + x[2], 6), x[1][i]))[1][i])  # on a tie, more credit
     usable = [i for i, t in enumerate(tops) if t > 0]
     if not usable:
         return max(average(v) + extra for _, v, extra in plans)
     return max(p.SAFE_WEIGHT * min(v[i] / tops[i] for i in usable) + .25 * average(v) + extra for _, v, extra in plans)
 
 
-@pytest.mark.parametrize("seed", range(40))
+@pytest.mark.parametrize("seed", range(120))
 def test_solver_finds_the_same_best_as_brute_force(seed):
     pick = random.Random(seed)
     s = student(grade=pick.choice([9, 10, 11]), family=pick.choice(list(p.FAMILIES)),
@@ -161,6 +161,16 @@ def test_lower_scores_never_give_more_credit():
                     rows = p.usable_awards(c, {exam: score}, family)
                     values.append(max((r["credits"] for r in rows), default=0))
                 assert values == sorted(values), (c["key"], exam, values)
+
+
+def test_equally_useful_credit_picks_the_larger_total():
+    # Found by trying random students. Every exam is already taken, so both runs have the
+    # same scores, but the page showed 31 credits and then 34 "with lower scores".
+    s = student(colleges=[(BY_KEY["vt"], 1)], limit=0, family="law",
+                taken={"apush": 3, "ib_frenb": 7, "seminar": 5, "art3d": 5, "ib_mathaa": 5,
+                       "world": 4, "env": 3, "stats": 3, "ib_bus": 7, "ib_hist": 4})
+    total = p.make_plan(s)["totals"][0]
+    assert total["semester"] == total["low_semester"] >= 34
 
 
 def test_no_exams_still_gives_an_answer():

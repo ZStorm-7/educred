@@ -51,7 +51,7 @@ export default function Journey({ profile, change, catalog }) {
               <button type="button" className="btn soft" aria-pressed={profile.saved.includes(a.name)} onClick={() => flip("saved", a.name)}
                 aria-label={`${profile.saved.includes(a.name) ? "Remove" : "Add"} ${a.name}`}>{profile.saved.includes(a.name) ? "Added" : "Add"}</button></div></article>))}</div>
         {!more && list.length > 6 && <button type="button" className="btn soft" onClick={() => setMore(true)}>Show {list.length - 6} more</button>}
-        <p className="hint">Check each website for age limits, costs and deadlines. We don't list those because they change.</p>
+        <p className="hint">We picked these ourselves. Check each website for age limits, costs and deadlines. We don't list those because they change.</p>
       </section>
 
       <section><h2>Where this major can lead</h2>

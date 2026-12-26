@@ -131,6 +131,7 @@ function ClassSheet({ card, profile, change, catalog, onClose }) {
         <div className="good"><h3>Good</h3><ul>{card.good.map((g) => <li key={g}>{g}</li>)}</ul></div>
         <div className="bad"><h3>Not so good</h3>{card.bad.length ? <ul>{card.bad.map((g) => <li key={g}>{g}</li>)}</ul> : <p>Nothing big to worry about.</p>}</div>
       </div>
+      <p className="hint">How heavy a class is and how it fits your major are our own advice. Credit rules and exam results link to their sources.</p>
       <h3>What score do you expect?</h3>
       <Choices label="Expected score" value={guess} onChange={setGuess} options={[3, 4, 5].map((n) => [n, String(ib ? n + 2 : n)])} />
       <p className="hint">Your plan updates when you change this, and a class can move or drop out.

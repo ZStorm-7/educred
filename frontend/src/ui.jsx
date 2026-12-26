@@ -27,8 +27,9 @@ export function Sheet({ title, onClose, children }) {
   const box = useRef(null);
   useEffect(() => {
     const dialog = box.current;
+    const opener = document.activeElement;
     dialog.showModal();
-    return () => dialog.close();
+    return () => { dialog.close(); opener?.focus(); };   // go back to the class that was tapped
   }, []);
   return (
     <dialog ref={box} className="sheet" aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }}

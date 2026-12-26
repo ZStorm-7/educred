@@ -20,6 +20,7 @@ COLLEGES = {c["id"]: c for c in CREDIT["colleges"]}
 CORE, HELPFUL, ELECTIVE = 3, 1.5, 0.5
 SKIP_VALUE = 1.5       # skipping a course without getting credits
 FIT = {"core": 3.0, "helpful": 1.5, "other": 0.0}  # push toward the major
+TIE = 0.000005  # only big enough to break a tie
 SAFE_WEIGHT = 100      # in "safe everywhere", the lowest college matters most
 EFFORT = 0.35          # small cost for harder classes, so ties go to the lighter one
 
@@ -181,13 +182,15 @@ def solve(profile, fixed=None, best_at=None):
         objective = SAFE_WEIGHT * worst + objective * 0.25 if possible else objective
     small = pulp.lpSum((FIT[fit(e, family)] - EFFORT * EXAMS[e]["load"] - 0.01 * (0 if y == IB_YEAR else y)) * v
                        for (e, y), v in take.items())
-    model += objective + small
-    model.solve(pulp.HiGHS(msg=False, timeLimit=10))
+    # Two sets of credit can be equally useful. Then take the one with more credits.
+    ties = pulp.lpSum(TIE * r["credits"] * COLLEGES[cid]["factor"] * w for cid, rows in used.items() for r, w in rows)
+    model += objective + small + ties
+    model.solve(pulp.HiGHS(msg=False, timeLimit=10, gapRel=0))
     if model.status != pulp.LpStatusOptimal:
         raise RuntimeError("No plan found")
     plan = {e: y for (e, y), v in take.items() if v.value() > 0.5}
     awards = {cid: [r for r, w in rows if w.value() > 0.5] for cid, rows in used.items()}
-    return plan, awards, pulp.value(model.objective)
+    return plan, awards, pulp.value(objective + small)
 
 
 def best_possible(profile):
@@ -354,6 +357,9 @@ def make_plan(profile):
     for college in covered:
         rows, low = awards[college["id"]], low_awards[college["id"]]
         credits, low_credits = total_for(rows, college), total_for(low, college)
+        # Near a college's cap, the lower scores can fill the space with bigger but less useful
+        # credits. That isn't a real gain, so a lower score never shows more than the higher one.
+        low_credits = min(low_credits, credits)
         useful = sum(r["credits"] for r in rows if award_value(r, college, profile["family"]) > r["credits"] * college["factor"] + .01)
         totals.append(dict(id=college["id"], short=college["short"], name=college["name"], unit=college["unit"],
                            credits=credits, semester=semester(college, credits), useful=semester(college, useful),

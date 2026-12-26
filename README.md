@@ -1,5 +1,7 @@
 # Educred
 
+**Try it:** https://educred.deployxa.online (click "Try an example")
+
 Educred helps high school students choose AP and IB classes that fit their major and earn credit at the colleges they want. Made for Cosmo Hacks 2026 (Tech for Student & Community Life).
 
 ## What it does
@@ -20,7 +22,7 @@ Educred helps high school students choose AP and IB classes that fit their major
 - two exams for the same college course count once
 - each college's credit cap
 
-"Best overall" counts favorite colleges more. "Good everywhere" raises the college that would do worst. `backend/test_planner.py` compares the solver with trying every possible plan on 40 random small cases.
+"Best overall" counts favorite colleges more. "Good everywhere" raises the college that would do worst. `backend/test_planner.py` compares the solver with trying every possible plan on 120 random small cases.
 
 ## Run it
 

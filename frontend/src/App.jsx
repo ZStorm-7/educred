@@ -76,8 +76,8 @@ export default function App() {
         </div>
       </header>
       {example && (
-        <p className="notice"><span className="wrap">This is an example: a ninth grader who wants to study computer science.
-          <button type="button" className="link" onClick={start}>Start my own plan</button></span></p>
+        <aside className="notice" aria-label="Example plan"><span className="wrap">This is an example: a ninth grader who wants to study computer science.
+          <button type="button" className="link" onClick={start}>Start my own plan</button></span></aside>
       )}
       <main id="main" tabIndex={-1} className="wrap page">
         <Screen profile={profile} change={change} catalog={catalog.data} />
