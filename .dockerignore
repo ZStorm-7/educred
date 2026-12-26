@@ -2,4 +2,5 @@
 .git
 .venv
 data/raw
-node_modules
+**/node_modules
+**/dist

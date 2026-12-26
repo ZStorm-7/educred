@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7f4; color: #1c2b24; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { margin: 0; font-size: 2.2rem; }
+h2 { margin: 0 0 8px; font-size: 1.3rem; }
+section { margin-top: 28px; padding: 24px; background: white; border: 1px solid #d9ded8; border-radius: 10px; }
+label { display: block; margin-top: 18px; font-weight: 600; }
+input, select { width: 100%; margin-top: 6px; padding: 11px; font: inherit; color: inherit; background: white; border: 1px solid #7d8a82; border-radius: 6px; }
+button { padding: 8px 14px; font: inherit; color: #14532d; background: white; border: 1px solid #14532d; border-radius: 6px; cursor: pointer; }
+button:hover { background: #e9f2ec; }
+:focus-visible { outline: 3px solid #2f8f5b; outline-offset: 2px; }
+.hint { margin: 2px 0 0; color: #55635b; font-size: 0.92rem; }
+.matches, .chosen { margin: 6px 0 0; padding: 0; list-style: none; }
+.matches { border: 1px solid #d9ded8; border-radius: 6px; overflow: hidden; }
+.matches button { width: 100%; color: inherit; text-align: left; border: 0; border-radius: 0; }
+.matches span { color: #55635b; }
+.chosen li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #d9ded8; }
+footer { margin-top: 28px; }
+footer button { margin-top: 12px; }

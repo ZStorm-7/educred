@@ -61,5 +61,8 @@ def colleges(q: str = ""):
     return search(q)
 
 
-# Keep this last, so /api addresses are checked before web pages
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))
+# Keep this last, so /api addresses are checked before web pages.
+# The folder exists only after "npm run build".
+SITE = Path(__file__).parent.parent / "frontend" / "dist"
+if SITE.exists():
+    app.mount("/", StaticFiles(directory=SITE, html=True))
