@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 DATA = Path(__file__).parent.parent / "data" / "colleges.json"
 COLLEGES = json.loads(DATA.read_text(encoding="utf-8"))["colleges"]
@@ -58,3 +59,7 @@ def health():
 @app.get("/api/colleges")
 def colleges(q: str = ""):
     return search(q)
+
+
+# Keep this last, so /api addresses are checked before web pages
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))
