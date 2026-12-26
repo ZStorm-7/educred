@@ -42,3 +42,21 @@ def test_suggestions_stay_in_the_state_and_range():
 def test_credit_rules_only_for_covered_colleges():
     assert web.get("/api/credit/234076").json()["short"] == "UVA"
     assert web.get("/api/credit/1").status_code == 404
+
+
+def test_cost_uses_the_general_major_and_says_so():
+    body = web.get("/api/cost?cip=11.0701&college=234076&college=211440").json()
+    uva, cmu = body["colleges"]
+    assert uva["tuition_in"] < uva["tuition_out"] and uva["pay"]["exact"] is False
+    assert cmu["pay"]["exact"] is True and body["nation"]
+    assert web.get("/api/cost?cip=zz&college=1").json()["colleges"] == []
+
+
+def test_sources_list_every_policy_page_once():
+    pages = web.get("/api/sources").json()
+    assert len({p["url"] for p in pages}) == len(pages) and all(p["colleges"] for p in pages)
+
+
+def test_plan_can_be_kept_to_a_few_exams():
+    body = web.post("/api/plan", json={**ANSWERS, "most": 2}).json()
+    assert sum(len(y["classes"]) for y in body["years"]) == 2

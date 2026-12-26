@@ -22,6 +22,8 @@ def allowed(plan, s):
     done, years = s["taken"], p.years_left(s)
     if any(list(plan.values()).count(y) > s["limit"] for y in years):
         return False
+    if s.get("most") is not None and len(plan) + len(done) > max(s["most"], len(done)):
+        return False
     if any(a in plan and b in plan for a, b in p.ONE_OF):
         return False
     if "research" in plan and "seminar" not in done and not plan.get("seminar", 99) < plan["research"]:
@@ -100,6 +102,7 @@ def test_solver_finds_the_same_best_as_brute_force(seed):
                 math=pick.choice(["algebra2", "precalc", "calculus"]), offered=pick.sample(AP, 6),
                 languages=["spanlang", "french"], limit=pick.choice([1, 2, 3]), guess=pick.choice([3, 4, 5]),
                 heavy_limit=pick.choice([None, 1, 2]), priority=pick.choice(["best", "safe"]),
+                most=pick.choice([None, None, 2, 4]),
                 colleges=[(BY_KEY[k], w) for k, w in zip(pick.sample(list(BY_KEY), 3), [3, 2.5, 2])])
     assert p.solve(s)[2] == pytest.approx(brute_force(s), abs=1e-3)
 
@@ -194,3 +197,23 @@ def test_every_row_has_a_source_and_date_and_is_marked():
         for r in c["rows"]:
             assert r["source_url"].startswith("https://") and r["checked_on"] and r["verified"] in (True, False)
             assert all(e in p.EXAMS for e in r["exams"])
+
+
+def test_georgia_tech_counts_one_government_exam():
+    assert credits("gatech", {"usgov": 5, "compgov": 5}) == 3
+
+
+def test_unc_economics_needs_a_4_on_both():
+    assert credits("unc", {"micro": 3, "macro": 3}) == 3
+    assert credits("unc", {"micro": 4, "macro": 4}) == 7
+
+
+def test_florida_stops_at_45_and_gives_every_public_university_the_same():
+    top = {e: 5 for e in ["bio", "chem", "calcbc", "apush", "world", "euro", "lang", "lit", "arthist", "precalc", "micro", "macro"]}
+    assert 42 <= credits("florida", top) <= 45
+    assert credits("florida1", {"calcbc": 4}) == credits("florida", {"calcbc": 4}) == 8
+
+
+def test_most_counts_exams_already_taken():
+    s = student(taken={"hug": 4, "bio": 4}, most=5)
+    assert len(p.solve(s)[0]) == 3

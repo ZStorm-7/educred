@@ -1,0 +1,139 @@
+{
+  "name": "Educred: did a college change its rules?",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Once a month",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Get our list of pages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "url": "https://educred.deployxa.online/api/sources",
+        "options": {}
+      }
+    },
+    {
+      "id": "3",
+      "name": "One page at a time",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all();"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Open the college page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5",
+      "name": "Find missing courses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Runs in an n8n Code node, once for all items. Each item has the page we read\n// (\"page\"), and the course numbers our rules use (\"courses\").\n// If a course number is gone from the page, the college may have changed its rules.\nfunction check(items) {\n  const problems = [];\n  for (const { url, colleges, courses, page } of items) {\n    const who = colleges.length > 3 ? `${colleges.length} colleges` : colleges.join(\", \");\n    if (typeof page !== \"string\" || page.length < 2000) {\n      problems.push(`${who}: couldn't read the page. Open it yourself: ${url}`);\n      continue;\n    }\n    const gone = courses.filter((c) => !page.includes(c));\n    if (gone.length === courses.length && courses.length > 0) problems.push(`${who}: the page has no course numbers in it, so check it by hand: ${url}`);\n    else if (gone.length > 0) problems.push(`${who}: ${gone.join(\", \")} not found. The rules may have changed: ${url}`);\n  }\n  return problems;\n}\n\nconst sources = $(\"One page at a time\").all().map((i) => i.json);\nconst pages = $input.all().map((i) => i.json.data);\nconst problems = check(sources.map((s, i) => ({ ...s, page: pages[i] })));\nreturn problems.length ? [{ json: { count: problems.length, message: \"Educred monthly check\\n\\n\" + problems.join(\"\\n\") } }] : [];"
+      }
+    }
+  ],
+  "connections": {
+    "Once a month": {
+      "main": [
+        [
+          {
+            "node": "Get our list of pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get our list of pages": {
+      "main": [
+        [
+          {
+            "node": "One page at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One page at a time": {
+      "main": [
+        [
+          {
+            "node": "Open the college page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open the college page": {
+      "main": [
+        [
+          {
+            "node": "Find missing courses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

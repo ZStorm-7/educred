@@ -1,9 +1,13 @@
+export const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+
 // The student's answers. They live in this browser only.
 export const EMPTY = {
   grade: null, program: null, state: "", major: null, family: null,
   colleges: [],            // favorite first; each has a group: dream, reach, match or safety
   offered: "all", taken: {}, math: null, language: "",
   limit: null, time: null, guess: null, priority: null,
+  most: null,              // total AP exams, if the student wants fewer
+  lang: "en",              // the Summary can be in Spanish
   kinds: [], scores: {},   // scores: a guess for one class, if it differs from "guess"
   saved: [], done: [],     // things to do outside class
   finished: false,
@@ -49,7 +53,7 @@ export function question(profile, catalog, changes = {}) {
     grade: p.grade, family: p.family, program: p.program, math: p.math ?? "algebra2",
     offered: p.offered === "all" ? catalog.exams.map((e) => e.id) : p.offered,
     taken: p.taken, languages: p.language ? languageExams(p.language) : [],
-    colleges: p.colleges.map((c) => c.id), limit: p.limit ?? 3, guess: p.guess ?? 4,
+    colleges: p.colleges.map((c) => c.id), limit: p.limit ?? 3, most: p.most ?? null, guess: p.guess ?? 4,
     scores: p.scores, time: p.time ?? "some", priority: p.priority ?? "best",
   };
 }
@@ -68,5 +72,5 @@ export const percent = (rate) => (rate == null ? "Not reported" : `${Math.round(
 export const dollars = (n) => (n == null ? "Not reported" : `$${n.toLocaleString("en-US")}`);
 export const number = (n) => (Number.isInteger(n) ? n : n.toFixed(1));
 
-export const day = (iso) => new Date(`${iso}T12:00`)
-  .toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+export const day = (iso, locale = "en-US") => new Date(`${iso}T12:00`)
+  .toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" });

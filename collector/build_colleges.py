@@ -19,6 +19,8 @@ FIELDS = {
     "students": "latest.student.size",
     "graduation_rate": "latest.completion.consumer_rate",
     "net_price": "latest.cost.avg_net_price.overall",
+    "tuition_in": "latest.cost.tuition.in_state",
+    "tuition_out": "latest.cost.tuition.out_of_state",
     "earnings": "latest.earnings.10_yrs_after_entry.median",
     "math_low": "latest.admissions.sat_scores.25th_percentile.math",
     "math_high": "latest.admissions.sat_scores.75th_percentile.math",

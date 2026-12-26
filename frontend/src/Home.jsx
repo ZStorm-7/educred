@@ -22,13 +22,13 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
           <div>
             <article className="c-sky"><h3>A plan for each year</h3><p>It fits your school, your math level and your free time. It also says why each class is there and what's not so good about it.</p></article>
             <article className="c-pink"><h3>Credit at your colleges</h3><p>Compare your dream, reach, match and safety colleges. Then see what happens if you score one point lower.</p></article>
-            <article className="c-butter"><h3>A list beyond classes</h3><p>Clubs, contests, volunteering and careers that match your major. No AP or IB at your school? You still get a plan.</p></article>
+            <article className="c-butter"><h3>A list beyond classes</h3><p>Clubs, contests, volunteering and careers that match your major. See costs and pay too. No AP or IB at your school? You still get a plan.</p></article>
           </div>
         </section>
 
         <section className="wrap checked">
           <h2>Colleges with credit rules</h2>
-          <p>Every rule links to the college's own page and shows the day we read it. You can add any of 2,649 US colleges, and we'll point you to the rules we don't have yet.</p>
+          <p>Every rule links to an official page and shows the day we read it. You can add any of 2,649 US colleges, and we'll point you to the rules we don't have yet.</p>
           <ul>{(catalog?.covered ?? []).map((c) => <li key={c.id}><Out href={c.source_url}>{shortName(c.name)}</Out></li>)}</ul>
         </section>
       </main>

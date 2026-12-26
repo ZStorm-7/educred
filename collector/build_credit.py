@@ -5,6 +5,8 @@ Each line is:  exam | lowest score | college courses | credits | note
   ~COURSE   elective credit: counts toward graduation, not toward a course
   EXEMPT    lets you skip a course or requirement, but gives no credits
   a+b       both exams are needed
+After the note come two optional parts: the school inside the college, and a
+name shared by rows where only one can count.
 
 After building, the script looks for every course number in the saved page and
 stops if one is missing, so a typing mistake can't slip in quietly.
@@ -753,19 +755,288 @@ spanlit | 4 | EXEMPT language requirement | 0
 spanlit | 5 | SPAN 1200 | 1
 stats | 5 | EXEMPT STAT 1010 | 0 | A waiver for STAT 1010 or 1110.
 """),
+"unc": dict(
+    name="University of North Carolina at Chapel Hill", short="UNC", raw="unc.md", year="2026-2027",
+    ap="https://catalog.unc.edu/policies-procedures/credit-evaluation/", ib="same",
+    unit="credits", factor=1, cap=75,
+    note="UNC accepts up to 75 transfer hours in total, and each department has the final say.",
+    rows="""
+afam | 3 | ~AAAD elective | 3
+afam | 4 | AAAD 231 | 3
+art2d | 3 | ~Studio Art elective | 3
+art2d | 4 | ARTS 102 | 3
+art3d | 3 | ~Studio Art elective | 3
+art3d | 4 | ARTS 103 | 3
+arthist | 3 | ARTH 152 | 3
+draw | 3 | ~Studio Art elective | 3
+draw | 4 | ARTS 104 | 3
+bio | 3 | BIOL 101, BIOL 101L | 4
+calcab | 3 | MATH 231 | 4 | Also gives MATH 110P and 129P, which have no credit hours.
+calcbc | 3 | MATH 231, MATH 232 | 8 | Also gives MATH 110P and 129P, which have no credit hours.
+precalc | 3 | EXEMPT MATH 110P, MATH 129P | 0
+chem | 3 | CHEM 101, CHEM 101L | 4
+chem | 5 | CHEM 101, CHEM 101L, CHEM 102, CHEM 102L | 8
+chinese | 3 | CHIN 203 | 4
+compgov | 3 | ~Political Science elective | 3
+compgov | 4 | POLI 130 | 3
+csa | 3 | COMP 101 | 3
+csa | 5 | COMP 110 | 3
+micro | 3 | ~Economics elective | 3 | Micro or Macro counts, not both, unless you score 4 on each. | | econ
+macro | 3 | ~Economics elective | 3 | Micro or Macro counts, not both, unless you score 4 on each. | | econ
+micro | 4 | ECON 100 | 3 | With a 4 on Macro too, you get ECON 101 as well. | | econ
+macro | 4 | ECON 100 | 3 | With a 4 on Micro too, you get ECON 101 as well. | | econ
+micro+macro | 4+4 | ECON 100, ECON 101 | 7 | | | econ
+lang | 3 | ~English elective | 3
+lit | 3 | ~English elective | 3
+lit | 5 | ENGL 190 | 3
+env | 3 | ~Environmental Studies elective | 3
+env | 4 | ENEC 202 | 4
+euro | 3 | HIST 104 | 3
+french | 3 | ~French elective | 3
+french | 4 | ~French elective, FREN 203 | 6
+french | 5 | ~French elective, FREN 203, FREN 204 | 9
+hug | 3 | GEOG 120 | 3
+german | 3 | ~German elective | 3
+german | 4 | ~German elective, GERM 203 | 6
+german | 5 | ~German elective, GERM 203, GERM 204 | 9
+italian | 3 | ~Italian elective | 3
+italian | 4 | ~Italian elective, ITAL 203 | 6
+italian | 5 | ~Italian elective, ITAL 203, ITAL 204 | 9
+japanese | 3 | ~Japanese elective | 3
+japanese | 4 | JAPN 203 | 4
+latin | 3 | ~Latin elective | 3
+latin | 4 | LATN 203 | 3
+latin | 5 | LATN 203, LATN 204 | 6
+music | 3 | MUSC 121 | 3
+music | 5 | MUSC 121, MUSC 130, MUSC 131 | 7
+phys1 | 3 | ~Physics elective | 3
+phys1 | 4 | PHYS 114 | 4
+phys2 | 3 | ~Physics elective | 3
+phys2 | 4 | PHYS 115 | 4
+physcm | 3 | ~Physics elective | 3
+physcm | 4 | PHYS 114 | 4
+physcem | 3 | ~Physics elective | 3
+physcem | 4 | PHYS 115 | 4
+psych | 3 | ~Psychology elective | 3
+psych | 4 | PSYC 101 | 3
+spanlang | 3 | ~Spanish elective | 3
+spanlang | 4 | ~Spanish elective, SPAN 203 | 6
+spanlang | 5 | ~Spanish elective, SPAN 203, SPAN 204 | 9
+spanlit | 3 | ~Spanish elective | 3
+spanlit | 4 | ~Spanish elective, SPAN 203 | 6
+spanlit | 5 | ~Spanish elective, SPAN 203, SPAN 204, SPAN 261 | 12
+stats | 3 | STOR 151 | 3
+stats | 4 | STOR 155 | 3
+usgov | 3 | ~Political Science elective | 3
+usgov | 4 | POLI 100 | 3
+apush | 3 | HIST 102 | 3
+world | 3 | HIST 103 | 3
+ib_art | 4 | ARTS 104 | 3
+ib_bio | 4 | BIOL 101, BIOL 101L | 4
+ib_chem | 4 | CHEM 101, CHEM 101L | 4
+ib_chem | 5 | CHEM 101, CHEM 101L, CHEM 102, CHEM 102L | 8
+ib_econ | 4 | ECON 101 | 4
+ib_eng | 4 | ENGL 191 | 3
+ib_englit | 4 | ENGL 191 | 3 | Listed as English A HL.
+ib_frenb | 4 | FREN 203, FREN 204 | 6
+ib_hist | 4 | ~HIST elective | 3
+ib_mathaa | 4 | MATH 231, MATH 232 | 8
+ib_mathai | 4 | MATH 231 | 4
+ib_music | 4 | MUSC 141 | 3 | Listed as Music Comp HL.
+ib_phil | 4 | ~Philosophy elective | 3
+ib_phil | 5 | PHIL 101 | 3
+ib_phys | 4 | ~Physics elective | 3
+ib_phys | 7 | PHYS 114, PHYS 115 | 8
+ib_psych | 4 | PSYC 101 | 3
+ib_spanb | 4 | SPAN 203, SPAN 204 | 6
+"""),
+"gatech": dict(
+    name="Georgia Institute of Technology-Main Campus", short="Georgia Tech", raw="georgia_tech.md", year="2026-2027",
+    ap="https://catalog.gatech.edu/academics/undergraduate/credit-tests-scores/advanced-placement-exams/", ib=None,
+    unit="credits", factor=1, cap=None,
+    note="Course numbers with X are elective credit. Exams must be finished before you enroll.",
+    rows="""
+afam | 4 | ~HTS 1XXX | 3
+arthist | 4 | ID 2242 | 3
+bio | 4 | BIOS 1107, BIOS 1107L | 4
+calcab | 4 | MATH 1551 | 2
+calcbc | 4 | MATH 1551, MATH 1552 | 6
+precalc | 4 | MATH 1113 | 4
+chem | 4 | CHEM 1211K | 4
+chem | 5 | CHEM 1310 | 4
+chinese | 3 | CHIN 1001, CHIN 1002 | 8 | A 3 counts for first-year students only.
+chinese | 4 | CHIN 1002, CHIN 2001, CHIN 2002 | 10
+chinese | 5 | CHIN 2001, CHIN 2002, ~CHIN 3XXX | 9
+csa | 4 | CS 1301 | 3
+csp | 4 | ~CS 1XXX | 3
+lang | 4 | ENGL 1101 | 3
+lit | 4 | ENGL 1101 | 3
+env | 4 | EAS 1600 | 4
+euro | 4 | HTS 1031 | 3
+french | 3 | FREN 1001, FREN 1002 | 6 | A 3 counts for first-year students only.
+french | 4 | FREN 1002, FREN 2001, FREN 2002 | 9
+french | 5 | FREN 2001, FREN 2002, ~FREN 3XXX | 9
+german | 3 | GRMN 1001, GRMN 1002 | 6 | A 3 counts for first-year students only.
+german | 4 | GRMN 1002, GRMN 2001, GRMN 2002 | 9
+german | 5 | GRMN 2001, GRMN 2002, ~GRMN 3XXX | 9
+compgov | 4 | INTA 1200 | 3 | Credit for US or Comparative Government, not both. | | gov
+usgov | 4 | POL 1101 | 3 | Credit for US or Comparative Government, not both. | | gov
+hug | 4 | ~SS 1XXX | 3
+italian | none
+japanese | 3 | JAPN 1001, JAPN 1002 | 8 | A 3 counts for first-year students only.
+japanese | 4 | JAPN 1002, JAPN 2001, JAPN 2002 | 10
+japanese | 5 | JAPN 2001, JAPN 2002, JAPN 3001 | 9
+latin | 4 | ~LATN 2XXX | 6
+macro | 4 | ECON 2105 | 3
+micro | 4 | ECON 2106 | 3
+music | 4 | MUSI 2700 | 3
+physcm | 5 | PHYS 2211 | 4 | With a 4, you can take a test at Georgia Tech to earn it.
+physcem | 5 | PHYS 2212 | 4 | With a 4, you can take a test at Georgia Tech to earn it.
+phys1 | 4 | PHYS 1111K | 4
+phys2 | 4 | ~PHYS 2XXX | 3
+psych | 4 | PSYC 1101 | 3
+spanlang | 3 | SPAN 1001, SPAN 1002 | 6 | A 3 counts for first-year students only.
+spanlang | 4 | SPAN 1002, SPAN 2001, SPAN 2002 | 9
+spanlang | 5 | SPAN 2001, SPAN 2002, ~SPAN 3XXX | 9
+spanlit | 3 | SPAN 1001, SPAN 1002 | 6 | A 3 counts for first-year students only.
+spanlit | 4 | SPAN 1002, SPAN 2001, SPAN 2002 | 9
+spanlit | 5 | SPAN 2001, SPAN 2002, SPAN 3050 | 9
+stats | none
+art2d | 4 | ~ARCH 1XXX | 3
+art3d | 4 | ~ARCH 1XXX | 3
+draw | none
+apush | 4 | HIST 2111 | 3
+world | 4 | ~HTS 1XXX | 3
+"""),
+# One state list covers every public university in Florida
+"florida": dict(
+    names=[("University of Florida", "UF"), ("Florida State University", "Florida State"), ("University of Central Florida", "UCF"),
+           ("University of South Florida", "USF"), ("Florida International University", "FIU"), ("Florida Atlantic University", "FAU"),
+           ("Florida Agricultural and Mechanical University", "Florida A&M"), ("Florida Gulf Coast University", "FGCU"),
+           ("University of North Florida", "UNF"), ("University of West Florida", "West Florida"),
+           ("Florida Polytechnic University", "Florida Poly"), ("New College of Florida", "New College")],
+    raw="florida.md", year="Effective August 2026",
+    ap="https://www.tsc.fl.edu/media/divisions/admissions-and-recruiting/forms/ACC-Credit-by-Exam-Equivalencies-Fall-2026.pdf", ib="same",
+    unit="credits", factor=1, cap=45,
+    note="Florida's state list sets the least credit every public university must give, up to 45 credits. A university can give more, so check its own page too.",
+    rows="""
+art2d | 3 | ART X201C | 3
+art3d | 3 | ART X203C | 3
+draw | 3 | ART X300C | 3
+arthist | 3 | ARH X000 | 3
+arthist | 4 | ARH X000, ARH X050 | 6 | ARH X051 can replace ARH X050.
+bio | 3 | BSC X005 | 4
+bio | 4 | BSC X010 | 4
+bio | 5 | BSC X010, BSC X011 | 8
+calcab | 3 | MAC X311 | 4
+calcbc | 3 | MAC X311 | 4
+calcbc | 4 | MAC X311, MAC X312 | 8
+precalc | 3 | MAC X140 | 3
+precalc | 4 | MAC X140, MAC X114 | 6 | MAC X147 can replace both.
+research | 3 | ~IDS XXXX | 3
+seminar | 3 | IDS 1350 | 3
+chem | 3 | CHM X020 | 4
+chem | 4 | CHM X045 | 4
+chem | 5 | CHM X045, CHM X046 | 8
+chinese | 3 | Intermediate Chinese (one semester) | 3
+chinese | 4 | Intermediate Chinese (two semesters) | 6
+csa | 3 | CGS X075 | 3
+csp | 3 | COP X000 | 3
+macro | 3 | ECO X013 | 3
+micro | 3 | ECO X023 | 3
+lang | 3 | ENC X101 | 3
+lang | 4 | ENC X101, ENC X102 | 6
+lit | 3 | ENC X101 | 3 | Can be a literature course instead.
+lit | 4 | ENC X101, LIT X005 | 6 | ENC X102 can replace LIT X005.
+lang+lit | 3+3 | ENC X101, Literature course | 6
+lang+lit | 4+3 | ENC X101, ENC X102, Literature course | 9
+env | 3 | EVR X001 | 3
+euro | 3 | EUH X009 | 3
+euro | 4 | EUH X000, EUH X001 | 6
+french | 3 | Intermediate French (one semester) | 3
+french | 4 | Intermediate French (two semesters) | 6
+german | 3 | Intermediate German (one semester) | 3
+german | 4 | Intermediate German (two semesters) | 6
+italian | 3 | Intermediate Italian (one semester) | 3
+italian | 4 | Intermediate Italian (two semesters) | 6
+japanese | 3 | Intermediate Japanese (one semester) | 3
+japanese | 4 | Intermediate Japanese (two semesters) | 6
+latin | 3 | EXEMPT LNW X700 | 0 | The list names the course but not how many credits. Ask the university.
+compgov | 3 | CPO X001 | 3
+usgov | 3 | POS X041 | 3
+hug | 3 | GEO X400 | 3
+music | 3 | MUT X001 | 3
+phys1 | 3 | PHY X053 | 4
+phys2 | 3 | PHY X054 | 4
+physcem | 3 | PHY X054 | 4
+physcem | 4 | PHY X049 | 4
+physcm | 3 | PHY X053 | 4
+physcm | 4 | PHY X048 | 4
+psych | 3 | PSY X012 | 3
+spanlang | 3 | Intermediate Spanish (one semester) | 3
+spanlang | 4 | Intermediate Spanish (two semesters) | 6
+spanlit | 3 | Introductory Spanish literature (one semester) | 3
+spanlit | 4 | Introductory Spanish literature (two semesters) | 6
+stats | 3 | STA X023 | 3
+apush | 3 | AMH X000 | 3
+apush | 4 | AMH X010, AMH X020 | 6
+world | 3 | WOH X022 | 3
+ib_bio | 4 | BSC X005, BSC X010 | 3 | The list promises at least 3 credits for a 4, but names two courses.
+ib_bio | 5 | BSC X005, BSC X010 | 6
+ib_bus | 4 | GEB X011 | 3
+ib_bus | 5 | GEB X011, ~Business course | 6
+ib_chem | 4 | CHM X020 | 3
+ib_chem | 5 | CHM X020, CHM X045 | 6
+ib_cs | 4 | CGS X100 | 3
+ib_cs | 5 | COP X000, CGS X100 | 6
+ib_econ | 4 | ECO X000 | 3
+ib_econ | 5 | ECO X013, ECO X023 | 6
+ib_eng | 4 | ENC X101 | 3
+ib_eng | 5 | ENC X101, ENC X102 | 6
+ib_englit | 4 | ENC X141 | 3
+ib_englit | 5 | ENC X141, LIT X000 | 6
+ib_film | 4 | FIL X000 | 3
+ib_film | 5 | FIL X000, FIL X002 | 6
+ib_frenb | 4 | Elementary French II | 3
+ib_frenb | 5 | Elementary French II, Intermediate French I | 6
+ib_geo | 4 | GEA X000 | 3
+ib_geo | 5 | GEO X200, GEO X400 | 6
+ib_glopol | 4 | INR X002 | 3
+ib_glopol | 5 | INR X002, ~Politics course | 6
+ib_hist | 4 | WOH X030 | 3
+ib_hist | 5 | WOH X030, AMH X010 | 6 | AMH X020 can replace AMH X010.
+ib_mathaa | 4 | MAC X105 | 3
+ib_mathaa | 5 | MAC X105, MAC X311 | 6
+ib_mathai | 4 | MAC X140 | 3
+ib_mathai | 5 | MAC X140, MAC X147 | 6
+ib_music | 4 | MUL X010 | 3
+ib_music | 5 | MUL X010, ~Music course | 6
+ib_phil | 4 | PHI X010 | 3
+ib_phil | 5 | PHI X010, ~Philosophy course | 6
+ib_phys | 4 | PHY X020 | 3 | The list promises at least 3 credits for a 4, but names more than one course.
+ib_phys | 5 | PHY X020, PHY X053 | 6 | PHY X053 and X054 is the other choice.
+ib_psych | 4 | PSY X012 | 3
+ib_psych | 5 | PSY X012, ~Psychology course | 6
+ib_anth | 4 | ANT X410 | 3
+ib_anth | 5 | ANT X410, ~Anthropology course | 6
+ib_spanb | 4 | Elementary Spanish II | 3
+ib_spanb | 5 | Elementary Spanish II, Intermediate Spanish I | 6
+ib_art | 4 | ART X012 | 3
+ib_art | 5 | ART X012, ~Art course | 6
+"""),
 }
 
 
 def parse(line):
-    parts = [p.strip() for p in line.split("|")] + [""] * 5
-    exams, low, courses, credits, note, school = parts[:6]
+    parts = [p.strip() for p in line.split("|")] + [""] * 6
+    exams, low, courses, credits, note, school, once = parts[:7]
     if low == "none":
-        return dict(exams={exams: None}, kind="none", courses=[], credits=0, note="", school="")
+        return dict(exams={exams: None}, kind="none", courses=[], credits=0, note="", school="", once="")
     needs = dict(zip(exams.split("+"), map(int, low.split("+"))))
     kind = "exempt" if courses.startswith("EXEMPT") else "credit"
     names = [c.strip() for c in courses.replace("EXEMPT", "").split(",")]
     return dict(
-        exams=needs, kind=kind, credits=float(credits), note=note, school=school,
+        exams=needs, kind=kind, credits=float(credits), note=note, school=school, once=once,
         courses=[dict(name=n.lstrip("~"), elective=n.startswith("~")) for n in names])
 
 
@@ -795,13 +1066,14 @@ def main():
             day = checked_by_hand.get((key, "+".join(r["exams"]), scores))
             r["verified"] = bool(day)
             r["checked_on"] = day or CHECKED
-        out.append(dict(key=key, id=ids[c["name"]], name=c["name"], short=c["short"], unit=c["unit"],
-                        factor=c["factor"], cap=c["cap"], note=c["note"], has_ib=bool(c["ib"]),
-                        source_url=c["ap"], policy_year=c["year"], checked_on=CHECKED, rows=rows))
+        for i, (name, short) in enumerate(c.get("names") or [(c["name"], c["short"])]):
+            out.append(dict(key=f"{key}{i or ''}", id=ids[name], name=name, short=short, unit=c["unit"],
+                            factor=c["factor"], cap=c["cap"], note=c["note"], has_ib=bool(c["ib"]),
+                            source_url=c["ap"], policy_year=c["year"], checked_on=CHECKED, rows=rows))
     if missing:
         raise SystemExit(f"Not found in the saved pages: {missing}")
     Path("data/credit.json").write_text(json.dumps(dict(checked_on=CHECKED, colleges=out), indent=1))
-    print("Saved", sum(len(c["rows"]) for c in out), "rows for", len(out), "colleges")
+    print("Saved", sum(len(c["rows"].strip().splitlines()) for c in COLLEGES.values()), "rows for", len(out), "colleges")
 
 
 if __name__ == "__main__":

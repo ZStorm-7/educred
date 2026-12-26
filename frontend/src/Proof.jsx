@@ -4,6 +4,14 @@ import { day, number, shortName } from "./profile.js";
 import { Choices, Failed, Out, Waiting } from "./ui.jsx";
 import { CREDIT_SEARCH, usePlan } from "./Plan.jsx";
 
+// Opens a ready-made report on GitHub. The person reads it before sending.
+function report(college, row, exam) {
+  const score = row.kind === "none" ? "any score" : `a ${[...new Set(Object.values(row.exams))].join(" and ")}`;
+  const title = `Check credit rule: ${college.short}, ${exam}, ${score}`;
+  const body = `College: ${college.name}\nExam: ${exam}\nScore: ${score}\nWe show: ${row.credits} ${college.unit}, ${row.courses.map((c) => c.name).join(", ") || "nothing"}\nOfficial page: ${row.source_url}\n\nWhat does the college's page say?\n`;
+  return `https://github.com/ZStorm-7/educred/issues/new?${new URLSearchParams({ title, body })}`;
+}
+
 export default function Proof({ profile, catalog }) {
   const mine = profile.colleges.filter((c) => catalog.covered.some((k) => k.id === c.id)).map((c) => c.id);
   const [id, setId] = useState(mine[0] ?? catalog.covered[0].id);
@@ -48,9 +56,11 @@ export default function Proof({ profile, catalog }) {
                   : r.courses.map((c) => c.name).join(", ")}{r.kind === "credit" && r.courses.every((c) => c.elective) && " (elective)"}{r.note && <small>{r.note}</small>}</td>
                 <td data-label="Amount">{r.kind === "credit" ? `${number(r.credits)} ${college.unit}` : "No credit"}</td>
                 <td data-label="Checked"><Out href={r.source_url}>{r.checked_on}</Out>
-                  <small className={r.verified ? "yes" : "no"}>{r.verified ? "Double-checked" : "Not double-checked"}</small></td>
+                  <small className={r.verified ? "yes" : "no"}>{r.verified ? "Double-checked" : "Not double-checked"}</small>
+                  <a className="report" href={report(college, r, Object.keys(r.exams).map((e) => names[e]).join(" and "))} target="_blank" rel="noreferrer">Report a mistake<span className="sr"> in this rule (opens in a new tab)</span></a></td>
               </tr>))}</tbody></table>
         )}
+        <p className="hint">Reporting a mistake opens GitHub, which needs a free account. </p>
         <p className="hint">Looking for another college? Try the <Out href={CREDIT_SEARCH}>College Board credit search</Out>.</p>
       </>}
     </>

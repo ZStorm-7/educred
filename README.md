@@ -43,16 +43,27 @@ Run the tests with `python -m pytest backend`.
 
 | File | What's in it | Source |
 |---|---|---|
-| `data/credit.json` | 693 credit rules at 10 colleges | Each college's own page, linked in every row |
+| `data/credit.json` | 935 credit rules for 24 colleges | Each college's own page, or the state list for Florida's public universities, linked in every row |
 | `data/colleges.json` | 2,649 colleges | College Scorecard |
+| `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |
 | `data/careers.json` | 1,610 majors and their careers | NCES and BLS crosswalk; O*NET 31.1 Database (CC BY 4.0) |
 | `data/catalog.json` | 61 exams, activities, quiz | College Board 2026 scores. Which classes fit a major, how heavy they are and the activity list are our own advice |
 
 **To double-check a rule:** open its link, compare it, then add a line to `data/verified.txt` and run `python collector/build_credit.py`. The builder needs the saved college pages in `data/raw`, which aren't in the repo.
 
+## Money and privacy
+
+The Cost page asks [GradBuddy](https://gradbuddy.io) for a loan estimate. The browser talks to GradBuddy directly, so family income never reaches our server and is never saved. A shared link holds the plan inside the link itself, so we don't store that either.
+
+## Monthly check for changed rules
+
+`n8n/educred-page-check.json` is a workflow you import into n8n. Once a month it opens every college page and tells you if a course number in our rules is gone. Some pages block programs or are PDFs, so it reminds you to open those yourself. Add an email or Discord step at the end to get the message. If you edit `n8n/check.js`, run `node n8n/build.mjs`.
+
 ## Limits
 
-- We have credit rules for 10 colleges. For others we link to the College Board search.
-- MIT and Penn IB rules aren't collected yet.
+- We have credit rules for 24 colleges. Florida's 12 public universities share one state list, which sets the least they must give. For others we link to the College Board search.
+- MIT, Penn and Georgia Tech IB rules aren't collected yet.
 - Credits at MIT, Carnegie Mellon, Stanford and Penn are converted to semester credits, so they're close estimates.
+- The Spanish summary was translated by AI. A Spanish speaker still needs to check it.
+- "Price of credit" is tuition divided by 30 credits. It isn't a promise of savings.
 - Educred isn't a college adviser. Always confirm with the college.

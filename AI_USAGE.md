@@ -25,6 +25,9 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-26 | Designed and wrote all the website screens | Claude tested them at phone and computer sizes, by keyboard, and with an accessibility checker |
 | 2026-12-26 | Tested about 12,000 random students and fixed what it found | One bug made a lower score look better at a college with a credit limit. It now has its own test |
 | 2026-12-26 | Researched the judging rules, similar tools and ideas for what to add | We decide what gets built |
+| 2026-12-26 | Suggested nine more features, and built them after we said yes: costs, loan estimates, pay by major, a "too many AP exams" check, share links, mistake reports, a Spanish summary, and a monthly check for changed rules | 178 tests, browser tests on phone and computer sizes, and broken share links on purpose. The monthly check hasn't run in n8n yet |
+| 2026-12-26 | Added 242 credit rules for 14 more colleges (UNC, Georgia Tech and Florida's 12 public universities) | A second script compared 173 of the AP rules with the original tables. **No person has checked them yet** |
+| 2026-12-26 | Translated the summary into Spanish | **A Spanish speaker needs to check it** |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".
@@ -32,6 +35,7 @@ Claude also saved some of the work to GitHub from our computer, with our permiss
 ## What we still need to do ourselves
 
 - [ ] Compare the credit rules with the college pages, and record each one in `data/verified.txt`
+- [ ] Ask a Spanish speaker to read the Spanish summary
 - [ ] Review the class advice and activities
 - [ ] Read the planner until we can both explain it without help
 - [ ] Get answers from a counselor and other students, and write down what we changed because of them

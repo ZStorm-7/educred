@@ -42,6 +42,8 @@ export default function Plan({ profile, change, catalog }) {
           <a className="btn" href="#/questions">Edit my answers</a></div>
       ))}
 
+      {!neither && <Enough plan={plan} profile={profile} change={change} catalog={catalog} />}
+
       {!neither && plan.totals.length > 0 && cards.length + Object.keys(profile.taken).length > 0 && <Totals plan={plan} />}
 
       {missing.length > 0 && (
@@ -65,23 +67,41 @@ export default function Plan({ profile, change, catalog }) {
   );
 }
 
-export function Schedule({ plan, onOpen }) {
+const ENOUGH = 5;
+const RESEARCH = "https://www.edweek.org/teaching-learning/heres-what-college-board-research-says-about-how-many-ap-classes-students-should-take/2023/10";
+
+function Enough({ plan, profile, change, catalog }) {
+  const programs = Object.fromEntries(catalog.exams.map((e) => [e.id, e.program]));
+  const taken = Object.keys(profile.taken).filter((e) => programs[e] === "AP").length;
+  const total = taken + plan.years.flatMap((y) => y.classes).filter((c) => c.program === "AP").length;
+  if (profile.most) {
+    return <div className="fact enough"><p><strong>Showing your best {profile.most} AP exams{taken > 0 ? ", counting the ones you've taken" : ""}.</strong> A lighter plan leaves room for sleep, clubs and better grades.</p>
+      <button type="button" className="btn soft" onClick={() => change({ most: null })}>Show the full plan</button></div>;
+  }
+  if (total <= ENOUGH) return null;
+  return <div className="fact enough"><p><strong>Is {total} AP exams too many?</strong> College Board research found little extra benefit after about five. More can still help if you want the credit and have the time. <Out href={RESEARCH}>Read about the research</Out></p>
+    <button type="button" className="btn soft" onClick={() => change({ most: ENOUGH })}>Keep only the best {ENOUGH}</button></div>;
+}
+
+// "words" is the Spanish text on the Summary. Without it, everything is in English.
+export function Schedule({ plan, onOpen, words }) {
+  const fit = words?.fit ?? FIT;
   const Tile = onOpen ? "button" : "div";
   const tile = (c) => (
     <Tile key={c.id} {...(onOpen && { type: "button", onClick: () => onOpen(c.id) })} className={`tile ${color(c.subject)}`}>
-      <strong>{c.program} {c.name}</strong><span>{FIT[c.fit]}</span>
+      <strong>{c.program} {c.name}</strong><span>{fit[c.fit]}</span>
     </Tile>
   );
   return (
     <>
-      {plan.ib.length > 0 && <div className="ib"><h2>Grades 11 and 12: IB Higher Level</h2><div className="ib-tiles">{plan.ib.map(tile)}</div></div>}
+      {plan.ib.length > 0 && <div className="ib"><h2>{words?.ib ?? "Grades 11 and 12: IB Higher Level"}</h2><div className="ib-tiles">{plan.ib.map(tile)}</div></div>}
       {(plan.ib.length === 0 || plan.years.some((y) => y.classes.length > 0)) && (
         <div className="schedule" style={{ "--years": plan.years.length }}>
           {plan.years.map((y) => (
-            <div key={y.grade} className="year"><h2>Grade {y.grade}</h2>
+            <div key={y.grade} className="year"><h2>{words?.year?.(y.grade) ?? `Grade ${y.grade}`}</h2>
               {y.classes.map(tile)}
-              {y.classes.length === 0 && <p className="hint">No advanced class needed. A good year for honors classes and activities.</p>}
-              {y.warning && <p className="warn">{y.warning}</p>}</div>
+              {y.classes.length === 0 && <p className="hint">{words?.none ?? "No advanced class needed. A good year for honors classes and activities."}</p>}
+              {y.warning && <p className="warn">{words?.warnings?.[y.warning] ?? y.warning}</p>}</div>
           ))}
         </div>
       )}

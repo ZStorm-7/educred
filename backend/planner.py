@@ -70,6 +70,8 @@ def clash(a, b):
     """Two rows can't both count if they use the same exam or give the same course."""
     if set(a["exams"]) & set(b["exams"]):
         return True
+    if a["once"] and a["once"] == b["once"]:   # the college says only one of these counts
+        return True
     names = [{c["name"] for c in r["courses"] if not c["elective"]} for r in (a, b)]
     return bool(names[0] & names[1])
 
@@ -226,6 +228,9 @@ def add_rules(model, take, chosen, profile):
         for year in years:
             if year >= 11:
                 model += pulp.lpSum(v for (e, y), v in take.items() if y in (year, IB_YEAR)) <= profile["limit"]
+    if profile.get("most") is not None:   # "keep only the best few", counting exams already taken
+        ap = [v for e, v in chosen.items() if EXAMS[e]["program"] == "AP"]
+        model += pulp.lpSum(ap) <= max(0, profile["most"] - sum(EXAMS[e]["program"] == "AP" for e in done))
     for a, b in ONE_OF:
         if a in chosen and b in chosen:
             model += chosen[a] + chosen[b] <= 1

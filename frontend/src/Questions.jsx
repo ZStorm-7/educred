@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { get, useLoad } from "./api.js";
-import { percent, shortName } from "./profile.js";
+import { STATES, percent, shortName } from "./profile.js";
 import Search from "./Search.jsx";
 import { Logo } from "./ui.jsx";
 
-const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 const LANGUAGES = [["spanlang", "Spanish"], ["french", "French"], ["german", "German"], ["latin", "Latin"],
   ["chinese", "Chinese"], ["japanese", "Japanese"], ["italian", "Italian"], ["", "None of these"]];
 const GROUPS = [

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -22,6 +22,9 @@ MAJORS = CAREER_DATA["majors"]
 
 # Nicknames the government list is missing
 EXTRA_NICKNAMES = {"George Mason University": "GMU"}
+
+PAY = json.loads(DATA.with_name("pay.json").read_text(encoding="utf-8"))
+BY_ID = {c["id"]: c for c in COLLEGES}
 
 app = FastAPI(title="Educred")
 
@@ -135,6 +138,41 @@ def credit(college_id: int):
     return planner.COLLEGES[college_id]
 
 
+def pay(cip, college_id):
+    """Pay after graduating with this major from this college. Some colleges report
+    a major under its general name, so we try that next and say which one it is."""
+    exact = cip.replace(".", "")[:4]
+    for code in dict.fromkeys([exact, exact[:2] + "01"]):
+        found = PAY["pay"].get(code, {}).get(str(college_id))
+        if found:
+            return {"title": PAY["titles"][code], "exact": code == exact, "one": found[0], "five": found[1]}
+    return None
+
+
+@app.get("/api/cost")
+def cost(cip: str = "", college: list[int] = Query(default=[], max_length=20)):
+    """Tuition and pay for the student's colleges. The student's own details aren't sent."""
+    keep = ("id", "name", "state", "tuition_in", "tuition_out", "net_price")
+    return {"source": PAY["source"], "checked_on": PAY["checked_on"], "nation": PAY["nation"].get(cip.replace(".", "")[:4]),
+            "colleges": [{**{k: BY_ID[i][k] for k in keep}, "pay": pay(cip, i)} for i in dict.fromkeys(college) if i in BY_ID]}
+
+
+@app.get("/api/sources")
+def sources():
+    """Every policy page and the course numbers it should contain. The monthly check uses this."""
+    pages = {}
+    for college in planner.CREDIT["colleges"]:
+        for row in college["rows"]:
+            page = pages.setdefault(row["source_url"], {"url": row["source_url"], "colleges": [], "courses": []})
+            if college["short"] not in page["colleges"]:
+                page["colleges"].append(college["short"])
+            for c in row["courses"]:
+                number = c["name"].split()[-1]
+                if re.search(r"\d", number) and number not in page["courses"]:
+                    page["courses"].append(number)
+    return list(pages.values())
+
+
 Score = Literal[1, 2, 3, 4, 5]
 
 
@@ -148,6 +186,7 @@ class Profile(BaseModel):
     languages: list[str] = []
     colleges: list[int] = Field(default=[], max_length=20)   # best-loved first
     limit: int = Field(default=3, ge=0, le=8)
+    most: int | None = Field(default=None, ge=1, le=20)      # total AP exams, if the student wants fewer
     guess: Score = 4
     scores: dict[str, Score] = {}
     time: Literal["little", "some", "lots"] = "some"
@@ -167,7 +206,7 @@ def plan(answers: Profile):
         "languages": answers.languages, "scores": answers.scores, "guess": answers.guess,
         # The first college counts three times, the second two and a half, and so on down to one
         "colleges": [(c, max(1, 3 - i / 2)) for i, c in enumerate(ranked)],
-        "limit": answers.limit, "priority": answers.priority, "ap_too": answers.program == "both",
+        "limit": answers.limit, "most": answers.most, "priority": answers.priority, "ap_too": answers.program == "both",
         "heavy_limit": {"little": 1, "some": 2, "lots": None}[answers.time],
     })
 
