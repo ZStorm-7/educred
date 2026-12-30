@@ -1,10 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Logo = () => (
   <a className="logo" href="#/home"><img src="/favicon.svg" alt="" width="28" height="28" />Educred</a>
 );
 
-export const Waiting = ({ text = "Working on it" }) => <p className="waiting" role="status">{text}…</p>;
+// The free server falls asleep when nobody visits, so say so if it takes long
+export function Waiting({ text = "Working on it" }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setSlow(true), 4000); return () => clearTimeout(t); }, []);
+  return <p className="waiting" role="status">{text}…{slow && " The server may be waking up. This can take up to a minute."}</p>;
+}
 
 export const Failed = ({ onRetry }) => (
   <div className="empty" role="alert">

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { get, useLoad } from "./api.js";
-import { STATES, percent, shortName } from "./profile.js";
+import { STATES, hasExams, isGrade, isYoung, percent, scoreText, shortName } from "./profile.js";
+import { Scenery, Sides } from "./Plants.jsx";
 import Search from "./Search.jsx";
 import { Logo } from "./ui.jsx";
 
@@ -13,19 +14,33 @@ const GROUPS = [
 ];
 
 export default function Questions({ profile, change, catalog, onDone }) {
-  const advanced = profile.program !== "neither";
-  const steps = [
-    ["grade", "What grade are you in?", Pick, {
-      options: [[8, "8th grade"], [9, "9th grade"], [10, "10th grade"], [11, "11th grade"], [12, "12th grade"]] }],
-    ["program", "Which advanced classes does your school offer?", Pick, {
-      options: [["ap", "AP"], ["ib", "IB"], ["both", "Both AP and IB"], ["neither", "Neither one"]],
-      hint: "Not sure? Your school's course catalog lists them." }],
+  const advanced = hasExams(profile);
+  const young = isYoung(profile);
+  const steps = (young ? youngSteps() : olderSteps()).filter(Boolean);
+
+  // Middle school: fewer questions, and nothing about exams yet
+  function youngSteps() {
+    return [
+      GRADE,
+      ["kinds", "What do you like doing?", Kinds],
+      ["major", "What sounds interesting to you?", Major],
+      ["math", "What math class are you in now?", Pick, {
+        options: [["math6", "Grade 6 math"], ["math7", "Grade 7 math"], ["prealgebra", "Pre-algebra or grade 8 math"], ["algebra1", "Algebra 1"], ["geometry", "Geometry or higher"]],
+        hint: "Math builds one class at a time, so this shows where you could be by grade 12." }],
+      ["programs", "What does your future high school offer?", Programs],
+      ["dream", "Is there a college you dream about?", Dream],
+    ];
+  }
+
+  function olderSteps() { return [
+    GRADE,
+    ["programs", "Which advanced classes does your school offer?", Programs],
     ["major", "What do you want to study?", Major],
     ["dream", "What's your dream college?", Dream],
     ["others", "Which other colleges are you thinking about?", Others],
     profile.colleges.length > 1 && ["rank", "Put your colleges in order", Rank],
     advanced && ["offered", "Which of these can you take?", Offered],
-    advanced && ["taken", "Which exams have you already taken?", Taken],
+    advanced && ["taken", "Which exams or college classes have you finished?", Taken],
     ["math", "What math class are you in now?", Pick, {
       options: [["algebra1", "Algebra 1 or lower"], ["geometry", "Geometry"], ["algebra2", "Algebra 2"],
         ["precalc", "Precalculus"], ["calculus", "Calculus or higher"]],
@@ -43,9 +58,10 @@ export default function Questions({ profile, change, catalog, onDone }) {
       hint: "It's only a guess. You can change it for each class later." }],
     advanced && ["priority", "What should your plan aim for?", Pick, {
       options: [["best", "The most useful credit overall", "Your favorite colleges count more"],
-        ["safe", "Good credit at every college", "Safer if you don't know where you'll go"]] }],
+        ["safe", "Good credit at every college", "Safer if you don't know where you'll go"],
+        ["most", "The most credits, even outside my major", "Good if you want to finish college sooner"]] }],
     ["kinds", "What do you like doing outside class?", Kinds],
-  ].filter(Boolean);
+  ]; }
 
   const firstEmpty = steps.findIndex(([id]) => id in profile && profile[id] === null);
   const [at, setAt] = useState(profile.finished || firstEmpty < 0 ? 0 : firstEmpty);
@@ -61,25 +77,28 @@ export default function Questions({ profile, change, catalog, onDone }) {
 
   const next = () => (at + 1 >= steps.length ? onDone() : setAt(at + 1));
   const single = Screen === Pick;
-  const ready = !single || profile[id] !== null;
+  const ready = !(single || id === "programs") || profile[id] !== null;
 
   return (
     <div className="ask">
+      <Scenery />
+      <Sides quiet />
       <header className="wrap ask-top">
         <Logo />
         {profile.finished && <a href="#/plan">Back to my plan</a>}
       </header>
-      <div className="wrap">
+      <section className="wrap" aria-label="Your progress">
         <div className="progress" role="progressbar" aria-label="Questions answered" aria-valuemin={1}
           aria-valuemax={steps.length} aria-valuenow={at + 1}>
           <span style={{ width: `${((at + 1) / steps.length) * 100}%` }} />
+          {steps.map(([s], i) => <i key={s} className={i <= at ? "grown" : ""} style={{ left: `${((i + 1) / steps.length) * 100}%` }} />)}
         </div>
-      </div>
+      </section>
       <main className="wrap ask-main" key={id}>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
         <Screen id={id} profile={profile} change={change} catalog={catalog} next={next} {...extra} />
       </main>
-      <div className="ask-foot"><div className="wrap">
+      <nav className="ask-foot" aria-label="Questions"><div className="wrap">
         {at > 0
           ? <button type="button" className="btn soft" onClick={() => setAt(at - 1)}>Back</button>
           : <a className="btn soft" href="#/home">Back</a>}
@@ -87,8 +106,48 @@ export default function Questions({ profile, change, catalog, onDone }) {
         <button type="button" className="btn" disabled={!ready} onClick={next}>
           {at + 1 === steps.length ? "See my plan" : "Next"}
         </button>
-      </div></div>
+      </div></nav>
     </div>
+  );
+}
+
+const GRADE = ["grade", "What grade are you in?", Pick, {
+  options: [6, 7, 8, 9, 10, 11, 12].map((g) => [g, `${g}th grade`]), hint: "In middle school? You'll get a shorter set of questions." }];
+
+const PROGRAMS = [["ap", "AP", "Advanced Placement: a college-level class with an exam in May"],
+  ["ib", "IB", "International Baccalaureate: a two-year program in grades 11 and 12"],
+  ["de", "Dual Enrollment", "Real college classes that also count for high school"],
+  ["honors", "Honors", "A harder version of a regular class"],
+  ["cte", "Career and technical classes", "Hands-on classes such as health, engineering or cooking"]];
+
+function Programs({ profile, change }) {
+  const mine = profile.programs ?? [];
+  const flip = (id) => change({ unsure: false, programs: mine.includes(id) ? mine.filter((p) => p !== id) : [...mine, id] });
+  const none = profile.programs?.length === 0;
+  return (
+    <>
+      <p className="lead">Choose all that apply. Your school's course catalog lists them.</p>
+      <div className="choices">
+        {PROGRAMS.map(([id, text, more]) => (
+          <button key={id} type="button" aria-pressed={!profile.unsure && mine.includes(id)} onClick={() => flip(id)}><strong>{text}</strong><span>{more}</span></button>
+        ))}
+      </div>
+      <div className="choices row">
+        <button type="button" aria-pressed={none} onClick={() => change({ programs: [], unsure: false })}><strong>None of these</strong></button>
+        <button type="button" aria-pressed={profile.unsure} onClick={() => change({ programs: ["ap", "honors"], unsure: true })}>
+          <strong>I don't know yet</strong><span>We'll plan with AP and honors for now</span></button>
+      </div>
+      {mine.includes("de") && (
+        <div className="aside c-sky">
+          <label htmlFor="de-state">Which state do you live in?</label>
+          <select id="de-state" value={profile.state} onChange={(e) => change({ state: e.target.value })}>
+            <option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}
+          </select>
+          <p className="hint">{["VA", "FL"].includes(profile.state) ? "We have transfer rules for some public colleges in your state."
+            : "Dual Enrollment credit depends on your state. We have rules for Virginia and Florida so far. In other states we'll still plan the classes, but you'll need to ask the college about credit."}</p>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -259,10 +318,12 @@ function Rank({ profile, change }) {
 }
 
 function examsFor(profile, catalog) {
-  const wanted = { ap: ["AP"], ib: ["IB"] }[profile.program] ?? ["AP", "IB"];
+  const wanted = (profile.programs ?? []).map((p) => p.toUpperCase());
+  const LONG = { DE: "Dual Enrollment" };
+  const several = ["ap", "ib", "de"].filter((p) => (profile.programs ?? []).includes(p)).length > 1;
   const groups = {};
   catalog.exams.filter((e) => wanted.includes(e.program)).forEach((e) => {
-    const name = profile.program === "both" ? `${e.program} ${e.subject}` : e.subject;
+    const name = several ? `${LONG[e.program] ?? e.program}: ${e.subject}` : e.subject;
     (groups[name] ??= []).push(e);
   });
   return Object.entries(groups);
@@ -302,19 +363,20 @@ function Taken({ profile, change, catalog }) {
   };
   return (
     <>
-      <p className="lead">Tap each one and add your score. None yet? Just go on.</p>
+      <p className="lead">Tap each one and add your score, or your grade for a Dual Enrollment class. None yet? Just go on.</p>
       {taken.map(([id, score]) => (
         <div className="picked" key={id}><div><strong>{name(id)?.program} {name(id)?.name}</strong></div>
           <label className="sr" htmlFor={`score-${id}`}>Score for {name(id)?.name}</label>
           <select id={`score-${id}`} value={score} onChange={(e) => set(id, Number(e.target.value))}>
-            {(id.startsWith("ib_") ? [7, 6, 5, 4, 3, 2, 1] : [5, 4, 3, 2, 1]).map((s) => <option key={s} value={s}>Score {s}</option>)}
+            {(isGrade(id) ? [4, 3, 2, 1] : id.startsWith("ib_") ? [7, 6, 5, 4, 3, 2, 1] : [5, 4, 3, 2, 1])
+              .map((s) => <option key={s} value={s}>{isGrade(id) ? "Grade" : "Score"} {scoreText(id, s)}</option>)}
           </select>
           <button type="button" className="link" onClick={() => set(id, null)} aria-label={`Remove ${name(id)?.name}`}>Remove</button></div>
       ))}
       {examsFor(profile, catalog).map(([subject, list]) => (
         <fieldset key={subject}><legend>{subject}</legend><div className="chips">
           {list.filter((e) => !(e.id in profile.taken)).map((e) => (
-            <button key={e.id} type="button" onClick={() => set(e.id, e.program === "IB" ? 5 : 4)}>{e.name}</button>))}
+            <button key={e.id} type="button" onClick={() => set(e.id, e.program === "IB" ? 5 : e.program === "DE" ? 3 : 4)}>{e.name}</button>))}
         </div></fieldset>
       ))}
     </>
@@ -322,7 +384,7 @@ function Taken({ profile, change, catalog }) {
 }
 
 const KINDS = [["build", "Building or coding things"], ["compete", "Competing"], ["help", "Helping people"],
-  ["create", "Writing, art or research"], ["work", "Seeing a real job up close"], ["learn", "Learning on my own"]];
+  ["create", "Writing, art or research"], ["work", "Seeing a real job up close"], ["learn", "Learning on my own"], ["earn", "Earning a certificate"]];
 
 function Kinds({ profile, change }) {
   const flip = (id) => change({ kinds: profile.kinds.includes(id) ? profile.kinds.filter((k) => k !== id) : [...profile.kinds, id] });

@@ -6,6 +6,9 @@ import { Failed, Logo, Waiting } from "./ui.jsx";
 import Compare from "./Compare.jsx";
 import Cost from "./Cost.jsx";
 import Home from "./Home.jsx";
+import How from "./How.jsx";
+import { Edge, Scenery, Sides } from "./Plants.jsx";
+import { WORDS } from "./words.js";
 import Journey from "./Journey.jsx";
 import Plan from "./Plan.jsx";
 import Proof from "./Proof.jsx";
@@ -72,47 +75,51 @@ export default function App() {
   };
 
   useEffect(() => {
-    document.title = screen ? `${screen[1]} | Educred` : "Educred: AP and IB class planner for high school students";
+    document.title = screen ? `${screen[1]} | Educred` : where === "how" ? "How it works | Educred" : "Educred: class planner for middle and high school students";
   }, [where]);
 
-  if (where === "home" || (!screen && where !== "questions")) {
+  if (where === "home" || (!screen && where !== "questions" && where !== "how")) {
     return <Home catalog={catalog.data} started={mine.finished} onStart={start} onExample={showExample}
       onContinue={() => { setExample(null); go("plan"); }} />;
   }
   if (!catalog.data) {
     return <main className="wrap page">{catalog.error ? <Failed onRetry={catalog.retry} /> : <Waiting />}</main>;
   }
-  if (where === "questions" || !profile.finished) {
+  if (where === "questions" || (!profile.finished && screen)) {
     return <Questions profile={mine} change={(c) => setMine((old) => ({ ...old, ...c }))} catalog={catalog.data}
       onDone={() => { setMine((old) => ({ ...old, finished: true })); go("plan"); }} />;
   }
 
-  const Screen = screen[2];
+  const Screen = screen?.[2] ?? How;
+  const es = where === "summary" && profile.lang === "es" ? WORDS.es : null;   // the whole page is in Spanish then
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main").focus(); }}>Skip to content</a>
       <header className="bar">
         <div className="wrap">
           <Logo />
-          <nav aria-label="Main">
+          <nav aria-label="Main" lang={es ? "es" : undefined}>
             {SCREENS.map(([id, label]) => (
-              <a key={id} href={`#/${id}`} aria-current={id === where ? "page" : undefined}>{label}</a>
+              <a key={id} href={`#/${id}`} aria-current={id === where ? "page" : undefined}>{es?.nav[id] ?? label}</a>
             ))}
           </nav>
-          <a className="quiet" href="#/questions" onClick={() => setExample(null)}>{example ? "Start my plan" : "Edit answers"}</a>
+          <a className="quiet" href="#/questions" onClick={() => setExample(null)}>{example || !profile.finished ? es?.begin ?? "Start my plan" : es?.edit ?? "Edit answers"}</a>
         </div>
       </header>
       {example && (
-        <aside className="notice" aria-label={shared ? "Shared plan" : "Example plan"}><span className="wrap">{shared ? "Someone shared this plan with you. Changes you make here aren't saved." : "This is an example: a ninth grader who wants to study computer science."}
-          <button type="button" className="link" onClick={start}>Start my own plan</button></span></aside>
+        <aside className="notice" lang={es ? "es" : undefined} aria-label={shared ? "Shared plan" : "Example plan"}><span className="wrap">{shared ? es?.shared ?? "Someone shared this plan with you. Changes you make here aren't saved." : es?.example ?? "This is an example: a ninth grader who wants to study computer science."}
+          <button type="button" className="link" onClick={start}>{es?.start ?? "Start my own plan"}</button></span></aside>
       )}
+      <Scenery />
+      <Sides quiet />
       <main id="main" tabIndex={-1} className="wrap page">
         <Screen profile={profile} change={change} catalog={catalog.data} />
       </main>
-      <footer className="foot"><div className="wrap">
-        <p>Educred is a student project, not a college adviser. Always confirm credit with the college before you decide.</p>
-        <p>Your answers are saved only in this browser. To work out a plan, your class and college choices are sent to our server, which doesn't keep them. Family income on the Cost page goes only to GradBuddy.</p>
-        {!example && <button type="button" className="link" onClick={startOver}>Clear my answers</button>}
+      <Edge />
+      <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
+        <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} <a href="#/how">{es?.how ?? "How it works"}</a></p>
+        <p>{es?.privacy ?? "Your answers are saved only in this browser. To work out a plan, your grade, class and college choices are sent to our server, which doesn't keep them. Your state is sent only if you take Dual Enrollment classes. Family income on the Cost page goes only to GradBuddy."}</p>
+        {!example && <button type="button" className="link" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}
       </div></footer>
     </>
   );

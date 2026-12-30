@@ -22,7 +22,7 @@ def allowed(plan, s):
     done, years = s["taken"], p.years_left(s)
     if any(list(plan.values()).count(y) > s["limit"] for y in years):
         return False
-    if s.get("most") is not None and len(plan) + len(done) > max(s["most"], len(done)):
+    if s.get("most") is not None and sum(not e.startswith("de_") for e in [*plan, *done]) > max(s["most"], len(done)):
         return False
     if any(a in plan and b in plan for a, b in p.ONE_OF):
         return False
@@ -35,8 +35,8 @@ def allowed(plan, s):
     for first, later in p.BEFORE:
         if first in plan and later in plan and plan[first] >= plan[later]:
             return False
-    calc = min(plan.get("calcab", 99), plan.get("calcbc", 99))
-    if s["math"] != "calculus" and not {"calcab", "calcbc"} & set(done):
+    calc = min(plan.get(e, 99) for e in ("calcab", "calcbc", "de_calc"))
+    if s["math"] != "calculus" and not {"calcab", "calcbc", "de_calc"} & set(done):
         if any(e in plan and calc > plan[e] for e in p.NEEDS_CALCULUS):
             return False
     if sum(e in p.LANGUAGES for e in plan) > 1:
@@ -47,13 +47,13 @@ def allowed(plan, s):
     return True
 
 
-def best_awards(rows, college, family):
+def best_awards(rows, college, family, aim="best"):
     """Try every set of rows that don't clash."""
     def go(i, kept):
         if i == len(rows):
-            return sum(p.award_value(r, college, family) for r in kept)
+            return sum(p.award_value(r, college, family, aim) for r in kept)
         best = go(i + 1, kept)
-        fits_cap = not college["cap"] or sum(r["credits"] for r in kept) + rows[i]["credits"] <= college["cap"]
+        fits_cap = not college["cap"] or sum(r["credits"] for r in kept + [rows[i]] if not r["state"]) <= college["cap"]
         if fits_cap and not any(p.clash(rows[i], r) for r in kept):
             best = max(best, go(i + 1, kept + [rows[i]]))
         return best
@@ -73,9 +73,10 @@ def every_plan(s):
         key = frozenset(plan)
         if key not in remembered:
             scores = {**s["taken"], **{e: p.expected(e, s["scores"].get(e, s["guess"])) for e in plan}}
-            remembered[key] = [best_awards(p.usable_awards(p.COLLEGES[c], scores, s["family"]), p.COLLEGES[c], s["family"])
+            remembered[key] = [best_awards(p.usable_awards(p.COLLEGES[c], scores, s["family"], s.get("state", "")), p.COLLEGES[c], s["family"], s["priority"])
                                for c, _ in s["colleges"]]
-        extra = sum(p.FIT[p.fit(e, s["family"])] - p.EFFORT * p.EXAMS[e]["load"] - .01 * y for e, y in plan.items())
+        push = .1 if s["priority"] == "most" else 1
+        extra = sum(push * p.FIT[p.fit(e, s["family"])] - p.EFFORT * p.EXAMS[e]["load"] - .01 * y + 1000 * (e in s.get("must", [])) for e, y in plan.items())
         yield plan, remembered[key], extra
 
 
@@ -83,12 +84,9 @@ def brute_force(s):
     plans = list(every_plan(s))
     weights = [w for _, w in s["colleges"]]
     average = lambda v: sum(a * b for a, b in zip(v, weights)) / sum(weights)
-    if s["priority"] == "best":
+    if s["priority"] != "safe":
         return max(average(v) + extra for _, v, extra in plans)
-    # The most possible at one college alone also includes the small extra points
-    tops = []
-    for i in range(len(weights)):
-        tops.append(max(plans, key=lambda x: (round(x[1][i] + x[2], 6), x[1][i]))[1][i])  # on a tie, more credit
+    tops = [max(v[i] for _, v, _ in plans) for i in range(len(weights))]   # the most possible at each college alone
     usable = [i for i, t in enumerate(tops) if t > 0]
     if not usable:
         return max(average(v) + extra for _, v, extra in plans)
@@ -104,6 +102,24 @@ def test_solver_finds_the_same_best_as_brute_force(seed):
                 heavy_limit=pick.choice([None, 1, 2]), priority=pick.choice(["best", "safe"]),
                 most=pick.choice([None, None, 2, 4]),
                 colleges=[(BY_KEY[k], w) for k, w in zip(pick.sample(list(BY_KEY), 3), [3, 2.5, 2])])
+    assert p.solve(s)[2] == pytest.approx(brute_force(s), abs=1e-3)
+
+
+DE = [e for e, i in p.EXAMS.items() if i["program"] == "DE"]
+
+
+@pytest.mark.parametrize("seed", range(60))
+def test_dual_enrollment_and_what_if_match_brute_force(seed):
+    """Dual Enrollment, a middle schooler, "most credits", and classes the student added or left out."""
+    pick = random.Random(1000 + seed)
+    offered = pick.sample(AP, 4) + pick.sample(DE, 3)
+    state = pick.choice(["VA", "VA", "FL", ""])
+    keys = ["uva", "vt", "gmu", "jmu"] if state == "VA" else ["florida", "florida2", "uga"] if state == "FL" else ["ucsem", "csu", "uw"]
+    grade = pick.choice([7, 8, 9, 10])
+    s = student(grade=grade, family=pick.choice(list(p.FAMILIES)), math=pick.choice(["prealgebra", "algebra1"] if grade < 9 else ["algebra2", "precalc"]),
+                offered=offered, state=state, limit=pick.choice([1, 2, 3]), guess=pick.choice([3, 4, 5]), most=pick.choice([None, 2]),
+                priority=pick.choice(["best", "most", "most", "safe"]), must=pick.sample(offered, 1), skip=pick.sample(offered, 1),
+                colleges=[(BY_KEY[k], w) for k, w in zip(pick.sample(keys, 2), [3, 2.5])])
     assert p.solve(s)[2] == pytest.approx(brute_force(s), abs=1e-3)
 
 
@@ -222,3 +238,65 @@ def test_most_counts_exams_already_taken():
 def test_uva_statistics_is_not_for_engineering():
     assert credits("uva", {"stats": 5}, "life") == 4
     assert credits("uva", {"stats": 5}, "engineering") == 0
+
+
+def test_dual_enrollment_needs_the_right_state():
+    assert credits("vt", {"de_calc": 3}) == 0
+    s = student(colleges=[(BY_KEY["vt"], 1)], taken={"de_calc": 3}, offered=[], state="VA")
+    assert sum(r["credits"] for r in p.solve(s)[1][BY_KEY["vt"]]) == 8
+    s["taken"] = {"de_calc": 1}   # a D doesn't transfer
+    assert p.solve(s)[1][BY_KEY["vt"]] == []
+
+
+def test_dual_enrollment_and_ap_never_count_twice():
+    s = student(colleges=[(BY_KEY["vt"], 1)], taken={"de_calc": 4, "calcbc": 5}, offered=[], state="VA")
+    assert sum(r["credits"] for r in p.solve(s)[1][BY_KEY["vt"]]) == 8
+
+
+def test_dual_enrollment_does_not_change_with_lower_scores():
+    s = student(colleges=[(BY_KEY["gmu"], 1)], offered=["de_eng", "de_calc", "de_psych"], state="VA", family="math")
+    total = p.make_plan(s)["totals"][0]
+    assert total["credits"] == total["low_credits"] > 0
+
+
+def test_uc_counts_eight_quarter_units_for_physics_and_calculus():
+    assert credits("uc", {"phys1": 5, "phys2": 5, "physcm": 5, "physcem": 5}) == 8
+    assert credits("uc", {"calcab": 5, "calcbc": 5}) == 8
+    assert credits("ucsem", {"calcab": 5}) == 2.6
+
+
+def test_csu_counts_six_units_for_physics():
+    assert credits("csu", {"phys1": 3, "physcm": 3, "physcem": 3}) == 6
+
+
+def test_try_and_leave_out():
+    base = p.make_plan(student())
+    mine = {c["id"] for y in base["years"] for c in y["classes"]}
+    dropped = sorted(mine)[0]
+    after = p.make_plan(student(skip=[dropped]))
+    assert dropped not in {c["id"] for y in after["years"] for c in y["classes"]}
+    assert next(e for e in after["left_out"] if e["id"] == dropped)["reason"] == "You left this one out."
+    want = next(e["id"] for e in base["left_out"] if e["can_try"])
+    assert want in {c["id"] for y in p.make_plan(student(must=[want]))["years"] for c in y["classes"]}
+
+
+def test_every_left_out_class_has_a_reason():
+    for family in p.FAMILIES:
+        for e in p.make_plan(student(family=family, math="algebra1", grade=10))["left_out"]:
+            assert e["reason"] and e["why"]
+
+
+def test_middle_school_gets_a_roadmap_and_a_plan():
+    result = p.make_plan(student(grade=6, math="math6", family="engineering"))
+    assert [y["grade"] for y in result["roadmap"]] == [7, 8, 9, 10, 11, 12]
+    assert [y["grade"] for y in result["years"]] == [9, 10, 11, 12]
+    assert result["math"] == dict(reaches=False, needs=True, grade=None, last="Precalculus")
+    names = [r["name"] for y in result["roadmap"] for r in y["core"] if r["subject"] == "Math"]
+    assert names[:2] == ["Grade 7 math", "Pre-algebra"]
+
+
+def test_most_credits_never_gives_fewer_than_best():
+    for key in ("uva", "vt", "gmu", "uga", "ncstate"):
+        s = student(colleges=[(BY_KEY[key], 1)], family="design", limit=2)
+        semester = lambda aim: p.make_plan({**s, "priority": aim})["totals"][0]["semester"]
+        assert semester("most") >= semester("best")

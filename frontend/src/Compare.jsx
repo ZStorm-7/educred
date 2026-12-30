@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { number } from "./profile.js";
+import { hasExams, number } from "./profile.js";
 import Search from "./Search.jsx";
 import { Failed, Waiting } from "./ui.jsx";
 import { usePlan } from "./Plan.jsx";
 
 const all = (plan) => [...plan.ib, ...plan.years.flatMap((y) => y.classes)];
 
-export default function Compare({ profile, catalog }) {
+export default function Compare({ profile, change, catalog }) {
   const [other, setOther] = useState(profile.family === "health"
     ? { title: "Computer Science", family: "computing" } : { title: "Registered Nursing/Registered Nurse", family: "health" });
   const a = usePlan(profile, catalog);
@@ -21,7 +21,8 @@ export default function Compare({ profile, catalog }) {
         detail={(m) => (m.through ? `Can lead to: ${m.through}` : catalog.families[m.family].name)} nothing="Nothing found. Try a shorter word."
         onPick={setOther} /></div>
       {a.error || b.error ? <Failed onRetry={() => { a.retry(); b.retry(); }} /> : !a.data || !b.data ? <Waiting text="Making both plans" />
-        : <Result a={a.data} b={b.data} mine={mine} other={other.title} same={profile.family === other.family} neither={profile.program === "neither"} />}
+        : <Result a={a.data} b={b.data} mine={mine} other={other.title} same={profile.family === other.family} neither={!hasExams(profile)} />}
+      <Saved profile={profile} change={change} />
     </>
   );
 }
@@ -49,6 +50,21 @@ function Result({ a, b, mine, other, same, neither }) {
           <tbody>{a.totals.map((t, i) => <tr key={t.id}><th scope="row">{t.short}</th>
             <td data-label={mine}>{number(t.useful)} of {number(t.semester)} credits</td><td data-label={other}>{number(b.totals[i].useful)} of {number(b.totals[i].semester)} credits</td></tr>)}</tbody></table></section>}
     </>
+  );
+}
+
+function Saved({ profile, change }) {
+  const list = profile.versions ?? [];
+  if (!list.length) return <section><h2>Your saved plans</h2><p>Nothing saved yet. Change something on your <a href="#/plan">Plan</a>, then save each version to see them here.</p></section>;
+  const colleges = [...new Set(list.flatMap((v) => v.credits.map((c) => c.short)))];
+  const credit = (v, short) => { const c = v.credits.find((x) => x.short === short); return c ? `${number(c.semester)} credits` : "Not in this plan"; };
+  return (
+    <section><h2>Your saved plans</h2>
+      <table className="rules"><caption className="sr">Saved plans side by side</caption>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Classes</th><th scope="col">Busiest year</th>{colleges.map((c) => <th key={c} scope="col">{c}</th>)}<th scope="col"><span className="sr">Remove</span></th></tr></thead>
+        <tbody>{list.map((v, i) => <tr key={i}><th scope="row">{v.name}<small>{v.major}</small></th><td data-label="Classes">{v.classes.join(", ")}</td>
+          <td data-label="Busiest year">About {v.hours} hours a week</td>{colleges.map((c) => <td key={c} data-label={c}>{credit(v, c)}</td>)}
+          <td><button type="button" className="link" aria-label={`Remove ${v.name}`} onClick={() => change({ versions: list.filter((_, j) => j !== i) })}>Remove</button></td></tr>)}</tbody></table></section>
   );
 }
 

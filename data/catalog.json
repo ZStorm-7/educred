@@ -671,6 +671,134 @@
    "grade": 11,
    "load": 2,
    "about": "Making and studying film."
+  },
+  {
+   "id": "de_eng",
+   "name": "College Composition",
+   "program": "DE",
+   "subject": "English",
+   "grade": 11,
+   "load": 2,
+   "about": "Two semesters of college writing and research papers.",
+   "codes": {
+    "VA": "ENG 111 and 112",
+    "FL": "ENC 1101 and 1102"
+   }
+  },
+  {
+   "id": "de_calc",
+   "name": "College Calculus I and II",
+   "program": "DE",
+   "subject": "Math & computing",
+   "grade": 11,
+   "load": 3,
+   "about": "Two semesters of college calculus.",
+   "codes": {
+    "VA": "MTH 263 and 264",
+    "FL": "MAC 2311 and 2312"
+   }
+  },
+  {
+   "id": "de_stats",
+   "name": "College Statistics",
+   "program": "DE",
+   "subject": "Math & computing",
+   "grade": 11,
+   "load": 2,
+   "about": "Collecting data and deciding what it shows.",
+   "codes": {
+    "VA": "MTH 245",
+    "FL": "STA 2023"
+   }
+  },
+  {
+   "id": "de_bio",
+   "name": "College Biology I and II",
+   "program": "DE",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Cells, genetics, evolution and ecosystems, with labs.",
+   "codes": {
+    "VA": "BIO 101 and 102",
+    "FL": "BSC 2010 and 2011"
+   }
+  },
+  {
+   "id": "de_chem",
+   "name": "College Chemistry I and II",
+   "program": "DE",
+   "subject": "Science",
+   "grade": 11,
+   "load": 3,
+   "about": "Atoms, reactions and energy, with labs.",
+   "codes": {
+    "VA": "CHM 111 and 112",
+    "FL": "CHM 2045 and 2046"
+   }
+  },
+  {
+   "id": "de_psych",
+   "name": "College Psychology",
+   "program": "DE",
+   "subject": "History & social science",
+   "grade": 10,
+   "load": 1,
+   "about": "How people think, feel and act.",
+   "codes": {
+    "VA": "PSY 200",
+    "FL": "PSY 2012"
+   }
+  },
+  {
+   "id": "de_econ",
+   "name": "College Economics",
+   "program": "DE",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "Macroeconomics, then microeconomics.",
+   "codes": {
+    "VA": "ECO 201 and 202",
+    "FL": "ECO 2013 and 2023"
+   }
+  },
+  {
+   "id": "de_hist",
+   "name": "College US History",
+   "program": "DE",
+   "subject": "History & social science",
+   "grade": 11,
+   "load": 2,
+   "about": "US history from its beginnings to today.",
+   "codes": {
+    "VA": "HIS 121 and 122",
+    "FL": "AMH 2010 and 2020"
+   }
+  },
+  {
+   "id": "de_prog",
+   "name": "College Programming",
+   "program": "DE",
+   "subject": "Math & computing",
+   "grade": 10,
+   "load": 2,
+   "about": "Solving problems by writing programs.",
+   "codes": {
+    "VA": "CSC 221"
+   }
+  },
+  {
+   "id": "de_speech",
+   "name": "College Public Speaking",
+   "program": "DE",
+   "subject": "English",
+   "grade": 10,
+   "load": 1,
+   "about": "Planning and giving speeches.",
+   "codes": {
+    "VA": "CST 100"
+   }
   }
  ],
  "families": {
@@ -686,7 +814,9 @@
     "phys1",
     "ib_mathaa",
     "ib_phys",
-    "ib_chem"
+    "ib_chem",
+    "de_calc",
+    "de_chem"
    ],
    "helpful": [
     "stats",
@@ -695,7 +825,10 @@
     "lang",
     "precalc",
     "ib_cs",
-    "micro"
+    "micro",
+    "de_stats",
+    "de_prog",
+    "de_eng"
    ],
    "classes": [
     "Honors Physics",
@@ -713,7 +846,10 @@
     "csa",
     "stats",
     "ib_mathaa",
-    "ib_cs"
+    "ib_cs",
+    "de_calc",
+    "de_prog",
+    "de_stats"
    ],
    "helpful": [
     "csp",
@@ -724,7 +860,8 @@
     "precalc",
     "ib_phys",
     "ib_mathai",
-    "micro"
+    "micro",
+    "de_eng"
    ],
    "classes": [
     "Programming (any language)",
@@ -743,7 +880,10 @@
     "csa",
     "ib_mathaa",
     "ib_mathai",
-    "ib_cs"
+    "ib_cs",
+    "de_calc",
+    "de_stats",
+    "de_prog"
    ],
    "helpful": [
     "csp",
@@ -753,7 +893,9 @@
     "lang",
     "precalc",
     "ib_econ",
-    "ib_phys"
+    "ib_phys",
+    "de_econ",
+    "de_eng"
    ],
    "classes": [
     "Precalculus, then calculus if offered",
@@ -773,7 +915,9 @@
     "phys1",
     "ib_mathaa",
     "ib_phys",
-    "ib_chem"
+    "ib_chem",
+    "de_calc",
+    "de_chem"
    ],
    "helpful": [
     "phys2",
@@ -784,7 +928,11 @@
     "lang",
     "precalc",
     "ib_cs",
-    "ib_bio"
+    "ib_bio",
+    "de_stats",
+    "de_prog",
+    "de_bio",
+    "de_eng"
    ],
    "classes": [
     "Honors Chemistry",
@@ -806,7 +954,11 @@
     "ib_bio",
     "ib_chem",
     "ib_mathaa",
-    "ib_phys"
+    "ib_phys",
+    "de_bio",
+    "de_chem",
+    "de_stats",
+    "de_calc"
    ],
    "helpful": [
     "psych",
@@ -815,7 +967,9 @@
     "csp",
     "precalc",
     "ib_psych",
-    "ib_mathai"
+    "ib_mathai",
+    "de_psych",
+    "de_eng"
    ],
    "classes": [
     "Honors Biology",
@@ -835,7 +989,11 @@
     "ib_bio",
     "ib_chem",
     "ib_psych",
-    "ib_mathai"
+    "ib_mathai",
+    "de_bio",
+    "de_chem",
+    "de_stats",
+    "de_psych"
    ],
    "helpful": [
     "lang",
@@ -846,7 +1004,9 @@
     "hug",
     "ib_spanb",
     "ib_mathaa",
-    "phys1"
+    "phys1",
+    "de_eng",
+    "de_speech"
    ],
    "classes": [
     "Honors Biology",
@@ -868,7 +1028,10 @@
     "ib_econ",
     "ib_mathaa",
     "ib_bus",
-    "ib_mathai"
+    "ib_mathai",
+    "de_econ",
+    "de_stats",
+    "de_calc"
    ],
    "helpful": [
     "lang",
@@ -879,7 +1042,10 @@
     "spanlang",
     "precalc",
     "ib_eng",
-    "ib_spanb"
+    "ib_spanb",
+    "de_eng",
+    "de_speech",
+    "de_psych"
    ],
    "classes": [
     "Personal finance or accounting",
@@ -897,7 +1063,9 @@
     "hug",
     "ib_psych",
     "ib_anth",
-    "ib_mathai"
+    "ib_mathai",
+    "de_psych",
+    "de_stats"
    ],
    "helpful": [
     "bio",
@@ -911,7 +1079,11 @@
     "afam",
     "ib_bio",
     "ib_glopol",
-    "ib_geo"
+    "ib_geo",
+    "de_bio",
+    "de_eng",
+    "de_econ",
+    "de_hist"
    ],
    "classes": [
     "Psychology or sociology",
@@ -929,7 +1101,9 @@
     "lang",
     "ib_glopol",
     "ib_hist",
-    "ib_eng"
+    "ib_eng",
+    "de_eng",
+    "de_hist"
    ],
    "helpful": [
     "macro",
@@ -945,7 +1119,11 @@
     "afam",
     "ib_econ",
     "ib_phil",
-    "ib_englit"
+    "ib_englit",
+    "de_econ",
+    "de_speech",
+    "de_psych",
+    "de_stats"
    ],
    "classes": [
     "Honors Government",
@@ -969,7 +1147,9 @@
     "ib_englit",
     "ib_hist",
     "ib_spanb",
-    "ib_frenb"
+    "ib_frenb",
+    "de_eng",
+    "de_hist"
    ],
    "helpful": [
     "spanlit",
@@ -983,7 +1163,8 @@
     "research",
     "afam",
     "hug",
-    "ib_phil"
+    "ib_phil",
+    "de_speech"
    ],
    "classes": [
     "Honors English",
@@ -1001,7 +1182,11 @@
     "psych",
     "ib_eng",
     "ib_film",
-    "ib_psych"
+    "ib_psych",
+    "de_eng",
+    "de_speech",
+    "de_psych",
+    "de_stats"
    ],
    "helpful": [
     "lit",
@@ -1013,7 +1198,8 @@
     "spanlang",
     "hug",
     "ib_englit",
-    "ib_glopol"
+    "ib_glopol",
+    "de_econ"
    ],
    "classes": [
     "Journalism, yearbook or newspaper",
@@ -1039,7 +1225,10 @@
     "lang",
     "physcm",
     "ib_film",
-    "ib_mathaa"
+    "ib_mathaa",
+    "de_eng",
+    "de_calc",
+    "de_psych"
    ],
    "classes": [
     "Drawing and painting",
@@ -1063,7 +1252,10 @@
     "italian",
     "german",
     "psych",
-    "ib_englit"
+    "ib_englit",
+    "de_eng",
+    "de_speech",
+    "de_psych"
    ],
    "classes": [
     "Band, choir or orchestra",
@@ -1079,7 +1271,10 @@
     "lang",
     "stats",
     "ib_psych",
-    "ib_eng"
+    "ib_eng",
+    "de_psych",
+    "de_eng",
+    "de_stats"
    ],
    "helpful": [
     "usgov",
@@ -1093,7 +1288,10 @@
     "world",
     "ib_hist",
     "ib_bio",
-    "ib_spanb"
+    "ib_spanb",
+    "de_hist",
+    "de_bio",
+    "de_speech"
    ],
    "classes": [
     "Teacher cadet program",
@@ -1111,7 +1309,10 @@
     "stats",
     "ib_bio",
     "ib_chem",
-    "ib_geo"
+    "ib_geo",
+    "de_bio",
+    "de_chem",
+    "de_stats"
    ],
    "helpful": [
     "hug",
@@ -1121,7 +1322,10 @@
     "lang",
     "csp",
     "ib_mathai",
-    "ib_mathaa"
+    "ib_mathaa",
+    "de_calc",
+    "de_econ",
+    "de_eng"
    ],
    "classes": [
     "Honors Biology",
@@ -1145,7 +1349,10 @@
     "lang",
     "physcm",
     "env",
-    "ib_mathai"
+    "ib_mathai",
+    "de_calc",
+    "de_stats",
+    "de_eng"
    ],
    "classes": [
     "Career and technical education in the trade",
@@ -1162,7 +1369,10 @@
     "psych",
     "ib_eng",
     "ib_mathai",
-    "ib_psych"
+    "ib_psych",
+    "de_eng",
+    "de_stats",
+    "de_psych"
    ],
    "helpful": [
     "calcab",
@@ -1176,7 +1386,12 @@
     "world",
     "ib_bio",
     "ib_econ",
-    "ib_hist"
+    "ib_hist",
+    "de_bio",
+    "de_calc",
+    "de_econ",
+    "de_hist",
+    "de_speech"
    ],
    "classes": [
     "Four years of English, math, science and history",
@@ -1198,7 +1413,11 @@
     "health"
    ],
    "about": "Team science and engineering events at school, state and national level.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "FIRST Robotics",
@@ -1210,7 +1429,11 @@
     "trades"
    ],
    "about": "Design, build and program a robot with a team.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Congressional App Challenge",
@@ -1222,7 +1445,11 @@
     "design"
    ],
    "about": "Make an app and enter it through your member of Congress.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "USA Computing Olympiad",
@@ -1233,7 +1460,11 @@
     "math"
    ],
    "about": "Online programming contests, from beginner to very hard.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "CyberPatriot",
@@ -1244,7 +1475,11 @@
     "law"
    ],
    "about": "Teams find and fix security problems in computers.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "Hack Club",
@@ -1256,7 +1491,11 @@
     "design"
    ],
    "about": "A network of coding clubs and hackathons run by teenagers.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Technovation",
@@ -1267,7 +1506,11 @@
     "business"
    ],
    "about": "Girls work in teams to build an app that solves a problem.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "CS50 from Harvard",
@@ -1279,7 +1522,11 @@
     "engineering"
    ],
    "about": "A free online college computer science course.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Kaggle Learn",
@@ -1291,7 +1538,11 @@
     "business"
    ],
    "about": "Free short lessons in data and machine learning.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "AMC math competitions",
@@ -1304,7 +1555,11 @@
     "physical"
    ],
    "about": "Math contests given at many high schools.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "National Science Bowl",
@@ -1318,7 +1573,11 @@
     "environment"
    ],
    "about": "A fast science and math quiz for school teams.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "F=ma and Physics Olympiad",
@@ -1329,7 +1588,11 @@
     "engineering"
    ],
    "about": "The contest that leads to the US Physics Team.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Chemistry Olympiad",
@@ -1341,7 +1604,11 @@
     "health"
    ],
    "about": "Chemistry contests run through local chemistry groups.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "USA Biology Olympiad",
@@ -1353,7 +1620,11 @@
     "environment"
    ],
    "about": "A national biology contest given at schools.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Science fair and ISEF",
@@ -1369,7 +1640,11 @@
     "math"
    ],
    "about": "Do your own research and show it at a science fair.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "HOSA: Future Health Professionals",
@@ -1380,7 +1655,11 @@
     "life"
    ],
    "about": "A student group with health skills events and leadership.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "Red Cross volunteering",
@@ -1393,7 +1672,11 @@
     "social"
    ],
    "about": "Help at blood drives or with disaster relief.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Mental Health First Aid",
@@ -1405,7 +1688,11 @@
     "education"
    ],
    "about": "Training in how to help someone who is struggling.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Best Buddies",
@@ -1417,7 +1704,11 @@
     "health"
    ],
    "about": "Friendships between students with and without disabilities.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "DECA",
@@ -1428,7 +1719,11 @@
     "communication"
    ],
    "about": "Business role-plays and projects, up to an international event.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "FBLA",
@@ -1440,7 +1735,11 @@
     "communication"
    ],
    "about": "Business, finance and technology contests.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "National Economics Challenge",
@@ -1452,7 +1751,11 @@
     "math"
    ],
    "about": "Teams answer economics questions.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "The Stock Market Game",
@@ -1463,7 +1766,11 @@
     "math"
    ],
    "about": "Invest pretend money and see what happens.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Mock trial",
@@ -1475,7 +1782,11 @@
     "humanities"
    ],
    "about": "Act as lawyers and witnesses in a practice trial.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Speech and debate",
@@ -1489,7 +1800,11 @@
     "business"
    ],
    "about": "Argue, persuade and present in front of judges.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Model UN",
@@ -1501,7 +1816,11 @@
     "humanities"
    ],
    "about": "Represent a country and debate world problems.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "American Legion youth programs",
@@ -1512,7 +1831,11 @@
     "humanities"
    ],
    "about": "Includes Boys State and a speech contest about the Constitution.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "National History Day",
@@ -1525,7 +1848,11 @@
     "education"
    ],
    "about": "Research a topic and make a film, exhibit, website or paper.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "Scholastic Art & Writing Awards",
@@ -1537,7 +1864,11 @@
     "communication"
    ],
    "about": "Send in your own art or writing.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    7,
+    12
+   ]
   },
   {
    "name": "Poetry Out Loud",
@@ -1548,7 +1879,11 @@
     "performing"
    ],
    "about": "Learn poems by heart and perform them.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "NSLI-Y language program",
@@ -1559,7 +1894,11 @@
     "law"
    ],
    "about": "A US government scholarship to learn a language abroad.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "School newspaper or yearbook",
@@ -1571,7 +1910,11 @@
     "design"
    ],
    "about": "Report, photograph, edit and publish with your school.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "YoungArts",
@@ -1583,7 +1926,11 @@
     "humanities"
    ],
    "about": "A national award for young artists.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "International Thespian Society",
@@ -1593,7 +1940,11 @@
     "performing"
    ],
    "about": "An honor society for school theater.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Educators Rising",
@@ -1603,7 +1954,11 @@
     "education"
    ],
    "about": "A student group for future teachers.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Tutoring younger students",
@@ -1616,7 +1971,11 @@
     "social"
    ],
    "about": "Find a local tutoring program, or ask your old middle school.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Envirothon",
@@ -1627,7 +1986,11 @@
     "life"
    ],
    "about": "Teams solve problems about forests, soil, water and wildlife.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "FFA",
@@ -1639,7 +2002,11 @@
     "trades"
    ],
    "about": "Farming, food and natural resources projects and events.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "4-H",
@@ -1648,10 +2015,15 @@
    "families": [
     "environment",
     "education",
-    "life"
+    "life",
+    "general"
    ],
    "about": "Hands-on projects and community clubs.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "Zooniverse",
@@ -1661,10 +2033,15 @@
     "life",
     "physical",
     "environment",
-    "humanities"
+    "humanities",
+    "general"
    ],
    "about": "Help real researchers sort photos and records online.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "ACE Mentor Program",
@@ -1676,7 +2053,11 @@
     "trades"
    ],
    "about": "Work with architects, engineers and builders on a project.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "SkillsUSA",
@@ -1689,7 +2070,11 @@
     "health"
    ],
    "about": "Contests in trade and technical skills.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Habitat for Humanity",
@@ -1702,7 +2087,11 @@
     "social"
    ],
    "about": "Help build homes. Age limits depend on the site.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "AOPA for students",
@@ -1713,7 +2102,11 @@
     "engineering"
    ],
    "about": "How to start learning to fly.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Civil Air Patrol cadets",
@@ -1725,7 +2118,11 @@
     "law"
    ],
    "about": "Flying, leadership and emergency service for teens.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    7,
+    12
+   ]
   },
   {
    "name": "Khan Academy",
@@ -1735,7 +2132,11 @@
     "all"
    ],
    "about": "Free lessons for almost every class, plus SAT practice.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
   },
   {
    "name": "VolunteerMatch",
@@ -1745,7 +2146,11 @@
     "all"
    ],
    "about": "Search for volunteer work near you.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "Job shadow someone",
@@ -1755,7 +2160,290 @@
     "all"
    ],
    "about": "Look up a career here, then ask someone who does it if you can follow them for a day.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "MATHCOUNTS",
+   "url": "https://www.mathcounts.org",
+   "kind": "compete",
+   "families": [
+    "math",
+    "engineering",
+    "computing",
+    "physical"
+   ],
+   "about": "Math contests and clubs made for grades 6 to 8.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    8
+   ]
+  },
+  {
+   "name": "FIRST LEGO League",
+   "url": "https://www.firstinspires.org/programs/fll/",
+   "kind": "build",
+   "families": [
+    "engineering",
+    "computing",
+    "trades",
+    "design"
+   ],
+   "about": "Build and code LEGO robots with a team.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    8
+   ]
+  },
+  {
+   "name": "Future City",
+   "url": "https://futurecity.org",
+   "kind": "build",
+   "families": [
+    "engineering",
+    "design",
+    "environment",
+    "trades",
+    "general"
+   ],
+   "about": "Teams design and build a model city of the future.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    8
+   ]
+  },
+  {
+   "name": "Junior Innovators Challenge",
+   "url": "https://www.societyforscience.org/jic/",
+   "kind": "create",
+   "families": [
+    "life",
+    "physical",
+    "engineering",
+    "environment",
+    "health",
+    "math"
+   ],
+   "about": "A national science fair competition for middle school.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    8
+   ]
+  },
+  {
+   "name": "ExploraVision",
+   "url": "https://www.exploravision.org",
+   "kind": "create",
+   "families": [
+    "engineering",
+    "physical",
+    "life",
+    "computing",
+    "environment"
+   ],
+   "about": "Imagine how a technology could look in ten years or more, with a team.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
+  },
+  {
+   "name": "Scratch",
+   "url": "https://scratch.mit.edu",
+   "kind": "build",
+   "families": [
+    "computing",
+    "design",
+    "math",
+    "performing",
+    "general"
+   ],
+   "about": "Make games and animations by snapping code blocks together.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
+  },
+  {
+   "name": "Girls Who Code Clubs",
+   "url": "https://girlswhocode.com/programs/clubs-program",
+   "kind": "build",
+   "families": [
+    "computing",
+    "design"
+   ],
+   "about": "Free coding clubs for girls and nonbinary students.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    12
+   ]
+  },
+  {
+   "name": "Scripps National Spelling Bee",
+   "url": "https://spellingbee.com",
+   "kind": "compete",
+   "families": [
+    "humanities",
+    "communication",
+    "education"
+   ],
+   "about": "Spelling contests that start at your school.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    8
+   ]
+  },
+  {
+   "name": "National Junior Honor Society",
+   "url": "https://www.njhs.us",
+   "kind": "help",
+   "families": [
+    "all"
+   ],
+   "about": "Service and leadership for middle school students. Your school chooses its members.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    6,
+    9
+   ]
+  },
+  {
+   "name": "CPR and first aid class",
+   "url": "https://www.redcross.org/take-a-class/cpr",
+   "kind": "earn",
+   "families": [
+    "health",
+    "life",
+    "education",
+    "social"
+   ],
+   "about": "Learn to save a life and get a certificate.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "OSHA 10-hour safety card",
+   "url": "https://www.osha.gov/training/outreach",
+   "kind": "earn",
+   "families": [
+    "trades",
+    "engineering"
+   ],
+   "about": "Shows employers you know how to stay safe at work.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "Drone pilot license",
+   "url": "https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot",
+   "kind": "earn",
+   "families": [
+    "trades",
+    "engineering",
+    "environment",
+    "communication"
+   ],
+   "about": "The FAA test to fly drones for a job. You must be 16.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "ServSafe food handler",
+   "url": "https://www.servsafe.com",
+   "kind": "earn",
+   "families": [
+    "business",
+    "trades",
+    "health"
+   ],
+   "about": "A food safety certificate that many restaurants ask for.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "CompTIA Tech+",
+   "url": "https://www.comptia.org/en-us/certifications/tech/",
+   "kind": "earn",
+   "families": [
+    "computing",
+    "trades"
+   ],
+   "about": "A first certificate about computers, networks and security.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "Adobe Certified Professional",
+   "url": "https://certifiedprofessional.adobe.com",
+   "kind": "earn",
+   "families": [
+    "design",
+    "communication",
+    "performing"
+   ],
+   "about": "Prove your skill in Photoshop, Illustrator or Premiere.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "Microsoft Office Specialist",
+   "url": "https://certiport.pearsonvue.com/Certifications/Microsoft/MOS/Overview",
+   "kind": "earn",
+   "families": [
+    "business",
+    "communication",
+    "education",
+    "law"
+   ],
+   "about": "Prove you can use Excel, Word or PowerPoint well.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "AWS Cloud Practitioner",
+   "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+   "kind": "earn",
+   "families": [
+    "computing"
+   ],
+   "about": "A first test about cloud computing.",
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   },
   {
    "name": "OpenStax",
@@ -1765,7 +2453,11 @@
     "all"
    ],
    "about": "Free college textbooks. Read a chapter to test if you like a major.",
-   "checked_on": "2026-12-26"
+   "checked_on": "2026-12-30",
+   "grades": [
+    9,
+    12
+   ]
   }
  ],
  "quiz": [
@@ -2026,5 +2718,75 @@
     }
    ]
   }
- ]
+ ],
+ "projects": {
+  "engineering": [
+   "Build a paper bridge and test how much weight it holds",
+   "Design a part in free CAD software and fix something at home with it"
+  ],
+  "computing": [
+   "Make a small game about something you like",
+   "Build a website or app that a club or shop near you will really use"
+  ],
+  "math": [
+   "Collect data for two weeks and turn it into one clear chart",
+   "Answer a question about your town with public data"
+  ],
+  "physical": [
+   "Measure gravity with a phone and a pendulum",
+   "Track the night sky or the weather for a month and explain a pattern"
+  ],
+  "life": [
+   "Keep a nature journal of ten species near you",
+   "Run a plant growth experiment and write it up like a scientist"
+  ],
+  "health": [
+   "Make a one-page health guide for younger students",
+   "Interview three health workers and compare their paths"
+  ],
+  "business": [
+   "Sell one small thing and track every dollar",
+   "Write a one-page plan for a shop owner you know, with one idea to try"
+  ],
+  "social": [
+   "Survey 20 people about a habit and share what you learn",
+   "Study a problem at your school and present a fix to the principal"
+  ],
+  "law": [
+   "Go to a town or school board meeting and take notes",
+   "Write to a representative about one local issue, with facts"
+  ],
+  "humanities": [
+   "Record an older relative telling a story, then write it down",
+   "Research your town's history and publish it"
+  ],
+  "communication": [
+   "Write and record a two-minute news story",
+   "Start a newsletter or podcast and finish five issues"
+  ],
+  "design": [
+   "Redesign a poster at your school",
+   "Put together a portfolio of ten finished pieces"
+  ],
+  "performing": [
+   "Learn one piece and record it",
+   "Put on a small show, from the script or set list to the lights"
+  ],
+  "education": [
+   "Teach a younger student one hard topic",
+   "Plan and run a four-week after-school club"
+  ],
+  "environment": [
+   "Count what your family throws away for a week",
+   "Start a garden, compost or recycling project at school"
+  ],
+  "trades": [
+   "Take apart something broken and draw how it works",
+   "Build a piece of furniture from a plan"
+  ],
+  "general": [
+   "Try one new club this month and write down what you liked",
+   "Talk to three adults about how they chose their job"
+  ]
+ }
 }

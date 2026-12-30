@@ -2,13 +2,15 @@
 
 Nothing a student sends is saved. The plan is worked out and sent straight back.
 """
+import csv
+import io
 import json
 import re
 from pathlib import Path
 
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -127,6 +129,7 @@ def major(cip: str):
 @app.get("/api/catalog")
 def catalog():
     covered = [{k: c[k] for k in ("id", "key", "name", "short", "policy_year", "source_url", "has_ib", "checked_on")}
+                | {"rules": len(c["rows"]), "verified": sum(r["verified"] for r in c["rows"])}
                for c in planner.CREDIT["colleges"]]
     return {**planner.CATALOG, "covered": covered}
 
@@ -173,14 +176,44 @@ def sources():
     return list(pages.values())
 
 
+def rule_rows():
+    """Every credit rule as one flat line, for people who want to reuse our data."""
+    names = {e["id"]: f"{e['program']} {e['name']}" for e in planner.CATALOG["exams"]}
+    for college in planner.CREDIT["colleges"]:
+        for r in college["rows"]:
+            yield {"college": college["name"], "scorecard_id": college["id"], "exam": " + ".join(names[e] for e in r["exams"]),
+                   "lowest_score": " + ".join("any" if s is None else " ABCD"[5 - s] if r["state"] else str(s) for s in r["exams"].values()),
+                   "result": r["kind"], "courses": "; ".join(c["name"] for c in r["courses"]), "amount": r["credits"], "unit": college["unit"],
+                   "part_of_college": r["school"], "home_state": r["state"], "note": r["note"], "source_url": r["source_url"],
+                   "checked_on": r["checked_on"], "checked_by_a_person": r["verified"]}
+
+
+@app.get("/api/rules.json")
+def rules_json():
+    return list(rule_rows())
+
+
+@app.get("/api/rules.csv")
+def rules_csv():
+    text = io.StringIO()
+    rows = list(rule_rows())
+    writer = csv.DictWriter(text, rows[0].keys())
+    writer.writeheader()
+    writer.writerows(rows)
+    return Response(text.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=educred-credit-rules.csv"})
+
+
 Score = Literal[1, 2, 3, 4, 5]
 
 
 class Profile(BaseModel):
-    grade: int = Field(ge=8, le=12)
+    grade: int = Field(ge=6, le=12)
     family: str
-    math: Literal["algebra1", "geometry", "algebra2", "precalc", "calculus"] = "algebra2"
-    program: Literal["ap", "ib", "both", "neither"]
+    math: Literal["math6", "math7", "prealgebra", "algebra1", "geometry", "algebra2", "precalc", "calculus"] = "algebra2"
+    programs: list[Literal["ap", "ib", "de", "honors", "cte"]] = []   # empty: the school has none of them
+    state: str = Field(default="", max_length=2)             # Dual Enrollment rules depend on it
+    must: list[str] = Field(default=[], max_length=20)       # classes the student wants to try
+    skip: list[str] = Field(default=[], max_length=100)      # classes the student left out
     offered: list[str] = Field(default=[], max_length=100)
     taken: dict[str, int] = {}
     languages: list[str] = []
@@ -190,14 +223,14 @@ class Profile(BaseModel):
     guess: Score = 4
     scores: dict[str, Score] = {}
     time: Literal["little", "some", "lots"] = "some"
-    priority: Literal["best", "safe"] = "best"
+    priority: Literal["best", "safe", "most"] = "best"
 
 
 @app.post("/api/plan")
 def plan(answers: Profile):
     if answers.family not in planner.FAMILIES:
         raise HTTPException(422, "Unknown subject family")
-    wanted = {"ap": {"AP"}, "ib": {"IB"}, "both": {"AP", "IB"}, "neither": set()}[answers.program]
+    wanted = {p.upper() for p in answers.programs}
     ranked = list(dict.fromkeys(answers.colleges))
     return planner.make_plan({
         "grade": answers.grade, "family": answers.family, "math": answers.math,
@@ -206,7 +239,9 @@ def plan(answers: Profile):
         "languages": answers.languages, "scores": answers.scores, "guess": answers.guess,
         # The first college counts three times, the second two and a half, and so on down to one
         "colleges": [(c, max(1, 3 - i / 2)) for i, c in enumerate(ranked)],
-        "limit": answers.limit, "most": answers.most, "priority": answers.priority, "ap_too": answers.program == "both",
+        "limit": answers.limit, "most": answers.most, "priority": answers.priority, "ap_too": bool({"AP", "DE"} & wanted),
+        "state": answers.state.upper(), "must": answers.must, "skip": answers.skip,
+        "honors": "honors" in answers.programs, "cte": "cte" in answers.programs,
         "heavy_limit": {"little": 1, "some": 2, "lots": None}[answers.time],
     })
 

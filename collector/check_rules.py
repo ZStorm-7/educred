@@ -52,7 +52,7 @@ def main():
     colleges = {c["key"]: c for c in json.loads((DATA / "credit.json").read_text(encoding="utf-8"))["colleges"]}
     key = sys.argv[1] if len(sys.argv) > 1 else ""
     if key not in colleges:
-        raise SystemExit(f"Type a college after the command. Choose from: {', '.join(k for k in colleges if not k.startswith('florida') or k == 'florida')}")
+        raise SystemExit(f"Type a college after the command. Choose from: {', '.join(k for k, c in colleges.items() if not (k[-1].isdigit() and k.rstrip('0123456789') in colleges))}")
     college = colleges[key]
     names = {e["id"]: f"{e['program']} {e['name']}" for e in json.loads((DATA / "catalog.json").read_text(encoding="utf-8"))["exams"]}
     done = confirmed()
@@ -69,6 +69,8 @@ def main():
             webbrowser.open(page)
         exams = " and ".join(names[e] for e in row["exams"])
         scores = " and ".join(str(s) for s in row["exams"].values())
+        if any(e.startswith("de_") for e in row["exams"]):   # Dual Enrollment uses class grades
+            scores = "grade of " + " ABCD"[5 - next(iter(row["exams"].values()))]
         higher = any(o["exams"].keys() == row["exams"].keys() and o["school"] == row["school"] and row["kind"] != "none"
                      and sum(o["exams"].values()) > sum(row["exams"].values()) for o in college["rows"])
         print(f"\n{n} of {len(left)}   {exams}")

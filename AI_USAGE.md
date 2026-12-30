@@ -4,10 +4,11 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 
 ## What we did
 
-- **Came up with Educred.** We chose the problem and wrote the first brief: the ten colleges, the screens, the rules for the planner, and what to leave out (no login, no chatbot, no dual enrollment).
+- **Came up with Educred.** We chose the problem and wrote the first brief: the ten colleges, the screens, the rules for the planner, and what to leave out (no login and no chatbot). We first left out dual enrollment, then decided to add it.
 - **Set the rules Claude had to follow.** Show a source link and a date for every claim. Never invent a college policy. Mark rows nobody has checked. Test the planner against trying every plan.
 - **Made it bigger than the first plan.** We asked for IB and other classes, almost every major, many careers, almost every US college, reach, match and safety colleges, and a list of things to do outside class.
 - **Made the design choices.** Friendly and guided, one question at a time, with a short home page and an example. Claude gave us options and we picked.
+- **Chose the new look.** We picked sage green, a soft glow and plant drawings, and gave Claude reference pictures. We also asked for middle school support and more colleges, and gave Claude advice we collected from other AI tools.
 - **Set up the project.** We made the GitHub repository, added the first files, installed the tools and ran the early scripts on our own computers.
 - **Fixed problems along the way.** For example, a push was rejected because we had both changed the repository, so we had to combine our work.
 - **Put it online.** We connected the repository to Deployxa.
@@ -29,6 +30,10 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-26 | Added 242 credit rules for 14 more colleges (UNC, Georgia Tech and Florida's 12 public universities) | A second script compared 173 of the AP rules with the original tables. **No person has checked them yet** |
 | 2026-12-26 | Reread UVA's page and footnotes, and made a tool for checking rules by hand | Found one mistake: UVA lists Statistics credit for Arts & Sciences only, but we gave it to Engineering students too. Fixed, with a test |
 | 2026-12-26 | Translated the summary into Spanish | **A Spanish speaker needs to check it** |
+| 2026-12-30 | Added 34 more colleges (California's two public systems, Washington, Georgia, NC State) and Dual Enrollment rules for Virginia and Florida | Every row links to its page, and a script checks the shape of the data. **No person has checked them yet** |
+| 2026-12-30 | Added grades 6 to 8, homework hours, a year-by-year road, "try it" and "leave it out", reasons for left-out classes, saved plans, a loan comparison, charts, and a "How it works" page | 254 tests, including 180 small cases compared with every possible plan, and thousands of random students. Homework hours are our estimate. **We need to review the middle school advice** |
+| 2026-12-30 | Redesigned the site with its own plant drawings and scroll animation | Checked at phone and computer sizes, by keyboard, with an accessibility checker, and with less motion turned on |
+| 2026-12-30 | Compared Educred with similar tools and sorted through the advice from other AI tools | We decide what gets built next |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

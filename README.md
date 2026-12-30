@@ -2,16 +2,19 @@
 
 **Try it:** https://educred.deployxa.online (click "Try an example")
 
-Educred helps high school students choose AP and IB classes that fit their major and earn credit at the colleges they want. Made for Cosmo Hacks 2026 (Tech for Student & Community Life).
+Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment classes that fit their major and earn credit at the colleges they want. Made for Cosmo Hacks 2026 (Tech for Student & Community Life).
 
 ## What it does
 
 - **Questions:** one at a time, with a quiz for students who don't know their major yet
-- **Plan:** classes for each year, with the good, the bad, and the credit at each college
+- **Plan:** classes for each year, with the good, the bad, homework hours, and the credit at each college. Try a class or leave one out, and see what changes. It also says why other classes were left out
+- **Middle school:** a road from grade 6 to grade 12, a math path check, and activities open to younger students
+- **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once
 - **Proof:** the college's own page, the date we read it, and whether a person has double-checked it
 - **My journey:** careers, activities, a checklist, and college numbers
-- **Compare:** two majors side by side
-- **Summary:** a page to print for a counselor
+- **Compare:** two majors, or up to three saved plans, side by side
+- **Summary:** a page to print for a counselor, in English or Spanish
+- **How it works:** the planner, credit rules, words to know, and how we used AI (`#/how`)
 
 ## How the plan is chosen
 
@@ -22,7 +25,7 @@ Educred helps high school students choose AP and IB classes that fit their major
 - two exams for the same college course count once
 - each college's credit cap
 
-"Best overall" counts favorite colleges more. "Good everywhere" raises the college that would do worst. `backend/test_planner.py` compares the solver with trying every possible plan on 120 random small cases.
+"Best overall" counts favorite colleges more. "Good everywhere" raises the college that would do worst. "Most credits" counts every credit the same. `backend/test_planner.py` compares the solver with trying every possible plan on 180 random small cases.
 
 ## Run it
 
@@ -43,11 +46,11 @@ Run the tests with `python -m pytest backend`.
 
 | File | What's in it | Source |
 |---|---|---|
-| `data/credit.json` | 935 credit rules for 24 colleges | Each college's own page, or the state list for Florida's public universities, linked in every row |
+| `data/credit.json` | 1,342 credit rules for 58 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
 | `data/colleges.json` | 2,649 colleges | College Scorecard |
 | `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |
 | `data/careers.json` | 1,610 majors and their careers | NCES and BLS crosswalk; O*NET 31.1 Database (CC BY 4.0) |
-| `data/catalog.json` | 61 exams, activities, quiz | College Board 2026 scores. Which classes fit a major, how heavy they are and the activity list are our own advice |
+| `data/catalog.json` | 71 classes and exams, 66 activities, projects, quiz | College Board 2026 scores. Which classes fit a major, how heavy they are and the activity list are our own advice |
 
 **To double-check a rule:** run `python collector/check_rules.py uva` (or another college). It shows one rule at a time next to the official page. Then run `python collector/build_credit.py`. The builder needs the saved college pages in `data/raw`, which aren't in the repo.
 
@@ -61,9 +64,15 @@ The Cost page asks [GradBuddy](https://gradbuddy.io) for a loan estimate. The br
 
 ## Limits
 
-- We have credit rules for 24 colleges. Florida's 12 public universities share one state list, which sets the least they must give. For others we link to the College Board search.
+- We have credit rules for 58 colleges. No person has double-checked them yet. Florida's 12 public universities, 9 University of California campuses and 22 California State campuses use shared lists, and a campus or major can add its own rules.
+- Dual Enrollment rules cover ten common classes in Virginia and Florida only.
+- Homework hours are our own estimate: 3, 5 or 7 a week for a light, medium or heavy class. For others we link to the College Board search.
 - MIT, Penn and Georgia Tech IB rules aren't collected yet.
-- Credits at MIT, Carnegie Mellon, Stanford and Penn are converted to semester credits, so they're close estimates.
+- Credits at colleges that count in quarters or units are converted to semester credits, so they're close estimates.
 - The Spanish summary was translated by AI. A Spanish speaker still needs to check it.
 - "Price of credit" is tuition divided by 30 credits. It isn't a promise of savings.
 - Educred isn't a college adviser. Always confirm with the college.
+
+## Design
+
+The plants are our own SVG drawings (`frontend/src/Plants.jsx`). Animations use [GSAP](https://gsap.com) and turn off for people who ask their device for less motion.

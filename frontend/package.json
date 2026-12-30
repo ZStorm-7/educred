@@ -7,8 +7,9 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@fontsource-variable/funnel-display": "^6.0.0",
     "@fontsource-variable/funnel-sans": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.2",
+    "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

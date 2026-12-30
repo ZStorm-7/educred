@@ -1,5 +1,12 @@
+import { both } from "./profile.js";
+
 // The Summary in English and Spanish, so families can read it.
 // Class, exam and college names stay in English because schools use those names.
+const UNITS = { credits: "créditos", units: "unidades", "course units": "unidades de curso", "quarter units": "unidades trimestrales",
+  "semester units": "unidades semestrales", "quarter credits": "créditos trimestrales" };
+const ONE = { "créditos": "crédito", unidades: "unidad", "unidades de curso": "unidad de curso", "unidades trimestrales": "unidad trimestral",
+  "unidades semestrales": "unidad semestral", "créditos trimestrales": "crédito trimestral", "créditos semestrales": "crédito semestral" };
+
 export const WORDS = {
   en: {
     locale: "en-US", title: "Summary for your counselor and family", lead: "Print this page, save it as a PDF, or send the link.",
@@ -8,7 +15,7 @@ export const WORDS = {
     grade: "Grade", major: "Major", colleges: "Colleges", noColleges: "None chosen yet", taken: "Exams taken",
     groups: { dream: "dream", reach: "reach", match: "match", safety: "safety" },
     other: "Other classes that help", credit: "Credit to expect", college: "College", expected: "Expected", lower: "One point lower",
-    price: "Price of credit that fits your major", read: "Rules read on", unknown: "Unknown", units: {},
+    price: "Price of credit that fits your major", read: "Rules read on", unknown: "Unknown", both,
     priceNote: "The price is a year's tuition divided by 30 credits. It only becomes savings if the credit lets you finish early or pay for fewer classes.",
     outside: "Outside class", done: "done", nothing: "Nothing added yet.", choose: "Choose activities", questions: "Questions to ask",
     askClasses: (list) => `Can I take ${list} here, and what comes first?`,
@@ -27,7 +34,17 @@ export const WORDS = {
     groups: { dream: "soñada", reach: "difícil", match: "buena opción", safety: "segura" },
     other: "Otras clases que ayudan", credit: "Créditos que puedes esperar", college: "Universidad", expected: "Esperado", lower: "Con un punto menos",
     price: "Precio de los créditos útiles para tu carrera", read: "Reglas leídas el", unknown: "No se sabe",
-    units: { credits: "créditos", units: "unidades", "course units": "unidades de curso" },
+    both: (own, semester, unit) => {
+      const say = (n, many) => `${Number.isInteger(n) ? n : n.toFixed(1)} ${n === 1 ? ONE[many] ?? many : many}`;
+      return Math.abs(own - semester) < .05 ? say(own, UNITS[unit] ?? unit) : `${say(Math.round(semester * 10) / 10, "créditos semestrales")} (${say(own, UNITS[unit] ?? unit)})`;
+    },
+    nav: { plan: "Plan", proof: "Pruebas", cost: "Costos", journey: "Mi camino", compare: "Comparar", summary: "Resumen" },
+    begin: "Empezar mi plan", how: "Cómo funciona", clear: "Borrar mis respuestas",
+    about: "Educred es un proyecto de estudiantes, no un consejero universitario. Confirma siempre los créditos con la universidad antes de decidir.",
+    privacy: "Tus respuestas se guardan solo en este navegador. Para calcular un plan, tu grado, tus clases y tus universidades se envían a nuestro servidor, que no los guarda. Tu estado se envía solo si tomas clases de Dual Enrollment. El ingreso familiar de la página Costos va solo a GradBuddy.",
+    edit: "Cambiar respuestas", start: "Hacer mi propio plan",
+    example: "Este es un ejemplo: un estudiante de noveno grado que quiere estudiar informática.",
+    shared: "Alguien compartió este plan contigo. Los cambios que hagas aquí no se guardan.",
     priceNote: "El precio es la matrícula de un año dividida entre 30 créditos. Solo ahorras si los créditos te permiten terminar antes o pagar menos clases.",
     outside: "Fuera de clase", done: "hecho", nothing: "Todavía no hay nada.", choose: "Elegir actividades", questions: "Preguntas para hacer",
     askClasses: (list) => `¿Puedo tomar ${list} aquí, y qué clase va primero?`,

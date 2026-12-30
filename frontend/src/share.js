@@ -1,9 +1,9 @@
-import { EMPTY } from "./profile.js";
+import { EMPTY, upgrade } from "./profile.js";
 
 // A shared plan lives inside the link itself, after the #. Browsers never send
 // that part to a server, so there is nothing for us to store.
-const KEYS = ["grade", "program", "state", "major", "family", "offered", "taken", "math", "language", "limit", "time",
-  "guess", "priority", "most", "scores", "kinds", "saved", "done", "lang"];
+const KEYS = ["grade", "programs", "state", "major", "family", "offered", "taken", "math", "language", "limit", "time",
+  "guess", "priority", "most", "scores", "kinds", "saved", "done", "lang", "must", "skip"];
 
 export function makeLink(profile) {
   const small = Object.fromEntries(KEYS.map((k) => [k, profile[k]]));
@@ -23,20 +23,21 @@ const scores = (v, high) => Object.fromEntries(Object.entries(v && typeof v === 
 export function readLink(code) {
   try {
     const bytes = Uint8Array.from(atob(code.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
-    const p = JSON.parse(new TextDecoder().decode(bytes));
-    const grade = whole(p.grade, 8, 12);
+    const p = upgrade(JSON.parse(new TextDecoder().decode(bytes)));
+    const grade = whole(p.grade, 6, 12);
     if (!grade) return null;
     return {
       ...EMPTY, grade, finished: true,
-      program: pick(p.program, ["ap", "ib", "both", "neither"], "ap"), state: text(p.state, 2),
+      programs: texts(p.programs, 5).filter((x) => ["ap", "ib", "de", "honors", "cte"].includes(x)), state: text(p.state, 2),
+      must: texts(p.must, 20), skip: texts(p.skip, 100),
       major: p.major && text(p.major.title) ? { cip: text(p.major.cip, 7), title: text(p.major.title), family: text(p.major.family, 30) } : null,
       family: text(p.family, 30) || null,
       colleges: (Array.isArray(p.colleges) ? p.colleges : []).filter((c) => c && Number.isInteger(c.id) && text(c.name)).slice(0, 20)
         .map((c) => ({ id: c.id, name: text(c.name), state: text(c.state, 2), group: pick(c.group, ["dream", "reach", "match", "safety"], "match") })),
       offered: p.offered === "all" ? "all" : texts(p.offered, 100), taken: scores(p.taken, 7), scores: scores(p.scores, 5),
-      math: pick(p.math, ["algebra1", "geometry", "algebra2", "precalc", "calculus"], null), language: text(p.language, 20),
+      math: pick(p.math, ["math6", "math7", "prealgebra", "algebra1", "geometry", "algebra2", "precalc", "calculus"], null), language: text(p.language, 20),
       limit: whole(p.limit, 0, 8), time: pick(p.time, ["little", "some", "lots"], null), guess: whole(p.guess, 1, 5),
-      priority: pick(p.priority, ["best", "safe"], null), most: whole(p.most, 1, 20),
+      priority: pick(p.priority, ["best", "safe", "most"], null), most: whole(p.most, 1, 20),
       kinds: texts(p.kinds, 20), saved: texts(p.saved, 60), done: texts(p.done, 60), lang: pick(p.lang, ["en", "es"], "en"),
     };
   } catch {

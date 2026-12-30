@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { day, dollars, number, shortName } from "./profile.js";
+import { both, day, dollars, hasExams, number, scoreText, shortName } from "./profile.js";
 import { Choices, Failed, Waiting } from "./ui.jsx";
 import { Schedule, usePlan } from "./Plan.jsx";
 import { useCost, worth } from "./Cost.jsx";
@@ -26,7 +26,7 @@ export default function Summary({ profile, change, catalog }) {
     plan.years.some((y) => y.warning) && w.askBusy,
     drop && drop.semester > drop.low_semester && w.askLower(number(drop.semester - drop.low_semester), drop.short),
     profile.colleges.length > 0 && w.askColleges,
-    profile.program === "neither" && w.askNeither,
+    !hasExams(profile) && w.askNeither,
   ].filter(Boolean);
   return (
     <div className="summary" lang={lang}>
@@ -39,13 +39,13 @@ export default function Summary({ profile, change, catalog }) {
         <div><dt>{w.grade}</dt><dd>{profile.grade}</dd></div>
         <div><dt>{w.major}</dt><dd>{profile.major?.title ?? w.families[plan.family.id] ?? plan.family.name}</dd></div>
         <div><dt>{w.colleges}</dt><dd>{profile.colleges.map((c) => `${shortName(c.name)} (${w.groups[c.group]})`).join(", ") || w.noColleges}</dd></div>
-        {Object.keys(profile.taken).length > 0 && <div><dt>{w.taken}</dt><dd>{Object.entries(profile.taken).map(([e, s]) => `${names[e] ?? e}: ${s}`).join(", ")}</dd></div>}
+        {Object.keys(profile.taken).length > 0 && <div><dt>{w.taken}</dt><dd>{Object.entries(profile.taken).map(([e, s]) => `${names[e] ?? e}: ${scoreText(e, s)}`).join(", ")}</dd></div>}
       </dl>
       {cards.length > 0 && <Schedule plan={plan} words={w} />}
       <section><h2>{w.other}</h2><p>{plan.family.classes.map((c) => w.classes[c] ?? c).join(", ")}</p></section>
       {plan.totals.length > 0 && cards.length > 0 && <section><h2>{w.credit}</h2>
         <table className="rules"><caption className="sr">{w.credit}</caption><thead><tr><th scope="col">{w.college}</th><th scope="col">{w.expected}</th><th scope="col">{w.lower}</th><th scope="col">{w.price}</th><th scope="col">{w.read}</th></tr></thead>
-          <tbody>{plan.totals.map((t) => <tr key={t.id}><th scope="row">{t.short}</th><td data-label={w.expected}>{number(t.credits)} {w.units[t.unit] ?? t.unit}</td><td data-label={w.lower}>{number(t.low_credits)} {w.units[t.unit] ?? t.unit}</td>
+          <tbody>{plan.totals.map((t) => <tr key={t.id}><th scope="row">{t.short}</th><td data-label={w.expected}>{w.both(t.credits, t.semester, t.unit)}</td><td data-label={w.lower}>{w.both(t.low_credits, t.low_semester, t.unit)}</td>
             <td data-label={w.price}>{value(t)}</td><td data-label={w.read}>{day(t.checked_on, w.locale)}</td></tr>)}</tbody></table>
         <p className="hint">{w.priceNote}</p></section>}
       <section><h2>{w.outside}</h2>{profile.saved.length ? <ul className="ticks">{profile.saved.map((s) => <li key={s}>{s}{profile.done.includes(s) ? ` (${w.done})` : ""}</li>)}</ul>

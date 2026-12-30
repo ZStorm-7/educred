@@ -80,46 +80,62 @@ ib_music | Music HL | Arts | 2 | Making and studying music.
 ib_film | Film HL | Arts | 2 | Making and studying film.
 """
 
+# Dual Enrollment: community college classes, one school year each. The course codes
+# are the ones used by all community colleges in that state.
+# id | name | subject | earliest grade | load | Virginia code | Florida code | what it covers
+DE = """
+de_eng | College Composition | English | 11 | 2 | ENG 111 and 112 | ENC 1101 and 1102 | Two semesters of college writing and research papers.
+de_calc | College Calculus I and II | Math & computing | 11 | 3 | MTH 263 and 264 | MAC 2311 and 2312 | Two semesters of college calculus.
+de_stats | College Statistics | Math & computing | 11 | 2 | MTH 245 | STA 2023 | Collecting data and deciding what it shows.
+de_bio | College Biology I and II | Science | 11 | 3 | BIO 101 and 102 | BSC 2010 and 2011 | Cells, genetics, evolution and ecosystems, with labs.
+de_chem | College Chemistry I and II | Science | 11 | 3 | CHM 111 and 112 | CHM 2045 and 2046 | Atoms, reactions and energy, with labs.
+de_psych | College Psychology | History & social science | 10 | 1 | PSY 200 | PSY 2012 | How people think, feel and act.
+de_econ | College Economics | History & social science | 11 | 2 | ECO 201 and 202 | ECO 2013 and 2023 | Macroeconomics, then microeconomics.
+de_hist | College US History | History & social science | 11 | 2 | HIS 121 and 122 | AMH 2010 and 2020 | US history from its beginnings to today.
+de_prog | College Programming | Math & computing | 10 | 2 | CSC 221 | | Solving problems by writing programs.
+de_speech | College Public Speaking | English | 10 | 1 | CST 100 | | Planning and giving speeches.
+"""
+
 # Who usually needs what. "core" = usually part of the degree. "helpful" = supports it.
 FAMILIES = {
- "engineering": dict(name="Engineering", core="calcbc calcab physcm physcem chem csa phys1 ib_mathaa ib_phys ib_chem", helpful="stats csp phys2 lang precalc ib_cs micro",
+ "engineering": dict(name="Engineering", core="calcbc calcab physcm physcem chem csa phys1 ib_mathaa ib_phys ib_chem de_calc de_chem", helpful="stats csp phys2 lang precalc ib_cs micro de_stats de_prog de_eng",
    classes=["Honors Physics", "Honors Chemistry", "Precalculus, then calculus if offered", "Engineering design, robotics or CAD", "Intro to programming"]),
- "computing": dict(name="Computer science and IT", core="calcbc calcab csa stats ib_mathaa ib_cs", helpful="csp physcm physcem phys1 lang precalc ib_phys ib_mathai micro",
+ "computing": dict(name="Computer science and IT", core="calcbc calcab csa stats ib_mathaa ib_cs de_calc de_prog de_stats", helpful="csp physcm physcem phys1 lang precalc ib_phys ib_mathai micro de_eng",
    classes=["Programming (any language)", "Precalculus, then calculus if offered", "Statistics", "Honors Physics", "Cybersecurity or web design"]),
- "math": dict(name="Math, statistics and data", core="calcbc calcab stats csa ib_mathaa ib_mathai ib_cs", helpful="csp micro macro physcm lang precalc ib_econ ib_phys",
+ "math": dict(name="Math, statistics and data", core="calcbc calcab stats csa ib_mathaa ib_mathai ib_cs de_calc de_stats de_prog", helpful="csp micro macro physcm lang precalc ib_econ ib_phys de_econ de_eng",
    classes=["Precalculus, then calculus if offered", "Statistics", "Programming", "Honors Physics or Economics"]),
- "physical": dict(name="Physics, chemistry and earth science", core="calcbc calcab physcm physcem chem phys1 ib_mathaa ib_phys ib_chem", helpful="phys2 stats csa env bio lang precalc ib_cs ib_bio",
+ "physical": dict(name="Physics, chemistry and earth science", core="calcbc calcab physcm physcem chem phys1 ib_mathaa ib_phys ib_chem de_calc de_chem", helpful="phys2 stats csa env bio lang precalc ib_cs ib_bio de_stats de_prog de_bio de_eng",
    classes=["Honors Chemistry", "Honors Physics", "Precalculus, then calculus if offered", "Earth science or astronomy"]),
- "life": dict(name="Biology and pre-med", core="bio chem calcab stats phys1 phys2 calcbc ib_bio ib_chem ib_mathaa ib_phys", helpful="psych env lang csp precalc ib_psych ib_mathai",
+ "life": dict(name="Biology and pre-med", core="bio chem calcab stats phys1 phys2 calcbc ib_bio ib_chem ib_mathaa ib_phys de_bio de_chem de_stats de_calc", helpful="psych env lang csp precalc ib_psych ib_mathai de_psych de_eng",
    classes=["Honors Biology", "Honors Chemistry", "Anatomy and physiology", "Statistics", "Honors Physics"]),
- "health": dict(name="Nursing and health careers", core="bio chem stats psych ib_bio ib_chem ib_psych ib_mathai", helpful="lang calcab spanlang precalc env hug ib_spanb ib_mathaa phys1",
+ "health": dict(name="Nursing and health careers", core="bio chem stats psych ib_bio ib_chem ib_psych ib_mathai de_bio de_chem de_stats de_psych", helpful="lang calcab spanlang precalc env hug ib_spanb ib_mathaa phys1 de_eng de_speech",
    classes=["Honors Biology", "Honors Chemistry", "Anatomy and physiology", "Health science or CNA program", "Spanish", "Statistics"]),
- "business": dict(name="Business and economics", core="micro macro calcab stats calcbc ib_econ ib_mathaa ib_bus ib_mathai", helpful="lang psych usgov csp hug spanlang precalc ib_eng ib_spanb",
+ "business": dict(name="Business and economics", core="micro macro calcab stats calcbc ib_econ ib_mathaa ib_bus ib_mathai de_econ de_stats de_calc", helpful="lang psych usgov csp hug spanlang precalc ib_eng ib_spanb de_eng de_speech de_psych",
    classes=["Personal finance or accounting", "Economics", "Statistics", "Marketing or entrepreneurship", "Public speaking"]),
- "social": dict(name="Psychology and social science", core="psych stats hug ib_psych ib_anth ib_mathai", helpful="bio lang usgov world apush micro seminar research afam ib_bio ib_glopol ib_geo",
+ "social": dict(name="Psychology and social science", core="psych stats hug ib_psych ib_anth ib_mathai de_psych de_stats", helpful="bio lang usgov world apush micro seminar research afam ib_bio ib_glopol ib_geo de_bio de_eng de_econ de_hist",
    classes=["Psychology or sociology", "Statistics", "Honors English", "Honors Biology"]),
- "law": dict(name="Law, politics and public service", core="usgov compgov apush lang ib_glopol ib_hist ib_eng", helpful="macro micro world euro lit stats seminar research psych spanlang afam ib_econ ib_phil ib_englit",
+ "law": dict(name="Law, politics and public service", core="usgov compgov apush lang ib_glopol ib_hist ib_eng de_eng de_hist", helpful="macro micro world euro lit stats seminar research psych spanlang afam ib_econ ib_phil ib_englit de_econ de_speech de_psych de_stats",
    classes=["Honors Government", "Honors US History", "Debate or public speaking", "Economics", "Law or criminal justice elective"]),
- "humanities": dict(name="English, history and languages", core="lang lit apush world euro spanlang french ib_eng ib_englit ib_hist ib_spanb ib_frenb", helpful="spanlit latin chinese german italian japanese arthist seminar research afam hug ib_phil",
+ "humanities": dict(name="English, history and languages", core="lang lit apush world euro spanlang french ib_eng ib_englit ib_hist ib_spanb ib_frenb de_eng de_hist", helpful="spanlit latin chinese german italian japanese arthist seminar research afam hug ib_phil de_speech",
    classes=["Honors English", "Creative writing", "A third or fourth year of one language", "Honors History", "Philosophy"]),
- "communication": dict(name="Media, journalism and communication", core="lang stats psych ib_eng ib_film ib_psych", helpful="lit usgov macro seminar art2d csp spanlang hug ib_englit ib_glopol",
+ "communication": dict(name="Media, journalism and communication", core="lang stats psych ib_eng ib_film ib_psych de_eng de_speech de_psych de_stats", helpful="lit usgov macro seminar art2d csp spanlang hug ib_englit ib_glopol de_econ",
    classes=["Journalism, yearbook or newspaper", "Public speaking", "Video or photography", "Honors English"]),
- "design": dict(name="Art, design and architecture", core="art2d draw art3d arthist ib_art", helpful="calcab phys1 csp psych lang physcm ib_film ib_mathaa",
+ "design": dict(name="Art, design and architecture", core="art2d draw art3d arthist ib_art", helpful="calcab phys1 csp psych lang physcm ib_film ib_mathaa de_eng de_calc de_psych",
    classes=["Drawing and painting", "Graphic design or photography", "Ceramics or 3-D design", "Geometry and physics (for architecture)"]),
- "performing": dict(name="Music, theater, dance and film", core="music ib_music ib_film", helpful="arthist lit lang french italian german psych ib_englit",
+ "performing": dict(name="Music, theater, dance and film", core="music ib_music ib_film", helpful="arthist lit lang french italian german psych ib_englit de_eng de_speech de_psych",
    classes=["Band, choir or orchestra", "Theater or dance", "Music technology", "Film or video production"]),
- "education": dict(name="Teaching and education", core="psych lang stats ib_psych ib_eng", helpful="usgov apush bio lit spanlang hug calcab env world ib_hist ib_bio ib_spanb",
+ "education": dict(name="Teaching and education", core="psych lang stats ib_psych ib_eng de_psych de_eng de_stats", helpful="usgov apush bio lit spanlang hug calcab env world ib_hist ib_bio ib_spanb de_hist de_bio de_speech",
    classes=["Teacher cadet program", "Child development", "Psychology", "Honors classes in the subject you'd teach"]),
- "environment": dict(name="Environment and agriculture", core="env bio chem stats ib_bio ib_chem ib_geo", helpful="hug calcab phys1 macro lang csp ib_mathai ib_mathaa",
+ "environment": dict(name="Environment and agriculture", core="env bio chem stats ib_bio ib_chem ib_geo de_bio de_chem de_stats", helpful="hug calcab phys1 macro lang csp ib_mathai ib_mathaa de_calc de_econ de_eng",
    classes=["Honors Biology", "Agriculture or horticulture", "Earth science", "Statistics", "Geographic information systems (GIS)"]),
- "trades": dict(name="Skilled trades, aviation and transportation", core="phys1 precalc calcab ib_phys", helpful="csp stats lang physcm env ib_mathai",
+ "trades": dict(name="Skilled trades, aviation and transportation", core="phys1 precalc calcab ib_phys", helpful="csp stats lang physcm env ib_mathai de_calc de_stats de_eng",
    classes=["Career and technical education in the trade", "Shop, welding or automotive", "Applied math", "Honors Physics"]),
- "general": dict(name="Undecided or mixed", core="lang stats psych ib_eng ib_mathai ib_psych", helpful="calcab bio usgov micro csp env hug apush world ib_bio ib_econ ib_hist",
+ "general": dict(name="Undecided or mixed", core="lang stats psych ib_eng ib_mathai ib_psych de_eng de_stats de_psych", helpful="calcab bio usgov micro csp env hug apush world ib_bio ib_econ ib_hist de_bio de_calc de_econ de_hist de_speech",
    classes=["Four years of English, math, science and history", "A second language", "One new elective each year to see what you like"]),
 }
 
 # name | web address | kind | families ("all" or ids) | what it is
-# kinds: compete, build, help, work, create, learn
+# kinds: compete, build, help, work, create, learn, earn (a certificate)
 DO = """
 Science Olympiad | https://www.soinc.org | compete | engineering physical life environment health | Team science and engineering events at school, state and national level.
 FIRST Robotics | https://www.firstinspires.org | build | engineering computing trades | Design, build and program a robot with a team.
@@ -169,8 +185,53 @@ Civil Air Patrol cadets | https://www.gocivilairpatrol.com | learn | trades engi
 Khan Academy | https://www.khanacademy.org | learn | all | Free lessons for almost every class, plus SAT practice.
 VolunteerMatch | https://www.volunteermatch.org | help | all | Search for volunteer work near you.
 Job shadow someone | https://www.onetonline.org | work | all | Look up a career here, then ask someone who does it if you can follow them for a day.
+MATHCOUNTS | https://www.mathcounts.org | compete | math engineering computing physical | Math contests and clubs made for grades 6 to 8.
+FIRST LEGO League | https://www.firstinspires.org/programs/fll/ | build | engineering computing trades design | Build and code LEGO robots with a team.
+Future City | https://futurecity.org | build | engineering design environment trades | Teams design and build a model city of the future.
+Junior Innovators Challenge | https://www.societyforscience.org/jic/ | create | life physical engineering environment health math | A national science fair competition for middle school.
+ExploraVision | https://www.exploravision.org | create | engineering physical life computing environment | Imagine how a technology could look in ten years or more, with a team.
+Scratch | https://scratch.mit.edu | build | computing design math performing | Make games and animations by snapping code blocks together.
+Girls Who Code Clubs | https://girlswhocode.com/programs/clubs-program | build | computing design | Free coding clubs for girls and nonbinary students.
+Scripps National Spelling Bee | https://spellingbee.com | compete | humanities communication education | Spelling contests that start at your school.
+National Junior Honor Society | https://www.njhs.us | help | all | Service and leadership for middle school students. Your school chooses its members.
+CPR and first aid class | https://www.redcross.org/take-a-class/cpr | earn | health life education social | Learn to save a life and get a certificate.
+OSHA 10-hour safety card | https://www.osha.gov/training/outreach | earn | trades engineering | Shows employers you know how to stay safe at work.
+Drone pilot license | https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot | earn | trades engineering environment communication | The FAA test to fly drones for a job. You must be 16.
+ServSafe food handler | https://www.servsafe.com | earn | business trades health | A food safety certificate that many restaurants ask for.
+CompTIA Tech+ | https://www.comptia.org/en-us/certifications/tech/ | earn | computing trades | A first certificate about computers, networks and security.
+Adobe Certified Professional | https://certifiedprofessional.adobe.com | earn | design communication performing | Prove your skill in Photoshop, Illustrator or Premiere.
+Microsoft Office Specialist | https://certiport.pearsonvue.com/Certifications/Microsoft/MOS/Overview | earn | business communication education law | Prove you can use Excel, Word or PowerPoint well.
+AWS Cloud Practitioner | https://aws.amazon.com/certification/certified-cloud-practitioner/ | earn | computing | A first test about cloud computing.
 OpenStax | https://openstax.org | learn | all | Free college textbooks. Read a chapter to test if you like a major.
 """
+
+# Activities open before grade 9: name -> (first grade, last grade)
+GRADES = {"MATHCOUNTS": (6, 8), "FIRST LEGO League": (6, 8), "Future City": (6, 8), "Junior Innovators Challenge": (6, 8), "ExploraVision": (6, 12),
+          "Scratch": (6, 12), "Girls Who Code Clubs": (6, 12), "Scripps National Spelling Bee": (6, 8), "National Junior Honor Society": (6, 9),
+          "Science Olympiad": (6, 12), "CyberPatriot": (6, 12), "Technovation": (6, 12), "Congressional App Challenge": (6, 12),
+          "National Science Bowl": (6, 12), "National History Day": (6, 12), "Scholastic Art & Writing Awards": (7, 12), "4-H": (6, 12),
+          "Khan Academy": (6, 12), "Zooniverse": (6, 12), "Civil Air Patrol cadets": (7, 12), "HOSA: Future Health Professionals": (6, 12), "FBLA": (6, 12)}
+
+# Our own ideas: one project to start this month, and a bigger one to be proud of
+PROJECTS = {
+ "engineering": ["Build a paper bridge and test how much weight it holds", "Design a part in free CAD software and fix something at home with it"],
+ "computing": ["Make a small game about something you like", "Build a website or app that a club or shop near you will really use"],
+ "math": ["Collect data for two weeks and turn it into one clear chart", "Answer a question about your town with public data"],
+ "physical": ["Measure gravity with a phone and a pendulum", "Track the night sky or the weather for a month and explain a pattern"],
+ "life": ["Keep a nature journal of ten species near you", "Run a plant growth experiment and write it up like a scientist"],
+ "health": ["Make a one-page health guide for younger students", "Interview three health workers and compare their paths"],
+ "business": ["Sell one small thing and track every dollar", "Write a one-page plan for a shop owner you know, with one idea to try"],
+ "social": ["Survey 20 people about a habit and share what you learn", "Study a problem at your school and present a fix to the principal"],
+ "law": ["Go to a town or school board meeting and take notes", "Write to a representative about one local issue, with facts"],
+ "humanities": ["Record an older relative telling a story, then write it down", "Research your town's history and publish it"],
+ "communication": ["Write and record a two-minute news story", "Start a newsletter or podcast and finish five issues"],
+ "design": ["Redesign a poster at your school", "Put together a portfolio of ten finished pieces"],
+ "performing": ["Learn one piece and record it", "Put on a small show, from the script or set list to the lights"],
+ "education": ["Teach a younger student one hard topic", "Plan and run a four-week after-school club"],
+ "environment": ["Count what your family throws away for a week", "Start a garden, compost or recycling project at school"],
+ "trades": ["Take apart something broken and draw how it works", "Build a piece of furniture from a plan"],
+ "general": ["Try one new club this month and write down what you liked", "Talk to three adults about how they chose their job"],
+}
 
 QUIZ = [
  dict(ask="Which project sounds most fun?", options=[
@@ -210,6 +271,10 @@ for i, name, on_page, subject, grade, load, about in split(AP, 7):
 for i, name, subject, load, about in split(IB, 5):
     exams.append(dict(id=i, name=name, program="IB", subject=subject, grade=11, load=int(load), about=about))
 
+for i, name, subject, grade, load, va, fl, about in split(DE, 8):
+    exams.append(dict(id=i, name=name, program="DE", subject=subject, grade=int(grade), load=int(load), about=about,
+                      codes={s: c for s, c in (("VA", va), ("FL", fl)) if c}))
+
 known = {e["id"] for e in exams}
 for key, f in FAMILIES.items():
     f["core"], f["helpful"] = f["core"].split(), f["helpful"].split()
@@ -219,12 +284,17 @@ activities = []
 for name, url, kind, fams, about in split(DO, 5):
     fams = fams.split()
     assert fams == ["all"] or all(f in FAMILIES for f in fams), name
-    activities.append(dict(name=name, url=url, kind=kind, families=fams, about=about, checked_on="2026-12-26"))
+    activities.append(dict(name=name, url=url, kind=kind, families=fams, about=about, checked_on="2026-12-30",
+                           grades=GRADES.get(name, (9, 12))))
+for a in activities:   # good first steps for someone who hasn't picked a direction
+    if a["name"] in ("Scratch", "4-H", "Zooniverse", "Future City") and "general" not in a["families"]:
+        a["families"].append("general")
+assert set(GRADES) <= {a["name"] for a in activities} and set(PROJECTS) == set(FAMILIES)
 for q in QUIZ:
     q["options"] = [dict(text=t, families=f.split()) for t, f in q["options"]]
     assert all(f in FAMILIES for o in q["options"] for f in o["families"])
 
 Path("data/catalog.json").write_text(json.dumps(dict(
     checked_on="2026-12-26", score_year=2026, scores_url=SCORES_URL,
-    exams=exams, families=FAMILIES, activities=activities, quiz=QUIZ), indent=1), encoding="utf-8")
+    exams=exams, families=FAMILIES, activities=activities, quiz=QUIZ, projects=PROJECTS), indent=1), encoding="utf-8")
 print(len(exams), "exams,", len(FAMILIES), "families,", len(activities), "activities")

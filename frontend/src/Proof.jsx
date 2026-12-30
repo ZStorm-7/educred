@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { get, useLoad } from "./api.js";
-import { day, number, shortName } from "./profile.js";
+import { amount, day, isGrade, scoreText, shortName } from "./profile.js";
 import { Choices, Failed, Out, Waiting } from "./ui.jsx";
 import { CREDIT_SEARCH, usePlan } from "./Plan.jsx";
 
@@ -12,6 +12,11 @@ function report(college, row, exam) {
   return `https://github.com/ZStorm-7/educred/issues/new?${new URLSearchParams({ title, body })}`;
 }
 
+const needed = (r) => {
+  const all = [...new Set(Object.entries(r.exams).map(([e, s]) => scoreText(e, s)))].join(" and ");
+  return Object.keys(r.exams).some(isGrade) ? `Grade of ${all} or better` : `${all} or higher`;
+};
+
 export default function Proof({ profile, catalog }) {
   const mine = profile.colleges.filter((c) => catalog.covered.some((k) => k.id === c.id)).map((c) => c.id);
   const [id, setId] = useState(mine[0] ?? catalog.covered[0].id);
@@ -22,7 +27,7 @@ export default function Proof({ profile, catalog }) {
   const planned = new Set([...Object.keys(profile.taken), ...(plan ? [...plan.ib, ...plan.years.flatMap((y) => y.classes)].map((c) => c.id) : [])]);
   const names = Object.fromEntries(catalog.exams.map((e) => [e.id, `${e.program} ${e.name}`]));
   const college = rules.data;
-  const rows = (college?.rows ?? []).filter((r) => all || Object.keys(r.exams).some((e) => planned.has(e)));
+  const rows = (college?.rows ?? []).filter((r) => all || (Object.keys(r.exams).some((e) => planned.has(e)) && (!r.state || r.state === profile.state)));
   const checked = college?.rows.filter((r) => r.verified).length;
 
   return (
@@ -51,16 +56,17 @@ export default function Proof({ profile, catalog }) {
             <tbody>{rows.map((r, i) => (
               <tr key={i}>
                 <th scope="row">{Object.keys(r.exams).map((e) => names[e]).join(" and ")}</th>
-                <td data-label="Score">{r.kind === "none" ? "Any" : `${[...new Set(Object.values(r.exams))].join(" and ")} or higher`}</td>
+                <td data-label="Score">{r.kind === "none" ? "Any" : needed(r)}</td>
                 <td data-label="You get">{r.kind === "none" ? "Nothing" : r.kind === "exempt" ? `Skip ${r.courses.map((c) => c.name).join(", ")}`
-                  : r.courses.map((c) => c.name).join(", ")}{r.kind === "credit" && r.courses.every((c) => c.elective) && " (elective)"}{r.note && <small>{r.note}</small>}</td>
-                <td data-label="Amount">{r.kind === "credit" ? `${number(r.credits)} ${college.unit}` : "No credit"}</td>
+                  : r.courses.map((c) => c.name).join(", ")}{r.kind === "credit" && r.courses.every((c) => c.elective) && " (elective)"}{r.note && <small>{r.note}</small>}{r.state && <small>For classes taken in {r.state === "VA" ? "Virginia" : "Florida"}</small>}</td>
+                <td data-label="Amount">{r.kind === "credit" ? amount(r.credits, college.unit) : "No credit"}</td>
                 <td data-label="Checked"><Out href={r.source_url}>{r.checked_on}</Out>
                   <small className={r.verified ? "yes" : "no"}>{r.verified ? "Double-checked" : "Not double-checked"}</small>
                   <a className="report" href={report(college, r, Object.keys(r.exams).map((e) => names[e]).join(" and "))} target="_blank" rel="noreferrer">Report a mistake<span className="sr"> in this rule (opens in a new tab)</span></a></td>
               </tr>))}</tbody></table>
         )}
         <p className="hint">Reporting a mistake opens GitHub, which needs a free account. </p>
+        <p className="hint">Want all the rules? Download them as a <a href="/api/rules.csv" download>spreadsheet (CSV)</a> or <a href="/api/rules.json" download="educred-credit-rules.json">JSON</a>. You can reuse them if you link to Educred.</p>
         <p className="hint">Looking for another college? Try the <Out href={CREDIT_SEARCH}>College Board credit search</Out>.</p>
       </>}
     </>

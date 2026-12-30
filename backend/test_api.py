@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from backend.main import app
 
 web = TestClient(app)
-ANSWERS = dict(grade=10, family="life", math="algebra2", program="ap", offered=["bio", "chem", "stats", "psych", "lang"],
+ANSWERS = dict(grade=10, family="life", math="algebra2", programs=["ap"], offered=["bio", "chem", "stats", "psych", "lang"],
                colleges=[234076, 233921, 166683], limit=2)
 
 
@@ -60,3 +60,20 @@ def test_sources_list_every_policy_page_once():
 def test_plan_can_be_kept_to_a_few_exams():
     body = web.post("/api/plan", json={**ANSWERS, "most": 2}).json()
     assert sum(len(y["classes"]) for y in body["years"]) == 2
+
+
+def test_open_data_has_every_rule():
+    rows = web.get("/api/rules.json").json()
+    text = web.get("/api/rules.csv").text
+    assert len(rows) > 1300 and text.startswith("college,scorecard_id,exam") and all(r["source_url"].startswith("https://") for r in rows)
+
+
+def test_dual_enrollment_plan_for_virginia():
+    body = web.post("/api/plan", json={**ANSWERS, "programs": ["de"], "offered": ["de_eng", "de_bio", "de_chem"], "state": "VA"}).json()
+    cards = [c for y in body["years"] for c in y["classes"]]
+    assert cards and all(c["code"] for c in cards) and body["totals"][0]["credits"] > 0
+
+
+def test_a_school_with_nothing_still_gets_a_roadmap():
+    body = web.post("/api/plan", json={**ANSWERS, "programs": []}).json()
+    assert body["roadmap"] and all(y["classes"] == [] for y in body["years"])

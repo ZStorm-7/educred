@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { get, useLoad } from "./api.js";
-import { STATES, day, dollars, number } from "./profile.js";
+import { STATES, amount, day, dollars, hasExams, shortName } from "./profile.js";
 import { Choices, Failed, Out, Waiting } from "./ui.jsx";
 import { usePlan } from "./Plan.jsx";
 
@@ -56,10 +56,11 @@ export default function Cost({ profile, change, catalog }) {
               return (
                 <tr key={c.id}><th scope="row">{c.total?.short ?? c.name}</th>
                   <td data-label="Tuition">{dollars(plain.tuition)}{c.tuition_in !== c.tuition_out && <small>{plain.inState ? "In-state price" : "Out-of-state price"}</small>}</td>
-                  <td data-label="Credit">{w ? `${number(w.credits)} credits` : "We don't have this college's rules yet"}</td>
+                  <td data-label="Credit">{w ? amount(w.credits) : "We don't have this college's rules yet"}</td>
                   <td data-label="Price">{!w ? "Unknown" : w.value == null ? "Not reported" : w.credits === 0 ? "$0" : <>About {dollars(w.value)}
-                    {w.semester && <small>Finishing one semester early would save about {dollars(w.semester)} in tuition</small>}</>}</td></tr>);
+                    {w.semester && <small>That's a full semester. Finishing one early would save about {dollars(w.semester)} in tuition</small>}</>}</td></tr>);
             })}</tbody></table>
+          {hasExams(profile) && rows.some((c) => c.total && c.total.useful > 0 && c.total.useful < SEMESTER) && <p className="hint">Below {SEMESTER} credits, you may still need every semester. The credit can free up room for a second major, a lighter term or an internship.</p>}
           <div className="fact"><p><strong>This isn't money in your pocket yet.</strong> Many colleges charge full-time students one price, however many classes they take. You save when the credit lets you graduate early or pay for fewer classes.</p>
             <p>We divide a year's tuition by {YEAR} credits. It leaves out housing, food and financial aid. Tuition is from the <Out href={cost.data.source}>College Scorecard</Out>, read on {day(cost.data.checked_on)}.</p></div></>}
       </section>
@@ -71,14 +72,16 @@ export default function Cost({ profile, change, catalog }) {
 }
 
 function Pay({ rows, major, data }) {
+  const both = rows.filter((c) => c.net_price && c.pay?.five);
   return (
     <section><h2>What graduates earn</h2>
       <p>Typical (median) pay for people who finished a bachelor's degree in this major and are working.{data.nation && <> Across the US it's <strong>{dollars(data.nation)}</strong> after five years.</>}</p>
+      {both.length > 0 && <Bars title="A year of college next to a year of pay" names={["Average cost of a year, after aid", "Pay five years after graduating"]} rows={both.map((c) => ({ key: c.id, name: c.total?.short ?? shortName(c.name), parts: [c.net_price, c.pay.five] }))} />}
       <table className="rules"><caption className="sr">Pay after graduating in {major}</caption>
         <thead><tr><th scope="col">College</th><th scope="col">One year after</th><th scope="col">Five years after</th></tr></thead>
         <tbody>{rows.map((c) => <tr key={c.id}><th scope="row">{c.total?.short ?? c.name}{c.pay && !c.pay.exact && <small>Reported as {c.pay.title}</small>}</th>
           <td data-label="One year">{dollars(c.pay?.one)}</td><td data-label="Five years">{dollars(c.pay?.five)}</td></tr>)}</tbody></table>
-      <p className="hint">Only students who got federal aid are counted, and small groups are hidden for privacy. Where someone lives and works changes pay a lot, so don't choose a college on this alone. <Out href={data.source}>College Scorecard</Out></p>
+      <p className="hint">Average cost covers all students with aid, not only this major. Pay counts only students who got federal aid, and small groups are hidden for privacy. Where someone lives and works changes pay a lot, so don't choose a college on this alone. <Out href={data.source}>College Scorecard</Out></p>
     </section>
   );
 }
@@ -93,44 +96,80 @@ async function askGradBuddy(person) {
   return body;
 }
 
+// The parts of GradBuddy's answer we show. Interest is what's paid back on top of what was borrowed.
+function readAnswer(answer) {
+  const r = answer?.outcome?.result;
+  const pays = r?.total_monthly_payments;
+  if (!r || !Array.isArray(pays) || !Number.isFinite(r.total_borrowed) || !Number.isFinite(r.total_cost)) return null;
+  const months = pays.filter((m) => m > 0).length;
+  return { borrowed: Math.round(r.total_borrowed), interest: Math.max(0, Math.round(r.total_cost - r.total_borrowed)), monthly: Math.round(Math.max(0, ...pays.slice(0, 12))), months };
+}
+const MOST = 6;   // ask about six colleges at most, to be kind to GradBuddy's free service
+
 function Loans({ rows, profile }) {
-  const [id, setId] = useState(rows[0].id);
   const [income, setIncome] = useState("");
   const [state, setState] = useState({});
-  const college = rows.find((c) => c.id === id) ?? rows[0];
-  const amount = Number(income.replace(/[$,\s]/g, ""));
-  const ready = income.trim() !== "" && Number.isFinite(amount) && amount >= 0 && amount <= 10000000 && profile.state;
+  const money = Number(income.replace(/[$,\s]/g, ""));
+  const ready = income.trim() !== "" && Number.isFinite(money) && money >= 0 && money <= 10000000 && profile.state;
   const ask = async (e) => {
     e.preventDefault();
     if (!ready) return;
     setState({ busy: true });
-    const person = { college: college.id, major: profile.major.cip.slice(0, 5), state: profile.state, family_income: amount };
-    try {
-      const four = await askGradBuddy(person);
-      const three = (college.total?.useful ?? 0) >= YEAR ? await askGradBuddy({ ...person, graduation_time: 3 }).catch(() => null) : null;
-      setState({ four, three, name: college.total?.short ?? college.name });
-    } catch (error) {
-      setState({ error: error.message === "major" || error.message === "person.major" ? "GradBuddy doesn't have this major." : "GradBuddy didn't answer. Try again in a minute." });
-    }
+    const list = await Promise.all(rows.slice(0, MOST).map(async (c) => {
+      const person = { college: c.id, major: profile.major.cip.slice(0, 5), state: profile.state, family_income: money };
+      const early = (c.total?.useful ?? 0) >= YEAR;
+      const [four, three] = await Promise.all([askGradBuddy(person).catch(() => null), early ? askGradBuddy({ ...person, graduation_time: 3 }).catch(() => null) : null]);
+      const url = four?.link?.url ?? "";
+      return { id: c.id, name: c.total?.short ?? shortName(c.name), four: readAnswer(four), three: readAnswer(three), title: four?.explanation?.title,
+        link: /^https:\/\/([a-z]+\.)?gradbuddy\.io\//.test(url) ? url : null };
+    }));
+    setState(list.some((c) => c.four || c.title) ? { list } : { error: "GradBuddy didn't answer, or it doesn't have this major. Try again in a minute." });
   };
-  const { four, three } = state;
-  const link = /^https:\/\/([a-z]+\.)?gradbuddy\.io\//.test(four?.link?.url ?? "") ? four.link.url : null;
   return (
     <section><h2>What you might need to borrow</h2>
-      <p>This part is optional. GradBuddy estimates grants, loans and payments for one college.</p>
+      <p>This part is optional. GradBuddy estimates grants, loans and payments for {rows.length === 1 ? "your college" : `${rows.length > MOST ? `your first ${MOST}` : "all your"} colleges at once`}.</p>
       <form className="loan" onSubmit={ask}>
-        <div><label htmlFor="loan-college">College</label><select id="loan-college" value={id} onChange={(e) => { setId(Number(e.target.value)); setState({}); }}>
-          {rows.map((c) => <option key={c.id} value={c.id}>{c.total?.short ?? c.name}</option>)}</select></div>
         <div><label htmlFor="income">Family income in a year</label><input id="income" inputMode="numeric" autoComplete="off" placeholder="60,000" value={income} onChange={(e) => setIncome(e.target.value)} aria-describedby="income-note" /></div>
-        <button type="submit" className="btn" disabled={!ready || state.busy}>{state.busy ? "Asking GradBuddy…" : "Estimate"}</button>
+        <button type="submit" className="btn" disabled={!ready || state.busy}>{state.busy ? "Asking GradBuddy…" : "Compare colleges"}</button>
       </form>
-      <p className="hint" id="income-note">{profile.state ? "" : "Choose your state above first. "}Your income, state, college and major go straight from this page to GradBuddy, which says it doesn't keep them. Educred never sees or saves your income.</p>
+      <p className="hint" id="income-note">{profile.state ? "" : "Choose your state above first. "}Your income, state, colleges and major go straight from this page to GradBuddy, which says it doesn't keep them. Educred never sees or saves your income.</p>
       <div role="status">
         {state.error && <p className="warn">{state.error}</p>}
-        {four && <div className="fact"><h3>{state.name}</h3><p><strong>{four.explanation?.title}</strong>{four.explanation?.lead}</p>
-          {three?.explanation?.title && <p><strong>If your credit let you finish in three years</strong>{three.explanation.title} Check with the college first, because not every credit shortens a degree.</p>}
-          <p>This is an estimate by GradBuddy at today's prices, not an offer from the college. {link && <Out href={link}>Open the full plan on GradBuddy</Out>}</p></div>}
+        {state.list && <Answers list={state.list} />}
       </div>
     </section>
+  );
+}
+
+const years = (months) => { const n = Math.round(months / 12 * 10) / 10; return `${n} ${n === 1 ? "year" : "years"}`; };
+
+function Answers({ list }) {
+  const lines = list.flatMap((c) => [c.four && { ...c.four, key: c.id, name: c.name }, c.three && { ...c.three, key: `${c.id}-3`, name: `${c.name}, in 3 years` }]).filter(Boolean);
+  const loans = lines.filter((l) => l.borrowed > 0);
+  return (
+    <>
+      {loans.length > 0 && <Bars title="What you'd pay back in all" rows={loans.map((l) => ({ key: l.key, name: l.name, parts: [l.borrowed, l.interest] }))} names={["Borrowed", "Interest"]} stacked />}
+      <table className="rules"><caption className="sr">GradBuddy's loan estimate for each college</caption>
+        <thead><tr><th scope="col">College</th><th scope="col">Borrowed</th><th scope="col">Interest</th><th scope="col">Payment each month at first</th><th scope="col">Time to pay it off</th></tr></thead>
+        <tbody>{lines.map((l) => <tr key={l.key}><th scope="row">{l.name}</th><td data-label="Borrowed">{dollars(l.borrowed)}</td><td data-label="Interest">{dollars(l.interest)}</td>
+          <td data-label="Each month">{l.borrowed ? dollars(l.monthly) : "None"}</td><td data-label="Time">{l.borrowed ? years(l.months) : "No loans"}</td></tr>)}
+          {list.filter((c) => !c.four).map((c) => <tr key={c.id}><th scope="row">{c.name}</th><td colSpan={4} data-label="Answer">{c.title ?? "GradBuddy has no estimate for this college and major"}</td></tr>)}</tbody></table>
+      {list.some((c) => c.three) && <p className="hint">"In 3 years" shows what happens if your credit lets you finish a year early. Check with the college first, because not every credit shortens a degree.</p>}
+      <p className="hint">GradBuddy bases payments on a share of what graduates may earn. That is why they can be high and end soon.</p>
+      <p className="hint">These are estimates by GradBuddy at today's prices, not offers from the colleges. Open the full plan: {list.filter((c) => c.link).map((c, i) => <span key={c.id}>{i > 0 && ", "}<Out href={c.link}>{c.name}</Out></span>)}.</p>
+    </>
+  );
+}
+
+// Horizontal bars. Every bar has its number next to it, and the table below holds the rest.
+function Bars({ title, rows, names, stacked }) {
+  const most = Math.max(1, ...rows.map((r) => (stacked ? r.parts.reduce((a, b) => a + (b ?? 0), 0) : Math.max(...r.parts.map((p) => p ?? 0)))));
+  const bar = (r, i, more = "") => r.parts[i] > 0 && <span key={i} className={`bar-${i} ${more}`} style={{ width: `${(r.parts[i] / most) * 100}%` }} title={`${r.name}, ${names[i].toLowerCase()}: ${dollars(r.parts[i])}`} />;
+  return (
+    <figure className="chart"><figcaption><strong>{title}</strong><span className="legend">{names.map((n, i) => <span key={n}><i className={`bar-${i}`} />{n}</span>)}</span></figcaption>
+      <ul>{rows.map((r) => <li key={r.key}><span className="chart-name">{r.name}</span>
+        {stacked ? <div className="chart-line"><div className="chart-track">{r.parts.map((_, i) => bar(r, i))}</div><b>{dollars(r.parts.reduce((a, b) => a + (b ?? 0), 0))}</b></div>
+          : <div>{r.parts.map((p, i) => <div key={i} className="chart-line"><div className="chart-track">{bar(r, i)}</div><b>{dollars(p)}</b></div>)}</div>}</li>)}</ul>
+    </figure>
   );
 }

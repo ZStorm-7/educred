@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { get, useLoad } from "./api.js";
-import { day, dollars, percent, shortName } from "./profile.js";
+import { isYoung, day, dollars, percent, shortName } from "./profile.js";
 import { Out, Waiting } from "./ui.jsx";
 
 const PREP = { 5: "Usually needs a graduate degree", 4: "Usually needs a bachelor's degree", 3: "Usually needs training or a two-year degree",
   2: "Usually needs a high school diploma and some training", 1: "Needs little training" };
-const KIND = { compete: "Compete", build: "Build", help: "Help", work: "See a job", create: "Create", learn: "Learn" };
+const KIND = { compete: "Compete", build: "Build", help: "Help", work: "See a job", create: "Create", learn: "Learn", earn: "Certificate" };
 const STEPS = {
-  8: ["Ask which math class puts you on track for the classes you want", "Try one new club"],
+  6: ["Try two clubs and see what you like", "Read something you picked yourself every week", "Ask a teacher what the next math class is"],
+  7: ["Ask how students get into Algebra 1 in grade 8", "Join one team, club or contest", "Learn one way to keep track of homework"],
+  8: ["Ask which math class puts you on track for the classes you want", "Look through your high school's course catalog", "Start a language if your school offers it", "Try one new club"],
   9: ["Get to know your counselor", "Pick one or two activities and stick with them", "Keep a list of what you do and when"],
   10: ["Take the PSAT for practice if your school offers it", "Talk to someone who has a job you like", "Visit a college near you, even online"],
   11: ["Take the SAT or ACT if your colleges want it", "Ask two teachers for recommendation letters in spring", "Visit or tour your top colleges"],
@@ -15,7 +17,8 @@ const STEPS = {
 };
 
 export function suggestions(profile, catalog) {
-  const fits = catalog.activities.filter((a) => a.families.includes(profile.family) || a.families[0] === "all");
+  const open = catalog.activities.filter((a) => a.grades[0] <= profile.grade && profile.grade <= a.grades[1]);
+  const fits = open.filter((a) => a.families.includes(profile.family) || a.families[0] === "all");
   const score = (a) => (a.families.includes(profile.family) ? 2 : 0) + (profile.kinds.includes(a.kind) ? 3 : 0) + (a.families[0] === profile.family ? 1 : 0);
   return fits.sort((a, b) => score(b) - score(a));
 }
@@ -44,7 +47,13 @@ export default function Journey({ profile, change, catalog }) {
         {profile.saved.length === 0 && <p className="hint">Add something from the activities below to see it here.</p>}
       </section>
 
+      <section><h2>Projects to try</h2>
+        <ol className="projects">{(catalog.projects[profile.family] ?? []).map((p, i) => <li key={p}><strong>{i === 0 ? "Start this month" : "Go bigger"}</strong>{p}</li>)}</ol>
+        <p className="hint">These are our own ideas. A finished project gives you something real to show and talk about.</p>
+      </section>
+
       <section><h2>Things to do outside class</h2>
+        {isYoung(profile) && <p>These are open to students in grade {profile.grade}.</p>}
         <div className="cards">{list.slice(0, more ? 40 : 6).map((a) => (
           <article key={a.name} className="card"><h3>{a.name}</h3><p>{a.about}</p>
             <div className="card-foot"><span>{KIND[a.kind]}</span><Out href={a.url}>Website</Out>

@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 from check_rules import confirmed, row_id, says
+from more_rules import CHECKED as CHECKED_MORE, DUAL, GUIDES, MORE
 
 CHECKED = "2026-12-26"
 
@@ -1042,37 +1043,53 @@ def parse(line):
         courses=[dict(name=n.lstrip("~"), elective=n.startswith("~")) for n in names])
 
 
+def dual_rows(college):
+    """Dual Enrollment rules for one college, from the guides in more_rules.py."""
+    rows = []
+    for state, block in DUAL.items():
+        for line in block["rows"].strip().splitlines():
+            key, exam, grade, courses, credits, note, school, guide = [p.strip() for p in line.split("|")]
+            if key == college:
+                row = parse(f"{exam} | {grade} | {courses} | {credits} | {note} | {school}")
+                rows.append({**row, "state": state, "source_url": GUIDES[guide], "raw": block["raw"]})
+    return rows
+
+
 def main():
     ids = {c["name"]: c["id"] for c in json.loads(Path("data/colleges.json").read_text())["colleges"]}
     checked_by_hand = confirmed()
     out, missing = [], []
-    for key, c in COLLEGES.items():
+    for key, c in {**COLLEGES, **MORE}.items():
+        read_on = CHECKED_MORE if key in MORE else CHECKED
         text = Path("data/raw", c["raw"]).read_text()
         if c.get("ib_raw"):
             text += Path("data/raw", c["ib_raw"]).read_text()
-        rows = [parse(l) for l in c["rows"].strip().splitlines()]
+        rows = [parse(l) for l in c["rows"].strip().splitlines()] + dual_rows(key)
         for r in rows:
+            guide = r.pop("raw", None)   # Dual Enrollment rows come from their own page
+            page = Path("data/raw", guide).read_text() if guide else text
             for course in r["courses"]:
                 number = course["name"].split()[-1].removesuffix("-level")
-                if re.search(r"\d", number) and number.rstrip("L") not in text:
+                if re.search(r"\d", number) and number.rstrip("L") not in page:
                     missing.append((key, course["name"]))
             is_ib = any(e.startswith("ib_") for e in r["exams"])
-            r["source_url"] = c["ap"] if (not is_ib or c["ib"] == "same") else c["ib"]
+            r.setdefault("state", "")
+            r.setdefault("source_url", c["ap"] if (not is_ib or c["ib"] == "same") else c["ib"])
             r["policy_year"] = c["year"]
             # A person has to compare the row with the live page before this turns true.
             # If the rule was changed after that, it needs checking again.
             text_then, day = checked_by_hand.get(row_id(key, r), ("", ""))
             day = day if text_then == says(r) else ""
             r["verified"] = bool(day)
-            r["checked_on"] = day or CHECKED
+            r["checked_on"] = day or (CHECKED_MORE if guide else read_on)
         for i, (name, short) in enumerate(c.get("names") or [(c["name"], c["short"])]):
             out.append(dict(key=f"{key}{i or ''}", id=ids[name], name=name, short=short, unit=c["unit"],
                             factor=c["factor"], cap=c["cap"], note=c["note"], has_ib=bool(c["ib"]),
-                            source_url=c["ap"], policy_year=c["year"], checked_on=CHECKED, rows=rows))
+                            source_url=c["ap"], policy_year=c["year"], checked_on=read_on, rows=rows))
     if missing:
         raise SystemExit(f"Not found in the saved pages: {missing}")
     Path("data/credit.json").write_text(json.dumps(dict(checked_on=CHECKED, colleges=out), indent=1))
-    print("Saved", sum(len(c["rows"].strip().splitlines()) for c in COLLEGES.values()), "rows for", len(out), "colleges")
+    print("Saved", sum(len(c["rows"].strip().splitlines()) for c in {**COLLEGES, **MORE}.values()) + sum(len(d["rows"].strip().splitlines()) for d in DUAL.values()), "rows for", len(out), "colleges")
 
 
 if __name__ == "__main__":

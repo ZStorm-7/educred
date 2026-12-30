@@ -2,7 +2,7 @@ export const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA 
 
 // The student's answers. They live in this browser only.
 export const EMPTY = {
-  grade: null, program: null, state: "", major: null, family: null,
+  grade: null, programs: null, unsure: false, state: "", major: null, family: null,
   colleges: [],            // favorite first; each has a group: dream, reach, match or safety
   offered: "all", taken: {}, math: null, language: "",
   limit: null, time: null, guess: null, priority: null,
@@ -10,12 +10,14 @@ export const EMPTY = {
   lang: "en",              // the Summary can be in Spanish
   kinds: [], scores: {},   // scores: a guess for one class, if it differs from "guess"
   saved: [], done: [],     // things to do outside class
+  must: [], skip: [],      // classes the student wants to try or leave out
+  versions: [],            // up to three saved plans to compare
   finished: false,
 };
 
 export const EXAMPLE = {
   ...EMPTY,
-  grade: 9, program: "ap", state: "VA", math: "geometry", language: "spanlang",
+  grade: 9, programs: ["ap", "de", "honors"], state: "VA", math: "geometry", language: "spanlang",
   major: { cip: "11.0701", title: "Computer Science", family: "computing" }, family: "computing",
   colleges: [
     { id: 234076, name: "University of Virginia-Main Campus", city: "Charlottesville", state: "VA", group: "dream", covered: true },
@@ -32,11 +34,20 @@ const KEY = "educred-plan";
 
 export function load() {
   try {
-    return { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY)) };
+    return upgrade({ ...EMPTY, ...JSON.parse(localStorage.getItem(KEY)) });
   } catch {
     return EMPTY;
   }
 }
+
+// Answers saved before Dual Enrollment was added had one "program" instead of a list
+const OLD = { ap: ["ap"], ib: ["ib"], both: ["ap", "ib"], neither: [] };
+export function upgrade({ program, ...profile }) {
+  return profile.programs || !(program in OLD) ? profile : { ...profile, programs: OLD[program] };
+}
+
+export const isYoung = (profile) => profile.grade !== null && profile.grade <= 8;
+export const hasExams = (profile) => (profile.programs ?? []).some((p) => ["ap", "ib", "de"].includes(p));
 
 export function save(profile) {
   try {
@@ -46,14 +57,16 @@ export function save(profile) {
   }
 }
 
-// What the planner on the server needs. No name, state or saved lists are sent.
+// What the planner on the server needs. No name or saved lists are sent. The state
+// is sent only for Dual Enrollment, because those rules depend on it.
 export function question(profile, catalog, changes = {}) {
   const p = { ...profile, ...changes };
   return {
-    grade: p.grade, family: p.family, program: p.program, math: p.math ?? "algebra2",
+    grade: p.grade, family: p.family, programs: p.programs ?? [], math: p.math ?? "algebra2",
+    state: (p.programs ?? []).includes("de") ? p.state : "", must: p.must, skip: p.skip,
     offered: p.offered === "all" ? catalog.exams.map((e) => e.id) : p.offered,
     taken: p.taken, languages: p.language ? languageExams(p.language) : [],
-    colleges: p.colleges.map((c) => c.id), limit: p.limit ?? 3, most: p.most ?? null, guess: p.guess ?? 4,
+    colleges: p.colleges.map((c) => c.id), limit: p.limit ?? (p.grade <= 8 ? 2 : 3), most: p.most ?? null, guess: p.guess ?? 4,
     scores: p.scores, time: p.time ?? "some", priority: p.priority ?? "best",
   };
 }
@@ -71,6 +84,17 @@ export const shortName = (name) => name
 export const percent = (rate) => (rate == null ? "Not reported" : `${Math.round(rate * 100)}%`);
 export const dollars = (n) => (n == null ? "Not reported" : `$${n.toLocaleString("en-US")}`);
 export const number = (n) => (Number.isInteger(n) ? n : n.toFixed(1));
+
+// "1 credit", "15.3 credits", "46 units"
+export const amount = (n, unit = "credits") => `${number(n)} ${n === 1 ? unit.replace(/s$/, "") : unit}`;
+
+// Colleges count differently. If a unit isn't a semester credit, show both.
+export const both = (own, semester, unit) => (Math.abs(own - semester) < .05 ? amount(own, unit)
+  : `${amount(Math.round(semester * 10) / 10, "semester credits")} (${amount(own, unit)})`);
+
+// Dual Enrollment uses class grades, saved as 4 for an A down to 1 for a D
+export const isGrade = (exam) => exam.startsWith("de_");
+export const scoreText = (exam, score) => (isGrade(exam) ? " DCBA"[score] ?? score : String(score));
 
 export const day = (iso, locale = "en-US") => new Date(`${iso}T12:00`)
   .toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" });
