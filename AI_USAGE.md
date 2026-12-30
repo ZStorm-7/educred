@@ -4,11 +4,12 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 
 ## What we did
 
-- **Came up with Educred.** We chose the problem and wrote the first brief: the ten colleges, the screens, the rules for the planner, and what to leave out (no login and no chatbot). We first left out dual enrollment, then decided to add it.
+- **Came up with Educred.** We chose the problem and wrote the first brief: the ten colleges, the screens, the rules for the planner, and what to leave out (no login and no chatbot). We first left out dual enrollment, then decided to add it. Later we also decided to add a small AI helper that explains a plan but never makes one.
 - **Set the rules Claude had to follow.** Show a source link and a date for every claim. Never invent a college policy. Mark rows nobody has checked. Test the planner against trying every plan.
 - **Made it bigger than the first plan.** We asked for IB and other classes, almost every major, many careers, almost every US college, reach, match and safety colleges, and a list of things to do outside class.
 - **Made the design choices.** Friendly and guided, one question at a time, with a short home page and an example. Claude gave us options and we picked.
 - **Chose the new look.** We picked sage green, a soft glow and plant drawings, and gave Claude reference pictures. We also asked for middle school support and more colleges, and gave Claude advice we collected from other AI tools.
+- **Focused on our own community.** We live in Virginia, so we asked for in-state colleges and the dream colleges our classmates want.
 - **Set up the project.** We made the GitHub repository, added the first files, installed the tools and ran the early scripts on our own computers.
 - **Fixed problems along the way.** For example, a push was rejected because we had both changed the repository, so we had to combine our work.
 - **Put it online.** We connected the repository to Deployxa.
@@ -34,6 +35,10 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-30 | Added grades 6 to 8, homework hours, a year-by-year road, "try it" and "leave it out", reasons for left-out classes, saved plans, a loan comparison, charts, and a "How it works" page | 254 tests, including 180 small cases compared with every possible plan, and thousands of random students. Homework hours are our estimate. **We need to review the middle school advice** |
 | 2026-12-30 | Redesigned the site with its own plant drawings and scroll animation | Checked at phone and computer sizes, by keyboard, with an accessibility checker, and with less motion turned on |
 | 2026-12-30 | Compared Educred with similar tools and sorted through the advice from other AI tools | We decide what gets built next |
+| 2026-12-30 | Added 12 more colleges: five in Virginia and seven dream colleges | A script checks course numbers against the saved pages, and another compared 451 of the AP rows with the lines they came from. **No person has checked them yet** |
+| 2026-12-30 | Added the class list for 14 Prince William County high schools and a Virginia diploma check | 40 more small cases compared with every possible plan, and 5 tests for the diploma math. **We need to compare it with a real transcript and ask a counselor** |
+| 2026-12-30 | Built an AI helper (Claude) that answers questions about a plan. It's off until we add a key | 6 tests with a pretend AI service. **We haven't tried it with the real one yet, so we need to read its answers before we turn it on** |
+| 2026-12-30 | Added a feedback link (Formaloo) and a script that reads college pages again (Firecrawl) | The link is off until we make the form. The script read 2 real pages |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

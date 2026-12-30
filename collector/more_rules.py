@@ -448,3 +448,7 @@ florida | de_econ | 2 | ECO X013, ECO X023 | 6 | | | fl
 florida | de_hist | 2 | AMH X010, AMH X020 | 6 | | | fl
 """),
 }
+
+from virginia_and_dream import NEW   # noqa: E402  (12 more colleges, in their own file)
+
+MORE.update(NEW)

@@ -5,16 +5,17 @@ Nothing a student sends is saved. The plan is worked out and sent straight back.
 import csv
 import io
 import json
+import os
 import re
 from pathlib import Path
 
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from backend import planner
+from backend import helper, planner
 
 DATA = Path(__file__).parent.parent / "data" / "colleges.json"
 COLLEGES = json.loads(DATA.read_text(encoding="utf-8"))["colleges"]
@@ -25,6 +26,7 @@ MAJORS = CAREER_DATA["majors"]
 # Nicknames the government list is missing
 EXTRA_NICKNAMES = {"George Mason University": "GMU"}
 
+VIRGINIA = json.loads(DATA.with_name("virginia.json").read_text(encoding="utf-8"))
 PAY = json.loads(DATA.with_name("pay.json").read_text(encoding="utf-8"))
 BY_ID = {c["id"]: c for c in COLLEGES}
 
@@ -131,7 +133,14 @@ def catalog():
     covered = [{k: c[k] for k in ("id", "key", "name", "short", "policy_year", "source_url", "has_ib", "checked_on")}
                 | {"rules": len(c["rows"]), "verified": sum(r["verified"] for r in c["rows"])}
                for c in planner.CREDIT["colleges"]]
-    return {**planner.CATALOG, "covered": covered}
+    return {**planner.CATALOG, "covered": covered, "virginia": VIRGINIA,
+            "helper": helper.ready(), "feedback": feedback_form()}
+
+
+def feedback_form():
+    """The Formaloo form link from the server's settings. Anything else is ignored."""
+    link = os.getenv("FORMALOO_URL", "").strip()
+    return link if re.fullmatch(r"https://([a-z0-9-]+\.)*formaloo\.(me|net|com|co)/[\w\-./?=&%]*", link) else ""
 
 
 @app.get("/api/credit/{college_id}")
@@ -215,6 +224,7 @@ class Profile(BaseModel):
     must: list[str] = Field(default=[], max_length=20)       # classes the student wants to try
     skip: list[str] = Field(default=[], max_length=100)      # classes the student left out
     offered: list[str] = Field(default=[], max_length=100)
+    grades: dict[str, list[int]] = Field(default={}, max_length=100)   # grades the school allows, if we know them
     taken: dict[str, int] = {}
     languages: list[str] = []
     colleges: list[int] = Field(default=[], max_length=20)   # best-loved first
@@ -226,6 +236,29 @@ class Profile(BaseModel):
     priority: Literal["best", "safe", "most"] = "best"
 
 
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+    answers: Profile
+
+
+@app.post("/api/ask")
+def ask(body: Question, request: Request):
+    """One question for the AI helper. We don't keep the question or the answer."""
+    if not helper.ready():
+        raise HTTPException(404, "The helper is off")
+    if body.answers.grade < 9:
+        raise HTTPException(403, "The helper is for grades 9 to 12")
+    made = plan(body.answers)
+    try:
+        helper.allow(request.headers.get("cf-connecting-ip") or (request.client.host if request.client else ""))
+        text = helper.ask(body.question, made, body.answers.grade)
+    except helper.Busy:
+        raise HTTPException(429, "Too many questions right now") from None
+    except helper.Unavailable:
+        raise HTTPException(503, "The helper isn't answering") from None
+    return {"answer": text, "sources": helper.sources(made)}
+
+
 @app.post("/api/plan")
 def plan(answers: Profile):
     if answers.family not in planner.FAMILIES:
@@ -235,6 +268,7 @@ def plan(answers: Profile):
     return planner.make_plan({
         "grade": answers.grade, "family": answers.family, "math": answers.math,
         "offered": [e for e in dict.fromkeys(answers.offered) if e in planner.EXAMS and planner.EXAMS[e]["program"] in wanted],
+        "grades": answers.grades,
         "taken": {e: s for e, s in answers.taken.items() if e in planner.EXAMS and 1 <= s <= 7},
         "languages": answers.languages, "scores": answers.scores, "guess": answers.guess,
         # The first college counts three times, the second two and a half, and so on down to one

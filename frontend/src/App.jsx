@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { get, useLoad } from "./api.js";
 import { EMPTY, EXAMPLE, load, save } from "./profile.js";
 import { readLink } from "./share.js";
-import { Failed, Logo, Waiting } from "./ui.jsx";
+import { Failed, Logo, Out, Waiting } from "./ui.jsx";
 import Compare from "./Compare.jsx";
 import Cost from "./Cost.jsx";
 import Home from "./Home.jsx";
@@ -118,7 +118,8 @@ export default function App() {
       <Edge />
       <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
         <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} <a href="#/how">{es?.how ?? "How it works"}</a></p>
-        <p>{es?.privacy ?? "Your answers are saved only in this browser. To work out a plan, your grade, class and college choices are sent to our server, which doesn't keep them. Your state is sent only if you take Dual Enrollment classes. Family income on the Cost page goes only to GradBuddy."}</p>
+        <p>{es?.privacy ?? "Your answers are saved only in this browser. To work out a plan, your grade, class and college choices are sent to our server, which doesn't keep them. Your state is sent only if you take Dual Enrollment classes. Family income on the Cost page goes only to GradBuddy."}{catalog.data.helper && !es && " If you use the AI helper, your question and plan also go to Anthropic."}</p>
+        {catalog.data.feedback && <p><Out href={catalog.data.feedback}>{es?.feedback ?? "Tell us what you think"}</Out></p>}
         {!example && <button type="button" className="link" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}
       </div></footer>
     </>

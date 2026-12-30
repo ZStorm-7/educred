@@ -1074,6 +1074,8 @@ def main():
                     missing.append((key, course["name"]))
             is_ib = any(e.startswith("ib_") for e in r["exams"])
             r.setdefault("state", "")
+            if r["school"] == "engineering" and c.get("engineering"):   # its own page
+                r.setdefault("source_url", c["engineering"])
             r.setdefault("source_url", c["ap"] if (not is_ib or c["ib"] == "same") else c["ib"])
             r["policy_year"] = c["year"]
             # A person has to compare the row with the live page before this turns true.

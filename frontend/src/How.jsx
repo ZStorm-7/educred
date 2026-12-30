@@ -10,6 +10,7 @@ const WORDS = [
   ["Prerequisite", "A class you have to finish before another one."],
   ["Reach, match and safety", "Colleges that are hard, likely and very likely to admit you. A good list has all three."],
   ["GPA", "The average of your grades, often from 0 to 4."],
+  ["Verified credit", "In Virginia, credit for a class where you also passed a state test."],
   ["FAFSA", "The form families fill out in grade 12 to get money for college."],
 ];
 
@@ -37,6 +38,7 @@ export default function How({ catalog }) {
           <article className="card"><h3>Credit has limits</h3><p>Some colleges cap it. AP and IB in the same subject usually count once.</p></article>
           <article className="card"><h3>Saving money takes a full semester</h3><p>Most full-time students pay the same for four classes or five. You save when you finish early.</p></article>
           <article className="card"><h3>Dual Enrollment depends on the state</h3><p>Virginia and Florida publish which classes transfer. We have those two so far.</p></article>
+          <article className="card"><h3>Your school matters too</h3><p>For {Object.keys(catalog.virginia.schools).length} high schools in {catalog.virginia.district}, Virginia, we know which classes they offer and in which grades. For others, you choose.</p></article>
           <article className="card"><h3>Rules change</h3><p>Every rule shows its page and the day we read it. Check again before you send scores.</p></article>
         </div></section>
 
@@ -51,6 +53,7 @@ export default function How({ catalog }) {
 
       <section><h2>How we built this, and how we used AI</h2>
         <p>Two high school students made Educred for Cosmo Hacks 2026. We chose the problem, what the planner should do and how the site should feel. Claude, an AI tool, wrote most of the code and collected the credit rules from college websites. The planner itself doesn't use AI.</p>
+        {catalog.helper && <p>High school students can also ask an AI helper about their plan. It only sees the plan and the rules behind it, and it can be wrong. Questions go to Anthropic, the company that makes Claude, which can keep them for up to 30 days.</p>}
         <p className="gap"><Out href="https://github.com/ZStorm-7/educred/blob/main/AI_USAGE.md">Read our full AI log</Out> or <Out href="https://github.com/ZStorm-7/educred">see the code</Out>.</p></section>
 
       <section><h2>Use our data</h2>

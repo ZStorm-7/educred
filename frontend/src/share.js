@@ -3,7 +3,7 @@ import { EMPTY, upgrade } from "./profile.js";
 // A shared plan lives inside the link itself, after the #. Browsers never send
 // that part to a server, so there is nothing for us to store.
 const KEYS = ["grade", "programs", "state", "major", "family", "offered", "taken", "math", "language", "limit", "time",
-  "guess", "priority", "most", "scores", "kinds", "saved", "done", "lang", "must", "skip"];
+  "guess", "priority", "most", "scores", "grades", "diploma", "credits", "kinds", "saved", "done", "lang", "must", "skip"];
 
 export function makeLink(profile) {
   const small = Object.fromEntries(KEYS.map((k) => [k, profile[k]]));
@@ -17,6 +17,7 @@ const text = (v, max = 120) => (typeof v === "string" ? v.slice(0, max) : "");
 const texts = (v, max) => (Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, max).map((x) => x.slice(0, 120)) : []);
 const whole = (v, low, high) => (Number.isInteger(v) && v >= low && v <= high ? v : null);
 const pick = (v, list, other) => (list.includes(v) ? v : other);
+const table = (v, good) => Object.fromEntries(Object.entries(v && typeof v === "object" ? v : {}).filter(([, x]) => good(x)).slice(0, 100));
 const scores = (v, high) => Object.fromEntries(Object.entries(v && typeof v === "object" ? v : {}).filter(([, s]) => whole(s, 1, high) !== null).slice(0, 60));
 
 // Anyone can write a link, so every part is checked before we use it
@@ -38,6 +39,9 @@ export function readLink(code) {
       math: pick(p.math, ["math6", "math7", "prealgebra", "algebra1", "geometry", "algebra2", "precalc", "calculus"], null), language: text(p.language, 20),
       limit: whole(p.limit, 0, 8), time: pick(p.time, ["little", "some", "lots"], null), guess: whole(p.guess, 1, 5),
       priority: pick(p.priority, ["best", "safe", "most"], null), most: whole(p.most, 1, 20),
+      grades: table(p.grades, (g) => Array.isArray(g) && g.length < 8 && g.every((n) => whole(n, 9, 12) !== null)),
+      diploma: pick(p.diploma, ["advanced", "standard"], null),
+      credits: p.credits ? table(p.credits, (n) => typeof n === "number" && n >= 0 && n <= 12) : null,
       kinds: texts(p.kinds, 20), saved: texts(p.saved, 60), done: texts(p.done, 60), lang: pick(p.lang, ["en", "es"], "en"),
     };
   } catch {

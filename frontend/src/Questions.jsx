@@ -3,7 +3,7 @@ import { get, useLoad } from "./api.js";
 import { STATES, hasExams, isGrade, isYoung, percent, scoreText, shortName } from "./profile.js";
 import { Scenery, Sides } from "./Plants.jsx";
 import Search from "./Search.jsx";
-import { Logo } from "./ui.jsx";
+import { Logo, Out } from "./ui.jsx";
 
 const LANGUAGES = [["spanlang", "Spanish"], ["french", "French"], ["german", "German"], ["latin", "Latin"],
   ["chinese", "Chinese"], ["japanese", "Japanese"], ["italian", "Italian"], ["", "None of these"]];
@@ -332,17 +332,30 @@ function examsFor(profile, catalog) {
 function Offered({ profile, change, catalog }) {
   const all = profile.offered === "all";
   const ids = examsFor(profile, catalog).flatMap(([, list]) => list.map((e) => e.id));
-  const flip = (id) => change({ offered: profile.offered.includes(id) ? profile.offered.filter((x) => x !== id) : [...profile.offered, id] });
+  const { schools, district, year, source_url } = catalog.virginia;
+  const pickSchool = (name) => change(name
+    ? { school: name, state: "VA", offered: Object.keys(schools[name]), grades: schools[name] }
+    : { school: "", offered: "all", grades: {} });
+  const flip = (id) => change({ school: "", grades: {}, offered: profile.offered.includes(id) ? profile.offered.filter((x) => x !== id) : [...profile.offered, id] });
   return (
     <>
       <p className="lead">We'll only plan classes your school has.</p>
       <div className="choices row">
-        <button type="button" aria-pressed={all} onClick={() => change({ offered: "all" })}><strong>My school has most of them</strong></button>
+        <button type="button" aria-pressed={all} onClick={() => change({ offered: "all", school: "", grades: {} })}><strong>My school has most of them</strong></button>
         <button type="button" aria-pressed={!all} onClick={() => all && change({ offered: ids })}><strong>Let me choose</strong></button>
+      </div>
+      <div className="aside c-sky">
+        <label htmlFor="school">Go to school in {district}, Virginia? Pick your high school</label>
+        <select id="school" value={profile.school} onChange={(e) => pickSchool(e.target.value)}>
+          <option value="">Not on this list</option>{Object.keys(schools).map((s) => <option key={s}>{s}</option>)}
+        </select>
+        <p className="hint">{profile.school
+          ? `Done. We'll use the ${profile.offered.length} classes the ${year} catalog lists for ${profile.school}, in the grades it allows. Cambridge classes and some Dual Enrollment classes aren't in Educred yet.`
+          : "This is the first school system we've added. We hope to add more."} <Out href={source_url}>See the catalog</Out></p>
       </div>
       {!all && <>
         <p className="hint">Untap the ones your school doesn't have. {profile.offered.length} chosen.</p>
-        <button type="button" className="link" onClick={() => change({ offered: [] })}>Untap all</button>
+        <button type="button" className="link" onClick={() => change({ offered: [], school: "", grades: {} })}>Untap all</button>
         {examsFor(profile, catalog).map(([subject, list]) => (
           <fieldset key={subject}><legend>{subject}</legend><div className="chips">
             {list.map((e) => <button key={e.id} type="button" aria-pressed={profile.offered.includes(e.id)} onClick={() => flip(e.id)}>{e.name}</button>)}

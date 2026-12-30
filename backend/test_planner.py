@@ -300,3 +300,23 @@ def test_most_credits_never_gives_fewer_than_best():
         s = student(colleges=[(BY_KEY[key], 1)], family="design", limit=2)
         semester = lambda aim: p.make_plan({**s, "priority": aim})["totals"][0]["semester"]
         assert semester("most") >= semester("best")
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_school_grade_rules_match_brute_force(seed):
+    """Some schools open a class to certain grades only."""
+    pick = random.Random(2000 + seed)
+    offered = pick.sample(AP, 5) + pick.sample(DE, 2)
+    grades = {e: pick.sample([10, 11, 12], pick.choice([1, 2])) for e in pick.sample(offered, 4)}
+    s = student(grade=pick.choice([9, 10]), family=pick.choice(list(p.FAMILIES)), math=pick.choice(["geometry", "algebra2"]), offered=offered,
+                grades=grades, state="VA", limit=pick.choice([1, 2, 3]), priority=pick.choice(["best", "most", "safe"]),
+                colleges=[(BY_KEY[k], w) for k, w in zip(pick.sample(["uva", "vt", "gmu", "duke", "odu"], 2), [3, 2])])
+    assert all(year in grades.get(exam, [9, 10, 11, 12]) for exam, year in p.choices(s))
+    assert p.solve(s)[2] == pytest.approx(brute_force(s), abs=1e-3)
+
+
+def test_useful_credit_is_never_more_than_the_total():
+    """Northwestern counts 1.34 units a course. Rounding that too early once showed 3.6 useful credits out of 3.5."""
+    s = student(family="engineering", math="calculus", offered=["physcm"], limit=1, guess=5, colleges=[(BY_KEY["northwestern"], 3)])
+    total = p.make_plan({**s, "state": ""})["totals"][0]
+    assert total["credits"] == 1.34 and total["useful"] <= total["semester"]

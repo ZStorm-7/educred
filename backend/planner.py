@@ -136,7 +136,8 @@ def choices(profile):
             if profile["grade"] <= 11:
                 pairs.append((exam, IB_YEAR))
         else:
-            pairs += [(exam, y) for y in years if y >= first_grade(exam, profile)]
+            allowed = profile.get("grades", {}).get(exam, years)   # some schools open a class to certain grades only
+            pairs += [(exam, y) for y in years if y >= first_grade(exam, profile) and y in allowed]
     return pairs
 
 
@@ -286,7 +287,7 @@ def semester(college, credits):
 
 
 def total_for(awards, college):
-    return round(sum(r["credits"] for r in awards), 1)
+    return round(sum(r["credits"] for r in awards), 2)   # one decimal here would make the semester total slightly wrong
 
 
 def why(exam, family):
@@ -446,6 +447,8 @@ def left_out(profile, plan, covered):
             reason = "IB Higher Level runs through grades 11 and 12, so it's too late to start."
         elif not can_try and exam == "precalc":
             continue
+        elif not can_try and first_grade(exam, profile) <= 12 and exam in profile.get("grades", {}):
+            reason = "Your school doesn't offer it in a grade that works with your plan."
         elif not can_try:
             reason = "Your math class now leads to it after grade 12."
         elif before and before not in have:

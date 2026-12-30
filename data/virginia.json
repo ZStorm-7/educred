@@ -1,0 +1,1856 @@
+{
+ "district": "Prince William County",
+ "year": "2026-27",
+ "source_url": "https://catalog.pwcs.edu/courses",
+ "read_on": "2026-12-30",
+ "schools": {
+  "Battlefield High School": {
+   "afam": [
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  },
+  "Brentsville District High School": {
+   "afam": [
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  },
+  "Colgan High School": {
+   "afam": [
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "compgov": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  },
+  "Forest Park High School": {
+   "afam": [
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "compgov": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "german": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  },
+  "Freedom High School": {
+   "afam": [
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "euro": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "spanlit": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    11
+   ]
+  },
+  "Gainesville High School": {
+   "afam": [
+    12
+   ],
+   "arthist": [
+    10,
+    11,
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "compgov": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    12
+   ]
+  },
+  "Gar-Field High School": {
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "ib_mathaa": [
+    12
+   ],
+   "ib_cs": [
+    12
+   ],
+   "ib_bio": [
+    12
+   ],
+   "ib_eng": [
+    12
+   ],
+   "ib_hist": [
+    12
+   ],
+   "ib_spanb": [
+    12
+   ],
+   "ib_frenb": [
+    12
+   ]
+  },
+  "Hylton High School": {
+   "afam": [
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "compgov": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "spanlit": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  },
+  "Independence Nontraditional High School": {
+   "de_eng": [
+    12
+   ]
+  },
+  "Osbourn Park High School": {
+   "afam": [
+    12
+   ],
+   "arthist": [
+    10,
+    11,
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "euro": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ]
+  },
+  "Patriot High School": {
+   "afam": [
+    12
+   ],
+   "art2d": [
+    10,
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "compgov": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  },
+  "Potomac High School": {
+   "afam": [
+    12
+   ],
+   "art3d": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Unity Reed High School": {
+   "afam": [
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "ib_mathaa": [
+    12
+   ],
+   "ib_bio": [
+    12
+   ],
+   "ib_eng": [
+    12
+   ],
+   "ib_hist": [
+    12
+   ],
+   "ib_spanb": [
+    12
+   ],
+   "ib_art": [
+    12
+   ]
+  },
+  "Woodbridge High School": {
+   "afam": [
+    12
+   ],
+   "arthist": [
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "apush": [
+    11
+   ],
+   "euro": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "hug": [
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "compgov": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "psych": [
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "env": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "physcm": [
+    11,
+    12
+   ],
+   "french": [
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    10,
+    11,
+    12
+   ],
+   "spanlit": [
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ]
+  }
+ },
+ "classes": [
+  {
+   "id": "afam",
+   "name": "AP African American Studies",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-electives/ap-african-american-studies",
+   "schools": 12
+  },
+  {
+   "id": "arthist",
+   "name": "AP Art History",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/visual-arts-advanced-placement/ap-art-history",
+   "schools": 3
+  },
+  {
+   "id": "art2d",
+   "name": "AP Studio Art 2D Design",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/visual-arts-advanced-placement/ap-studio-art-2d-design",
+   "schools": 8
+  },
+  {
+   "id": "art3d",
+   "name": "AP Studio Art 3D Design",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/visual-arts-advanced-placement/ap-studio-art-3d-design",
+   "schools": 5
+  },
+  {
+   "id": "draw",
+   "name": "AP Studio Art Drawing",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/visual-arts-advanced-placement/ap-studio-art-drawing",
+   "schools": 8
+  },
+  {
+   "id": "music",
+   "name": "AP Music Theory",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/music-advanced-placement/ap-music-theory",
+   "schools": 4
+  },
+  {
+   "id": "lang",
+   "name": "AP English Language and Composition",
+   "grades": [
+    11
+   ],
+   "url": "https://catalog.pwcs.edu/english-advanced-placement/ap-english-language-and-composition",
+   "schools": 9
+  },
+  {
+   "id": "lit",
+   "name": "AP Literature and Composition",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-advanced-placement/ap-literature-and-composition",
+   "schools": 9
+  },
+  {
+   "id": "seminar",
+   "name": "AP Seminar",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-advanced-placement/ap-seminar",
+   "schools": 8
+  },
+  {
+   "id": "research",
+   "name": "AP Research",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-advanced-placement/ap-research",
+   "schools": 8
+  },
+  {
+   "id": "apush",
+   "name": "AP U.S. History",
+   "grades": [
+    11
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-advanced-placement/ap-us-history",
+   "schools": 9
+  },
+  {
+   "id": "euro",
+   "name": "AP European History",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-electives/ap-european-history",
+   "schools": 3
+  },
+  {
+   "id": "world",
+   "name": "AP World History",
+   "grades": [
+    10
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-advanced-placement/ap-world-history",
+   "schools": 9
+  },
+  {
+   "id": "hug",
+   "name": "AP Human Geography",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-advanced-placement/ap-human-geography",
+   "schools": 9
+  },
+  {
+   "id": "usgov",
+   "name": "AP Government and Politics: U.S.",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-advanced-placement/ap-government-and-politics-us",
+   "schools": 11
+  },
+  {
+   "id": "compgov",
+   "name": "AP Government and Politics: Comparative",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-advanced-placement/ap-government-and-politics-comparative",
+   "schools": 6
+  },
+  {
+   "id": "macro",
+   "name": "AP Economics",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-electives/ap-economics",
+   "schools": 8
+  },
+  {
+   "id": "micro",
+   "name": "AP Economics",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-electives/ap-economics",
+   "schools": 8
+  },
+  {
+   "id": "psych",
+   "name": "AP Psychology",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-electives/ap-psychology",
+   "schools": 9
+  },
+  {
+   "id": "precalc",
+   "name": "AP Precalculus for AB",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-advanced-placement/ap-precalculus-for-ab",
+   "schools": 9
+  },
+  {
+   "id": "precalc",
+   "name": "AP Precalculus for BC",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-advanced-placement/ap-precalculus-for-bc",
+   "schools": 8
+  },
+  {
+   "id": "calcab",
+   "name": "AP Calculus AB",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-advanced-placement/ap-calculus-ab",
+   "schools": 9
+  },
+  {
+   "id": "calcbc",
+   "name": "AP Calculus BC",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-advanced-placement/ap-calculus-bc",
+   "schools": 8
+  },
+  {
+   "id": "stats",
+   "name": "AP Statistics",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-advanced-placement/ap-statistics",
+   "schools": 13
+  },
+  {
+   "id": "csa",
+   "name": "AP Computer Science A",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/advanced-placement-math-electives/ap-computer-science-a",
+   "schools": 9
+  },
+  {
+   "id": "csp",
+   "name": "AP Computer Science Principles",
+   "grades": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/advanced-placement-career-and-technical-education-cte/ap-computer-science-principles",
+   "schools": 9
+  },
+  {
+   "id": "bio",
+   "name": "AP Biology",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-advanced-placement/ap-biology",
+   "schools": 9
+  },
+  {
+   "id": "chem",
+   "name": "AP Chemistry",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-advanced-placement/ap-chemistry",
+   "schools": 8
+  },
+  {
+   "id": "env",
+   "name": "AP Environmental Science",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-advanced-placement/ap-environmental-science",
+   "schools": 9
+  },
+  {
+   "id": "phys1",
+   "name": "AP Physics 1",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-advanced-placement/ap-physics-1",
+   "schools": 7
+  },
+  {
+   "id": "phys2",
+   "name": "AP Physics 2",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-advanced-placement/ap-physics-2",
+   "schools": 2
+  },
+  {
+   "id": "physcm",
+   "name": "AP Physics C: Mechanics",
+   "grades": [
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-advanced-placement/ap-physics-c-mechanics",
+   "schools": 7
+  },
+  {
+   "id": "french",
+   "name": "AP French Language",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-advanced-placement/ap-french-language",
+   "schools": 8
+  },
+  {
+   "id": "german",
+   "name": "AP German Language",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-advanced-placement/ap-german-language",
+   "schools": 1
+  },
+  {
+   "id": "italian",
+   "name": "AP Italian Language",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-advanced-placement/ap-italian-language",
+   "schools": 0
+  },
+  {
+   "id": "spanlang",
+   "name": "AP Spanish Language",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-advanced-placement/ap-spanish-language",
+   "schools": 8
+  },
+  {
+   "id": "spanlit",
+   "name": "AP Spanish Literature",
+   "grades": [
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-advanced-placement/ap-spanish-literature",
+   "schools": 3
+  },
+  {
+   "id": "ib_mathaa",
+   "name": "IB Math: Analysis and Approaches 2 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-ib-programme/ib-math-analysis-and-approaches-2-hl",
+   "schools": 2
+  },
+  {
+   "id": "ib_cs",
+   "name": "IB Computer Science (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/math-computer-electives/ib-computer-science-hl",
+   "schools": 1
+  },
+  {
+   "id": "ib_bio",
+   "name": "IB Biology 2 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/science-ib-programme/ib-biology-2-hl",
+   "schools": 2
+  },
+  {
+   "id": "ib_eng",
+   "name": "IB English Language and Literature 2 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-ib-programme/ib-english-language-and-literature-2-hl",
+   "schools": 2
+  },
+  {
+   "id": "ib_englit",
+   "name": "IB English 2 Literature (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-ib-programme/ib-english-2-literature-hl",
+   "schools": 0
+  },
+  {
+   "id": "ib_hist",
+   "name": "IB History 2: Topics in Twentieth Century History (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-ib-programme/ib-history-2-topics-in-twentieth-century-history-hl",
+   "schools": 2
+  },
+  {
+   "id": "ib_spanb",
+   "name": "IB Spanish 5 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-ib-programme/ib-spanish-5-hl",
+   "schools": 2
+  },
+  {
+   "id": "ib_frenb",
+   "name": "IB French 5 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/world-languages-ib-programme/ib-french-5-hl",
+   "schools": 1
+  },
+  {
+   "id": "ib_art",
+   "name": "IB Visual Arts 2 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/visual-arts-ib-programme/ib-visual-arts-2-hl",
+   "schools": 1
+  },
+  {
+   "id": "ib_music",
+   "name": "IB Music 2 (HL)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/music-ib-programme/ib-music-2-hl",
+   "schools": 0
+  },
+  {
+   "id": "de_eng",
+   "name": "SOL College Composition 11 (DE)",
+   "grades": [
+    11
+   ],
+   "url": "https://catalog.pwcs.edu/english-dual-enrollment/sol-college-composition-11-de",
+   "schools": 6
+  },
+  {
+   "id": "de_eng",
+   "name": "College Composition 12 (DE)",
+   "grades": [
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-dual-enrollment/college-composition-12-de",
+   "schools": 10
+  },
+  {
+   "id": "de_hist",
+   "name": "U.S./VA History (DE)",
+   "grades": [
+    11
+   ],
+   "url": "https://catalog.pwcs.edu/history-and-social-science-dual-enrollment/us-va-history-de",
+   "schools": 7
+  },
+  {
+   "id": "de_speech",
+   "name": "Introduction to Speech Communications (DE)",
+   "grades": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "url": "https://catalog.pwcs.edu/english-dual-enrollment/introduction-to-speech-communications-de",
+   "schools": 0
+  }
+ ],
+ "diplomas": {
+  "advanced": {
+   "name": "Advanced Studies Diploma",
+   "credits": 26,
+   "verified": 5,
+   "subjects": [
+    {
+     "id": "english",
+     "name": "English",
+     "credits": 4,
+     "verified": 2
+    },
+    {
+     "id": "math",
+     "name": "Math",
+     "credits": 4,
+     "verified": 1
+    },
+    {
+     "id": "science",
+     "name": "Lab science",
+     "credits": 4,
+     "verified": 1
+    },
+    {
+     "id": "history",
+     "name": "History and social studies",
+     "credits": 4,
+     "verified": 1
+    },
+    {
+     "id": "language",
+     "name": "World language",
+     "credits": 3,
+     "verified": 0
+    },
+    {
+     "id": "pe",
+     "name": "Health and PE",
+     "credits": 2,
+     "verified": 0
+    },
+    {
+     "id": "arts",
+     "name": "Fine arts or career classes",
+     "credits": 1,
+     "verified": 0
+    },
+    {
+     "id": "econ",
+     "name": "Economics and personal finance",
+     "credits": 1,
+     "verified": 0
+    },
+    {
+     "id": "electives",
+     "name": "Electives",
+     "credits": 3,
+     "verified": 0
+    }
+   ]
+  },
+  "standard": {
+   "name": "Standard Diploma",
+   "credits": 22,
+   "verified": 5,
+   "subjects": [
+    {
+     "id": "english",
+     "name": "English",
+     "credits": 4,
+     "verified": 2
+    },
+    {
+     "id": "math",
+     "name": "Math",
+     "credits": 3,
+     "verified": 1
+    },
+    {
+     "id": "science",
+     "name": "Lab science",
+     "credits": 3,
+     "verified": 1
+    },
+    {
+     "id": "history",
+     "name": "History and social studies",
+     "credits": 3,
+     "verified": 1
+    },
+    {
+     "id": "arts",
+     "name": "World language, fine arts or career classes",
+     "credits": 2,
+     "verified": 0
+    },
+    {
+     "id": "pe",
+     "name": "Health and PE",
+     "credits": 2,
+     "verified": 0
+    },
+    {
+     "id": "econ",
+     "name": "Economics and personal finance",
+     "credits": 1,
+     "verified": 0
+    },
+    {
+     "id": "electives",
+     "name": "Electives",
+     "credits": 4,
+     "verified": 0
+    }
+   ]
+  }
+ },
+ "also": [
+  "An AP, IB, honors or Dual Enrollment class, a work-based learning experience, or a career credential",
+  "One virtual course",
+  "Training in first aid, CPR and using an AED"
+ ],
+ "diploma_read_on": "2026-12-30",
+ "diploma_url": "https://law.lis.virginia.gov/admincode/title8/agency20/chapter132/section51/"
+}

@@ -8,12 +8,14 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 
 - **Questions:** one at a time, with a quiz for students who don't know their major yet
 - **Plan:** classes for each year, with the good, the bad, homework hours, and the credit at each college. Try a class or leave one out, and see what changes. It also says why other classes were left out
+- **Virginia:** a check of the state's Standard and Advanced Studies diplomas, and the real class list for 14 Prince William County high schools
 - **Middle school:** a road from grade 6 to grade 12, a math path check, and activities open to younger students
 - **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once
 - **Proof:** the college's own page, the date we read it, and whether a person has double-checked it
 - **My journey:** careers, activities, a checklist, and college numbers
 - **Compare:** two majors, or up to three saved plans, side by side
 - **Summary:** a page to print for a counselor, in English or Spanish
+- **AI helper (optional):** high school students can ask a question about their plan. It explains, but it never picks classes
 - **How it works:** the planner, credit rules, words to know, and how we used AI (`#/how`)
 
 ## How the plan is chosen
@@ -21,11 +23,11 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 `backend/planner.py` turns the question into a math problem: every class in every year is a yes or no. The solver (HiGHS, through PuLP) finds the mix with the most useful credit that follows these rules:
 
 - no more classes per year than the student's limit, and a cap on heavy classes
-- only classes the school offers, after the classes that come first
+- only classes the school offers, in the grades it allows, after the classes that come first
 - two exams for the same college course count once
 - each college's credit cap
 
-"Best overall" counts favorite colleges more. "Good everywhere" raises the college that would do worst. "Most credits" counts every credit the same. `backend/test_planner.py` compares the solver with trying every possible plan on 180 random small cases.
+"Best overall" counts favorite colleges more. "Good everywhere" raises the college that would do worst. "Most credits" counts every credit the same. `backend/test_planner.py` compares the solver with trying every possible plan on 220 random small cases.
 
 ## Run it
 
@@ -40,13 +42,27 @@ uvicorn backend.main:app --reload
 
 On Windows, use `.venv\Scripts\activate` in place of `source .venv/bin/activate`, and run each command on its own line. Then open http://localhost:8000.
 
-Run the tests with `python -m pytest backend`.
+Run the tests with `python -m pytest backend`, and `npm test` inside `frontend`.
+
+## Optional settings
+
+Educred works without any of these. Copy `.env.example` to `.env` for the scripts. For the website, add them in the host's settings. Never put a real key in GitHub.
+
+| Setting | What it turns on |
+|---|---|
+| `FORMALOO_URL` | A "Tell us what you think" link to your Formaloo form at the bottom of every page |
+| `ANTHROPIC_API_KEY` | The AI helper on the Plan page. Each question costs money. One visitor can ask 8 in ten minutes, and all visitors together 150 a day |
+| `FIRECRAWL_API_KEY` | `python collector/refresh_pages.py yale`, which reads college pages again and lists course numbers that disappeared |
+| `SCORECARD_API_KEY` | `python collector/build_colleges.py`, which downloads the college list |
+
+The server reads settings from its environment, not from `.env`. To try the helper on your own computer, set `ANTHROPIC_API_KEY` in the same terminal before you start the server.
 
 ## Data
 
 | File | What's in it | Source |
 |---|---|---|
-| `data/credit.json` | 1,342 credit rules for 58 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
+| `data/credit.json` | 1,976 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
+| `data/virginia.json` | Classes at 14 high schools, and Virginia's two main diplomas | Prince William County's 2026-27 catalog, and state rule 8VAC20-132-51 |
 | `data/colleges.json` | 2,649 colleges | College Scorecard |
 | `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |
 | `data/careers.json` | 1,610 majors and their careers | NCES and BLS crosswalk; O*NET 31.1 Database (CC BY 4.0) |
@@ -58,16 +74,21 @@ Run the tests with `python -m pytest backend`.
 
 The Cost page asks [GradBuddy](https://gradbuddy.io) for a loan estimate. The browser talks to GradBuddy directly, so family income never reaches our server and is never saved. A shared link holds the plan inside the link itself, so we don't store that either.
 
+If the AI helper is on, a student's question and plan go to Anthropic, which can keep them for up to 30 days. It's only for grades 9 to 12. We don't save questions or answers, and the plan has no name or school in it.
+
 ## Monthly check for changed rules
 
 `n8n/educred-page-check.json` is a workflow you import into n8n. Once a month it opens every college page and tells you if a course number in our rules is gone. Some pages block programs or are PDFs, so it reminds you to open those yourself. Add an email or Discord step at the end to get the message. If you edit `n8n/check.js`, run `node n8n/build.mjs`.
 
 ## Limits
 
-- We have credit rules for 58 colleges. No person has double-checked them yet. Florida's 12 public universities, 9 University of California campuses and 22 California State campuses use shared lists, and a campus or major can add its own rules.
+- We have credit rules for 70 colleges. No person has double-checked them yet. Florida's 12 public universities, 9 University of California campuses and 22 California State campuses use shared lists, and a campus or major can add its own rules.
 - Dual Enrollment rules cover ten common classes in Virginia and Florida only.
+- The Virginia diploma check counts each class as one credit and guesses the core credits until the student enters their own. It isn't official.
+- The school list covers one county. It leaves out Cambridge classes, and Dual Enrollment calculus, biology and chemistry, because the county teaches only the first semester of those.
+- The AI helper can be wrong, so its answers always come with links to the colleges' own pages.
 - Homework hours are our own estimate: 3, 5 or 7 a week for a light, medium or heavy class. For others we link to the College Board search.
-- MIT, Penn and Georgia Tech IB rules aren't collected yet.
+- IB rules aren't collected yet for MIT, Penn, Georgia Tech, Longwood, Mary Washington, Christopher Newport, Duke, Yale and Brown.
 - Credits at colleges that count in quarters or units are converted to semester credits, so they're close estimates.
 - The Spanish summary was translated by AI. A Spanish speaker still needs to check it.
 - "Price of credit" is tuition divided by 30 credits. It isn't a promise of savings.

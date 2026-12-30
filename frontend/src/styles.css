@@ -247,3 +247,15 @@ button.tile:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgb(34 48 3
   .tile strong { font-size: 11pt; } .tile span, small, .hint { font-size: 9pt; } .lead { display: none; } .about { margin-top: 10px; } .about div { padding: 3px 0; grid-template-columns: 150px 1fr; } .year { gap: 5px; } .year h2 { font-size: 12pt; } .tile { gap: 2px; } .page .hint { margin-top: 14px; }
   h1 { font-size: 22pt; } h2 { font-size: 14pt; } .schedule { gap: 8px; margin-top: 14px; } .year { padding: 8px; } .tile { min-height: 0; padding: 8px; } .tile, .year { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .rules th, .rules td { padding: 3px 8px 3px 0; } .rules { margin-top: 0; } .page section { margin-top: 12px; } .page section > h2 { margin-bottom: 6px; } .ticks, .dots { gap: 3px; } .page .hint, .page p { max-width: none; } .page .hint { margin-top: 6px; } .tile { min-height: 0 !important; padding: 5px 8px !important; }
 }
+
+/* Virginia diploma check and the AI helper */
+.credit-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 12px 0 20px; align-items: end; }
+.credit-form label { display: block; margin-bottom: 6px; } .credit-form .hint { grid-column: 1 / -1; }
+.credit-form input { width: 100px; min-height: 48px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); }
+.helper .loan > div { flex: 1 1 280px; } .helper .loan input { width: 100%; } .helper .chips { margin-top: 16px; }
+.aside { grid-template-columns: minmax(0, 1fr); } .aside select { max-width: 100%; }
+.credits { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.credits th, .credits td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.credits thead th { font-size: 15px; font-weight: 600; color: var(--soft); }
+@media (max-width: 700px) { .credits th, .credits td { padding: 10px 8px 10px 0; font-size: 15px; } .credits thead th { font-size: 13px; } .credit-form { grid-template-columns: 1fr 1fr; } }
+.answer { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 12px; margin: 8px 0 16px; }

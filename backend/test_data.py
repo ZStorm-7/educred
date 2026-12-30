@@ -1,5 +1,6 @@
 """Checks the data files. A missing link or an impossible score stops the build."""
 from datetime import date
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field, HttpUrl, model_validator
@@ -55,3 +56,12 @@ def test_every_activity_has_a_link_and_grades():
         for family in planner.FAMILIES:
             fits = [a for a in planner.CATALOG["activities"] if a["grades"][0] <= grade <= a["grades"][1] and (family in a["families"] or a["families"] == ["all"])]
             assert len(fits) >= 3, (grade, family)
+
+
+def test_page_refresh_finds_missing_courses():
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent.parent / "collector"))
+    from refresh_pages import missing, pages_for
+    names, numbers = pages_for(["odu"])["https://www.odu.edu/academics/academic-records/score-analysis/ap-ib"]
+    assert names == {"Old Dominion"} and "121N" in numbers
+    assert missing({"121N", "999X"}, "BIOL 121N and more") == ["999X"]

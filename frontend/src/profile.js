@@ -10,6 +10,8 @@ export const EMPTY = {
   lang: "en",              // the Summary can be in Spanish
   kinds: [], scores: {},   // scores: a guess for one class, if it differs from "guess"
   saved: [], done: [],     // things to do outside class
+  school: "", grades: {},  // a school from our catalog, and the grades it opens each class to
+  diploma: null, credits: null,   // the Virginia diploma check
   must: [], skip: [],      // classes the student wants to try or leave out
   versions: [],            // up to three saved plans to compare
   finished: false,
@@ -65,7 +67,7 @@ export function question(profile, catalog, changes = {}) {
     grade: p.grade, family: p.family, programs: p.programs ?? [], math: p.math ?? "algebra2",
     state: (p.programs ?? []).includes("de") ? p.state : "", must: p.must, skip: p.skip,
     offered: p.offered === "all" ? catalog.exams.map((e) => e.id) : p.offered,
-    taken: p.taken, languages: p.language ? languageExams(p.language) : [],
+    grades: p.grades ?? {}, taken: p.taken, languages: p.language ? languageExams(p.language) : [],
     colleges: p.colleges.map((c) => c.id), limit: p.limit ?? (p.grade <= 8 ? 2 : 3), most: p.most ?? null, guess: p.guess ?? 4,
     scores: p.scores, time: p.time ?? "some", priority: p.priority ?? "best",
   };

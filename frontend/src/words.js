@@ -39,6 +39,7 @@ export const WORDS = {
       return Math.abs(own - semester) < .05 ? say(own, UNITS[unit] ?? unit) : `${say(Math.round(semester * 10) / 10, "créditos semestrales")} (${say(own, UNITS[unit] ?? unit)})`;
     },
     nav: { plan: "Plan", proof: "Pruebas", cost: "Costos", journey: "Mi camino", compare: "Comparar", summary: "Resumen" },
+    feedback: "Dinos qué piensas",
     begin: "Empezar mi plan", how: "Cómo funciona", clear: "Borrar mis respuestas",
     about: "Educred es un proyecto de estudiantes, no un consejero universitario. Confirma siempre los créditos con la universidad antes de decidir.",
     privacy: "Tus respuestas se guardan solo en este navegador. Para calcular un plan, tu grado, tus clases y tus universidades se envían a nuestro servidor, que no los guarda. Tu estado se envía solo si tomas clases de Dual Enrollment. El ingreso familiar de la página Costos va solo a GradBuddy.",
