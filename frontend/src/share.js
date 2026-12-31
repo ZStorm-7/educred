@@ -4,7 +4,7 @@ import { paysInState } from "./insights.js";
 
 // A shared plan lives inside the link itself, after the #. Browsers never send
 // that part to a server, so there is nothing for us to store.
-const KEYS = ["grade", "programs", "state", "major", "family", "offered", "taken", "math", "language", "limit", "time",
+const KEYS = ["grade", "programs", "state", "major", "family", "minor", "offered", "taken", "math", "language", "limit", "time",
   "guess", "priority", "most", "scores", "grades", "diploma", "credits", "kinds", "saved", "done", "lang", "must", "skip",
   "sat", "otherFee", "travel", "travelCost"];
 // Left out on purpose, because they can show immigration status: residency, va, transfer,
@@ -41,6 +41,7 @@ export function readLink(code) {
       programs: texts(p.programs, 5).filter((x) => ["ap", "ib", "de", "honors", "cte"].includes(x)), state: text(p.state, 2),
       must: texts(p.must, 20), skip: texts(p.skip, 100),
       major: p.major && text(p.major.title) ? { cip: text(p.major.cip, 7), title: text(p.major.title), family: text(p.major.family, 30) } : null,
+      minor: p.minor && text(p.minor.title) ? { cip: text(p.minor.cip, 7), title: text(p.minor.title), family: text(p.minor.family, 30) } : null,
       family: text(p.family, 30) || null,
       colleges: (Array.isArray(p.colleges) ? p.colleges : []).filter((c) => c && Number.isInteger(c.id) && text(c.name)).slice(0, 20)
         .map((c) => ({ id: c.id, name: text(c.name), state: text(c.state, 2), group: pick(c.group, ["dream", "reach", "match", "safety"], "match") })),

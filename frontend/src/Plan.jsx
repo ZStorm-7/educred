@@ -42,7 +42,7 @@ export default function Plan({ profile, change, catalog }) {
       <div className="page-head">
         <div>
           <h1>{young ? "Your road to college" : "Your class plan"}</h1>
-          <p className="lead">For {profile.major?.title ?? plan.family.name}. {!exams
+          <p className="lead">For {profile.major?.title ?? plan.family.name}{profile.minor && `, with a minor in ${profile.minor.title}`}. {!exams
             ? "This plan uses regular and honors classes that get you ready for college."
             : young ? "Nothing here is final. It shows where your classes can lead, and you can change it every year."
               : "Tap a class to see the good, the bad and what each college gives you."}</p>

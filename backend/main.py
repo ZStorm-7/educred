@@ -220,6 +220,7 @@ Score = Literal[1, 2, 3, 4, 5]
 class Profile(BaseModel):
     grade: int = Field(ge=6, le=12)
     family: str
+    minor: str = Field(default="", max_length=30)   # the subject of an optional college minor
     math: Literal["math6", "math7", "prealgebra", "algebra1", "geometry", "algebra2", "precalc", "calculus"] = "algebra2"
     programs: list[Literal["ap", "ib", "de", "honors", "cte"]] = []   # empty: the school has none of them
     state: str = Field(default="", max_length=2)             # Dual Enrollment rules depend on it
@@ -283,6 +284,7 @@ def plan(answers: Profile):
     ranked = list(dict.fromkeys(answers.colleges))
     return planner.make_plan({
         "grade": answers.grade, "family": answers.family, "math": answers.math,
+        "minor": answers.minor if answers.minor in planner.FAMILIES and answers.minor != answers.family else "",
         "offered": [e for e in dict.fromkeys(answers.offered) if e in planner.EXAMS and planner.EXAMS[e]["program"] in wanted],
         "grades": answers.grades,
         "taken": {e: s for e, s in answers.taken.items() if e in planner.EXAMS and 1 <= s <= 7},

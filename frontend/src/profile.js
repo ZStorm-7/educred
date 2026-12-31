@@ -2,7 +2,7 @@ export const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA 
 
 // The student's answers. They live in this browser only.
 export const EMPTY = {
-  grade: null, programs: null, unsure: false, state: "", major: null, family: null,
+  grade: null, programs: null, unsure: false, state: "", major: null, family: null, minor: null,
   colleges: [],            // favorite first; each has a group: dream, reach, match or safety
   offered: "all", taken: {}, math: null, language: "",
   limit: null, time: null, guess: null, priority: null,
@@ -69,7 +69,7 @@ export function save(profile) {
 export function question(profile, catalog, changes = {}) {
   const p = { ...profile, ...changes };
   return {
-    grade: p.grade, family: p.family, programs: p.programs ?? [], math: p.math ?? "algebra2",
+    grade: p.grade, family: p.family, minor: p.minor?.family ?? "", programs: p.programs ?? [], math: p.math ?? "algebra2",
     state: (p.programs ?? []).includes("de") ? p.state : "", must: p.must, skip: p.skip,
     offered: p.offered === "all" ? catalog.exams.map((e) => e.id) : p.offered,
     grades: p.grades ?? {}, taken: p.taken, languages: p.language ? languageExams(p.language) : [],

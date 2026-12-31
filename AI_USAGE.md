@@ -47,6 +47,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-31 | Reviewed the merged code and fixed privacy and price mistakes in shared links. Added a Virginia in-state tuition check and a scholarship list from official pages | Frontend tests and a browser check. **A residency office or counselor needs to confirm the tuition check** |
 | 2026-12-31 | Removed the AI helper at our request, so the website uses no AI | Tests and a browser check |
 | 2026-12-31 | Added colleges near the student, from our idea, using College Scorecard map positions | Server and frontend tests and a browser check with a pretend location |
+| 2026-12-31 | Added an optional college minor | Compared with every possible plan on 30 small cases with a minor |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

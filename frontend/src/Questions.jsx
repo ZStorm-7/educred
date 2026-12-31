@@ -187,13 +187,26 @@ function Major({ profile, change, catalog }) {
       {profile.major && (
         <div className="picked"><div><strong>{profile.major.title}</strong>
           <span>{catalog.families[profile.major.family].name}</span></div>
-          <button type="button" className="link" onClick={() => change({ major: null, family: null })}>Remove</button></div>
+          <button type="button" className="link" onClick={() => change({ major: null, family: null, minor: null })}>Remove</button></div>
       )}
+      {profile.major && profile.grade >= 9 && <Minor profile={profile} change={change} catalog={catalog} />}
       <div className="aside c-butter">
         <p><strong>Not sure yet?</strong> That's normal. Answer five quick questions and we'll suggest a direction.</p>
         <button type="button" className="btn soft" onClick={() => setQuiz(true)}>Take the quiz</button>
       </div>
     </>
+  );
+}
+
+// A college minor is a smaller second subject. It's optional and counts for less than the major
+function Minor({ profile, change, catalog }) {
+  const { minor, major } = profile;
+  if (!minor) return <Search label="Add a minor (optional)" placeholder="Try business, Spanish or art" url="/api/majors?q="
+    show={(m) => m.title} detail={(m) => catalog.families[m.family].name} nothing="Nothing found. Try a shorter word." onPick={(m) => change({ minor: m })} />;
+  return (
+    <div className="picked"><div><strong>Minor: {minor.title}</strong>
+      <span>{minor.family === major.family ? "Same subject area as your major, so your classes don't change" : `${catalog.families[minor.family].name}. Its main classes count as helpful`}</span></div>
+      <button type="button" className="link" onClick={() => change({ minor: null })}>Remove</button></div>
   );
 }
 

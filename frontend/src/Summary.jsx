@@ -46,7 +46,7 @@ export default function Summary({ profile, change, catalog }) {
       <Share profile={profile} w={w} />
       <dl className="about">
         <div className="half"><dt>{w.grade}</dt><dd>{profile.grade}</dd></div>
-        <div className="half"><dt>{w.major}</dt><dd>{profile.major?.title ?? w.families[plan.family.id] ?? plan.family.name}</dd></div>
+        <div className="half"><dt>{w.major}</dt><dd>{profile.major?.title ?? w.families[plan.family.id] ?? plan.family.name}{profile.minor && ` (${w.minor}: ${profile.minor.title})`}</dd></div>
         <div><dt>{w.colleges}</dt><dd>{profile.colleges.map((c) => `${plan.totals.find((t) => t.id === c.id)?.short ?? shortName(c.name)} (${w.groups[c.group]})`).join(", ") || w.noColleges}</dd></div>
         {profile.residency && <div><dt>{more.status}</dt><dd>{say.residency.options[profile.residency][0]}{profile.state && ` (${profile.state})`}</dd></div>}
         {Object.keys(profile.taken).length > 0 && <div><dt>{w.taken}</dt><dd>{Object.entries(profile.taken).map(([e, s]) => `${names[e] ?? e}: ${scoreText(e, s)}`).join(", ")}</dd></div>}

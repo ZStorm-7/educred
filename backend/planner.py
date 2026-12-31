@@ -50,8 +50,17 @@ MATH_NAMES = ["Grade 6 math", "Grade 7 math", "Pre-algebra", "Algebra 1", "Geome
 
 
 def fit(exam, family):
-    f = FAMILIES[family]
-    return "core" if exam in f["core"] else "helpful" if exam in f["helpful"] else "other"
+    """family is the major's subject, or "major+minor". A minor can make a class helpful, never core."""
+    main, _, minor = family.partition("+")
+    f = FAMILIES[main]
+    if exam in f["core"]:
+        return "core"
+    return "helpful" if exam in f["helpful"] or (minor and exam in FAMILIES[minor]["core"]) else "other"
+
+
+def subject(profile):
+    minor = profile.get("minor")
+    return f'{profile["family"]}+{minor}' if minor else profile["family"]
 
 
 def award_value(award, college, family, aim="best"):
@@ -148,7 +157,7 @@ def solve(profile, fixed=None, best_at=None, credit_only=False):
     credit_only: ignore the small extra points and look only at the credit.
     fixed: a finished plan {exam: year}. Then nothing is chosen, only the credit is worked out.
     """
-    family = profile["family"]
+    family = subject(profile)
     colleges = [(COLLEGES[i], w) for i, w in profile["colleges"] if i in COLLEGES]
     pairs = [(e, y) for e, y in fixed.items()] if fixed is not None else choices(profile)
     aim, state = profile["priority"], profile.get("state", "")
@@ -214,7 +223,7 @@ def solve(profile, fixed=None, best_at=None, credit_only=False):
 
 def extra_points(exam, year, profile):
     """Small points for one class: fits the major, isn't too heavy, comes early. A class the student asked for wins."""
-    push = FIT[fit(exam, profile["family"])] * (.1 if profile["priority"] == "most" else 1)
+    push = FIT[fit(exam, subject(profile))] * (.1 if profile["priority"] == "most" else 1)
     asked = MUST if exam in profile.get("must", ()) else 0
     return push - EFFORT * EXAMS[exam]["load"] - 0.01 * (0 if year == IB_YEAR else year) + asked
 
@@ -226,7 +235,7 @@ def best_possible(profile):
         if college_id in COLLEGES:
             alone = {**profile, "colleges": [(college_id, 1)], "priority": "best"}
             plan, awards, _ = solve(alone, credit_only=True)
-            best[college_id] = sum(award_value(r, COLLEGES[college_id], profile["family"]) for r in awards[college_id])
+            best[college_id] = sum(award_value(r, COLLEGES[college_id], subject(profile)) for r in awards[college_id])
     return best
 
 
@@ -291,13 +300,16 @@ def total_for(awards, college):
 
 
 def why(exam, family):
-    name = FAMILIES[family]["name"]
-    name = name if name.startswith("English") else name[0].lower() + name[1:]
+    main, _, minor = family.partition("+")
+    lower = lambda n: n if n.startswith("English") else n[0].lower() + n[1:]
+    if minor and fit(exam, main) == "other" and fit(exam, family) == "helpful":
+        return f"Supports your minor in {lower(FAMILIES[minor]['name'])}."
+    family, name = main, lower(FAMILIES[main]["name"])
     if family == "general":
         name = "many different majors"
     return {"core": f"Usually part of a degree in {name}." if family != "general" else f"Useful for {name}.",
             "helpful": f"Supports {name}, even if it isn't always required.",
-            "other": "Not tied to your major, but it earns credit at your colleges."}[fit(exam, family)]
+            "other": "Not tied to your major, but it earns credit at your colleges."}[fit(exam, main)]
 
 
 def describe(row, college):
@@ -309,7 +321,7 @@ def describe(row, college):
 
 def class_card(exam, year, profile, awards, covered):
     """Everything the Plan screen shows about one class."""
-    info, family = EXAMS[exam], profile["family"]
+    info, family = EXAMS[exam], subject(profile)
     score = expected(exam, profile["scores"].get(exam, profile["guess"]))
     colleges, good, bad = [], [], []
     for college in covered:
@@ -396,7 +408,7 @@ def make_plan(profile):
         # Near a college's cap, the lower scores can fill the space with bigger but less useful
         # credits. That isn't a real gain, so a lower score never shows more than the higher one.
         low_credits = min(low_credits, credits)
-        useful = sum(r["credits"] for r in rows if award_value(r, college, profile["family"]) > r["credits"] * college["factor"] + .01)
+        useful = sum(r["credits"] for r in rows if award_value(r, college, subject(profile)) > r["credits"] * college["factor"] + .01)
         totals.append(dict(id=college["id"], short=college["short"], name=college["name"], unit=college["unit"],
                            credits=credits, semester=semester(college, credits), useful=semester(college, useful),
                            low_credits=low_credits, low_semester=semester(college, low_credits), cap=college["cap"],
@@ -420,7 +432,7 @@ def warning(count, heavy):
 
 def left_out(profile, plan, covered):
     """Useful classes that aren't in the plan, each with the reason in one line."""
-    family, possible = profile["family"], {e for e, _ in choices(profile)}
+    family, possible = subject(profile), {e for e, _ in choices(profile)}
     have = set(plan) | set(profile["taken"])
     first = {later: before for later, before, _ in ORDER}
     ap_left = profile.get("most") is None or sum(EXAMS[e]["program"] == "AP" for e in have) < profile["most"]

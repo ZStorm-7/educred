@@ -320,3 +320,21 @@ def test_useful_credit_is_never_more_than_the_total():
     s = student(family="engineering", math="calculus", offered=["physcm"], limit=1, guess=5, colleges=[(BY_KEY["northwestern"], 3)])
     total = p.make_plan({**s, "state": ""})["totals"][0]
     assert total["credits"] == 1.34 and total["useful"] <= total["semester"]
+
+
+def test_a_minor_adds_helpful_classes_but_keeps_the_major_first():
+    assert p.fit("micro", "computing+business") == "helpful" == p.fit("macro", "computing+business")
+    assert p.fit("calcbc", "computing+business") == "core"
+    assert p.fit("usgov", "computing+law") == "helpful" and p.fit("usgov", "computing") == "other"
+    assert p.why("usgov", "computing+law").startswith("Supports your minor in")
+
+
+@pytest.mark.parametrize("seed", range(30))
+def test_plans_with_a_minor_match_brute_force(seed):
+    pick = random.Random(3000 + seed)
+    major, minor = pick.sample(list(p.FAMILIES), 2)
+    s = student(grade=pick.choice([9, 10, 11]), family=major, offered=pick.sample(AP, 6), limit=pick.choice([1, 2, 3]),
+                priority=pick.choice(["best", "safe", "most"]),
+                colleges=[(BY_KEY[k], w) for k, w in zip(pick.sample(list(BY_KEY), 2), [3, 2])])
+    plain = brute_force({**s, "family": f"{major}+{minor}"})
+    assert p.solve({**s, "minor": minor})[2] == pytest.approx(plain, abs=1e-3)
