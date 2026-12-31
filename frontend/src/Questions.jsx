@@ -5,6 +5,7 @@ import { Scenery, Sides } from "./Plants.jsx";
 import { ResidencyPicker } from "./Residency.jsx";
 import { wordsFor } from "./insightText.js";
 import Search from "./Search.jsx";
+import { NearColleges, Where } from "./Near.jsx";
 import { Logo, Out } from "./ui.jsx";
 
 const LANGUAGES = [["spanlang", "Spanish"], ["french", "French"], ["german", "German"], ["latin", "Latin"],
@@ -24,6 +25,7 @@ export default function Questions({ profile, change, catalog, onDone }) {
   function youngSteps() {
     return [
       GRADE,
+      ["where", "Where do you go to school?", Where],
       ["kinds", "What do you like doing?", Kinds],
       ["major", "What sounds interesting to you?", Major],
       ["math", "What math class are you in now?", Pick, {
@@ -36,6 +38,7 @@ export default function Questions({ profile, change, catalog, onDone }) {
 
   function olderSteps() { return [
     GRADE,
+    ["where", "Where do you go to school?", Where],
     ["programs", "Which advanced classes does your school offer?", Programs],
     ["major", "What do you want to study?", Major],
     ["dream", "What's your dream college?", Dream],
@@ -143,7 +146,7 @@ function Programs({ profile, change }) {
       {mine.includes("de") && (
         <div className="aside c-sky">
           <label htmlFor="de-state">Which state do you live in?</label>
-          <select id="de-state" value={profile.state} onChange={(e) => change({ state: e.target.value })}>
+          <select id="de-state" value={profile.state} onChange={(e) => change({ state: e.target.value, near: null })}>
             <option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}
           </select>
           <p className="hint">{["VA", "FL"].includes(profile.state) ? "We have transfer rules for some public colleges in your state."
@@ -261,6 +264,7 @@ function Dream({ profile, change }) {
       <Search label="Dream college" placeholder="Try UVA, Penn State or MIT" url="/api/colleges?q=" show={(c) => shortName(c.name)}
         detail={placeOf} nothing="No college found. Try its full name." onPick={(c) => change(add(profile, c, "dream"))} />
       {dream && <Chosen college={dream} onRemove={() => change(drop(profile, dream.id))} />}
+      {!dream && <NearColleges profile={profile} group="dream" onPick={(c) => change(add(profile, c, "dream"))} />}
     </>
   );
 }
@@ -283,9 +287,10 @@ function Others({ profile, change }) {
       <Search key={group} label={`Add a ${group === "match" ? "target" : group} college`} placeholder="Type a college name" url="/api/colleges?q=" show={(c) => shortName(c.name)}
         detail={placeOf} nothing="No college found. Try its full name." onPick={(c) => change(add(profile, c, group))} />
       {mine.map((c) => <Chosen key={c.id} college={c} onRemove={() => change(drop(profile, c.id))} />)}
+      <NearColleges profile={profile} group={group === "match" ? "target" : group} onPick={(c) => change(add(profile, c, group))} />
       <div className="aside c-sky">
         <label htmlFor="state">Want ideas near you? Pick your state</label>
-        <select id="state" value={profile.state} onChange={(e) => change({ state: e.target.value })}>
+        <select id="state" value={profile.state} onChange={(e) => change({ state: e.target.value, near: null })}>
           <option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}
         </select>
         {profile.state && (fresh.length > 0
@@ -347,7 +352,7 @@ function Offered({ profile, change, catalog }) {
         <button type="button" aria-pressed={all} onClick={() => change({ offered: "all", school: "", grades: {} })}><strong>My school has most of them</strong></button>
         <button type="button" aria-pressed={!all} onClick={() => all && change({ offered: ids })}><strong>Let me choose</strong></button>
       </div>
-      <div className="aside c-sky">
+      {(!profile.state || profile.state === "VA") && <div className="aside c-sky">
         <label htmlFor="school">Go to school in {district}, Virginia? Pick your high school</label>
         <select id="school" value={profile.school} onChange={(e) => pickSchool(e.target.value)}>
           <option value="">Not on this list</option>{Object.keys(schools).map((s) => <option key={s}>{s}</option>)}
@@ -355,7 +360,7 @@ function Offered({ profile, change, catalog }) {
         <p className="hint">{profile.school
           ? `Done. We'll use the ${profile.offered.length} classes the ${year} catalog lists for ${profile.school}, in the grades it allows. Cambridge classes and some Dual Enrollment classes aren't in Educred yet.`
           : "This is the first school system we've added. We hope to add more."} <Out href={source_url}>See the catalog</Out></p>
-      </div>
+      </div>}
       {!all && <>
         <p className="hint">Untap the ones your school doesn't have. {profile.offered.length} chosen.</p>
         <button type="button" className="link" onClick={() => change({ offered: [], school: "", grades: {} })}>Untap all</button>

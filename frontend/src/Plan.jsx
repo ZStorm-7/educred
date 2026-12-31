@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { post, useLoad } from "./api.js";
 import { amount, hasExams, isYoung, number, question, shortName } from "./profile.js";
 import { Flip, calm, gsap } from "./motion.js";
-import Ask from "./Ask.jsx";
 import Diploma from "./Diploma.jsx";
 import Strategy, { GpaGuard, Transfer } from "./Strategy.jsx";
 import { Choices, FIT, Failed, Out, Sheet, Waiting, color } from "./ui.jsx";
@@ -92,7 +91,6 @@ export default function Plan({ profile, change, catalog }) {
       {!young && road}
       <Transfer profile={profile} change={change} />
       {(profile.state === "VA" || profile.school) && <Diploma plan={plan} profile={profile} change={change} catalog={catalog} />}
-      {catalog.helper && !young && <Ask profile={profile} catalog={catalog} />}
 
       <section><h2>{exams ? "Other classes that help" : "Classes to look for at your school"}</h2>
         <ul className="ticks">{plan.family.classes.map((c) => <li key={c}>{c}</li>)}</ul>

@@ -1,7 +1,7 @@
 """Checks the web addresses the site uses."""
 from fastapi.testclient import TestClient
 
-from backend.main import app
+from backend.main import VIRGINIA, app, feedback_form
 
 web = TestClient(app)
 ANSWERS = dict(grade=10, family="life", math="algebra2", programs=["ap"], offered=["bio", "chem", "stats", "psych", "lang"],
@@ -83,3 +83,40 @@ def test_cost_has_housing_and_size_for_the_yearly_total():
     body = web.get("/api/cost?college=234076&college=110635").json()
     assert body["housing_checked_on"] >= "2026-12-31"
     assert all(c["housing"] > 5000 and c["students"] > 1000 for c in body["colleges"])
+
+
+def test_feedback_link_must_be_formaloo(monkeypatch):
+    for link, good in (("https://abc.formaloo.me/xyz12", True), ("https://formaloo.net/xyz", True), ("http://abc.formaloo.me/x", False),
+                       ("https://evil.example/formaloo.me/", False), ("https://notformaloo.me/x", False), ("javascript:alert(1)", False), ("", False)):
+        monkeypatch.setenv("FORMALOO_URL", link)
+        assert bool(feedback_form()) is good, link
+
+
+def test_school_grades_are_followed():
+    school = VIRGINIA["schools"]["Colgan High School"]
+    answers = {**ANSWERS, "grade": 9, "math": "geometry", "programs": ["ap", "ib", "de"], "offered": list(school), "grades": school, "limit": 4, "state": "VA"}
+    plan = web.post("/api/plan", json=answers).json()
+    taken = [(c["id"], y["grade"]) for y in plan["years"] for c in y["classes"]]
+    assert taken and all(exam in school and grade in school[exam] for exam, grade in taken)
+
+
+def test_virginia_catalog_is_complete():
+    assert len(VIRGINIA["schools"]) == 14
+    for classes in VIRGINIA["schools"].values():
+        assert classes and all(set(g) <= {9, 10, 11, 12} and g for g in classes.values())
+        assert not {"de_calc", "de_bio", "de_chem"} & set(classes)   # only half of what our credit rules need
+
+
+def test_nearby_colleges_are_sorted_by_distance():
+    body = web.post("/api/nearby", json={"lat": 38.0, "lon": -78.5}).json()   # Charlottesville
+    assert body["state"] == "VA" and body["rules"][0]["name"].startswith("University of Virginia")
+    assert [c["miles"] for c in body["rules"]] == sorted(c["miles"] for c in body["rules"])
+    assert all(c["covered"] for c in body["rules"]) and not any(c["covered"] for c in body["others"])
+
+
+def test_nearby_by_state_and_from_far_away():
+    ohio = web.post("/api/nearby", json={"state": "OH"}).json()
+    assert ohio["state"] == "OH" and ohio["others"] and all(c["state"] == "OH" and c["miles"] is None for c in ohio["others"])
+    far = web.post("/api/nearby", json={"lat": 28.6, "lon": 77.2}).json()
+    assert far["state"] == "" and far["rules"] == [] and far["others"] == []
+    assert web.post("/api/nearby", json={"lat": 200, "lon": 0}).status_code == 422

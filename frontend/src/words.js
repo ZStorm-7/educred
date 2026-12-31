@@ -42,7 +42,7 @@ export const WORDS = {
     feedback: "Dinos qué piensas",
     begin: "Empezar mi plan", how: "Cómo funciona", clear: "Borrar mis respuestas",
     about: "Educred es un proyecto de estudiantes, no un consejero universitario. Confirma siempre los créditos con la universidad antes de decidir.",
-    privacy: "Tus respuestas se guardan solo en este navegador. Para calcular un plan, tu grado, tus clases y tus universidades se envían a nuestro servidor, que no los guarda. Tu estado se envía solo si tomas clases de Dual Enrollment. El ingreso familiar de la página Costos va solo a GradBuddy.",
+    privacy: "Tus respuestas se guardan solo en este navegador. Para calcular un plan, tu grado, tus clases y tus universidades se envían a nuestro servidor, que no los guarda. Tu estado se envía para sugerir universidades y para las reglas de Dual Enrollment. Si tocas el botón «Use my location», se envía una ubicación aproximada para buscar universidades, y nuestro servidor no la guarda. El ingreso familiar de la página Costos va solo a GradBuddy.",
     edit: "Cambiar respuestas", start: "Hacer mi propio plan",
     example: "Este es un ejemplo: un estudiante de noveno grado que quiere estudiar informática.",
     shared: "Alguien compartió este plan contigo. Los cambios que hagas aquí no se guardan.",

@@ -53,7 +53,6 @@ export default function How({ catalog }) {
 
       <section><h2>How we built this, and how we used AI</h2>
         <p>Two high school students made Educred for Cosmo Hacks 2026. We chose the problem, what the planner should do and how the site should feel. Claude, an AI tool, wrote most of the code and collected the credit rules from college websites. The planner itself doesn't use AI.</p>
-        {catalog.helper && <p>High school students can also ask an AI helper about their plan. It only sees the plan and the rules behind it, and it can be wrong. Questions go to Anthropic, the company that makes Claude, which can keep them for up to 30 days.</p>}
         <p className="gap"><Out href="https://github.com/ZStorm-7/educred/blob/main/AI_USAGE.md">Read our full AI log</Out> or <Out href="https://github.com/ZStorm-7/educred">see the code</Out>.</p></section>
 
       <section><h2>Use our data</h2>

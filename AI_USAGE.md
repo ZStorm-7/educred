@@ -4,7 +4,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 
 ## What we did
 
-- **Came up with Educred.** We chose the problem and wrote the first brief: the ten colleges, the screens, the rules for the planner, and what to leave out (no login and no chatbot). We first left out dual enrollment, then decided to add it. Later we also decided to add a small AI helper that explains a plan but never makes one.
+- **Came up with Educred.** We chose the problem and wrote the first brief: the ten colleges, the screens, the rules for the planner, and what to leave out (no login and no chatbot). We first left out dual enrollment, then decided to add it. We tried adding a small AI helper to explain plans, then decided to take it out.
 - **Set the rules Claude had to follow.** Show a source link and a date for every claim. Never invent a college policy. Mark rows nobody has checked. Test the planner against trying every plan.
 - **Made it bigger than the first plan.** We asked for IB and other classes, almost every major, many careers, almost every US college, reach, match and safety colleges, and a list of things to do outside class.
 - **Made the design choices.** Friendly and guided, one question at a time, with a short home page and an example. Claude gave us options and we picked.
@@ -45,6 +45,8 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-31 | Checked the spec's prices and visa rules against official pages, and changed what didn't match (UC charges visa holders $95, and in-state tuition depends on the state) | Links are on the Cost page. **We need to ask a counselor or residency office about the H-4 advice** |
 | 2026-12-31 | Added housing and food prices for 1,694 colleges | Downloaded from College Scorecard. A test checks that all 70 colleges with credit rules have one |
 | 2026-12-31 | Reviewed the merged code and fixed privacy and price mistakes in shared links. Added a Virginia in-state tuition check and a scholarship list from official pages | Frontend tests and a browser check. **A residency office or counselor needs to confirm the tuition check** |
+| 2026-12-31 | Removed the AI helper at our request, so the website uses no AI | Tests and a browser check |
+| 2026-12-31 | Added colleges near the student, from our idea, using College Scorecard map positions | Server and frontend tests and a browser check with a pretend location |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

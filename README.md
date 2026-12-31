@@ -6,6 +6,7 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 
 ## What it does
 
+- **Near you:** share a rounded location or pick a state to get nearby colleges and see what Educred has for that state. Any college can still be searched
 - **Questions:** one at a time, with a quiz for students who don't know their major yet
 - **Plan:** classes for each year, with the good, the bad, homework hours, and the credit at each college. Try a class or leave one out, and see what changes. It also says why other classes were left out
 - **Virginia:** a check of the state's Standard and Advanced Studies diplomas, and the real class list for 14 Prince William County high schools
@@ -19,7 +20,6 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 - **My journey:** careers, activities, a checklist, and college numbers
 - **Compare:** two majors, or up to three saved plans, side by side
 - **Summary:** a page to print for a counselor, in English or Spanish
-- **AI helper (optional):** high school students can ask a question about their plan. It explains, but it never picks classes
 - **How it works:** the planner, credit rules, words to know, and how we used AI (`#/how`)
 
 ## How the plan is chosen
@@ -55,7 +55,6 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 | Setting | What it turns on |
 |---|---|
 | `FORMALOO_URL` | A "Tell us what you think" link to your Formaloo form at the bottom of every page |
-| `ANTHROPIC_API_KEY` | The AI helper on the Plan page. Each question costs money. One visitor can ask 8 in ten minutes, and all visitors together 150 a day |
 | `FIRECRAWL_API_KEY` | `python collector/refresh_pages.py yale`, which reads college pages again and lists course numbers that disappeared |
 | `SCORECARD_API_KEY` | `python collector/build_colleges.py`, which downloads the college list |
 
@@ -80,8 +79,6 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 
 The Cost page asks [GradBuddy](https://gradbuddy.io) for a loan estimate. The browser talks to GradBuddy directly, so family income never reaches our server and is never saved. A shared link holds the plan inside the link itself, so we don't store that either.
 
-If the AI helper is on, a student's question and plan go to Anthropic, which can keep them for up to 30 days. It's only for grades 9 to 12. We don't save questions or answers, and the plan has no name or school in it.
-
 Residency status can show someone's immigration status, so it stays in the browser. It isn't sent to our server or put in shared links, but it does print on the Summary. If a student can't use federal loans, the request to GradBuddy asks it to leave those loans out.
 
 ## Monthly check for changed rules
@@ -94,7 +91,6 @@ Residency status can show someone's immigration status, so it stays in the brows
 - Dual Enrollment rules cover ten common classes in Virginia and Florida only.
 - The Virginia diploma check counts each class as one credit and guesses the core credits until the student enters their own. It isn't official.
 - The school list covers one county. It leaves out Cambridge classes, and Dual Enrollment calculus, biology and chemistry, because the county teaches only the first semester of those.
-- The AI helper can be wrong, so its answers always come with links to the colleges' own pages.
 - Homework hours are our own estimate: 3, 5 or 7 a week for a light, medium or heavy class. For others we link to the College Board search.
 - IB rules aren't collected yet for MIT, Penn, Georgia Tech, Longwood, Duke, Yale and Brown.
 - Credits at colleges that count in quarters or units are converted to semester credits, so they're close estimates.

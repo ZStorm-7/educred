@@ -5,6 +5,7 @@ Nothing a student sends is saved. The plan is worked out and sent straight back.
 import csv
 import io
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -15,7 +16,7 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from backend import helper, planner
+from backend import planner
 
 DATA = Path(__file__).parent.parent / "data" / "colleges.json"
 COLLEGE_DATA = json.loads(DATA.read_text(encoding="utf-8"))
@@ -135,7 +136,7 @@ def catalog():
                 | {"rules": len(c["rows"]), "verified": sum(r["verified"] for r in c["rows"])}
                for c in planner.CREDIT["colleges"]]
     return {**planner.CATALOG, "covered": covered, "virginia": VIRGINIA,
-            "helper": helper.ready(), "feedback": feedback_form()}
+            "feedback": feedback_form()}
 
 
 def feedback_form():
@@ -237,27 +238,41 @@ class Profile(BaseModel):
     priority: Literal["best", "safe", "most"] = "best"
 
 
-class Question(BaseModel):
-    question: str = Field(min_length=3, max_length=300)
-    answers: Profile
+def miles(lat1, lon1, lat2, lon2):
+    """Straight-line distance between two places."""
+    a, b = math.radians(lat1), math.radians(lat2)
+    h = math.sin((b - a) / 2) ** 2 + math.cos(a) * math.cos(b) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 3959 * 2 * math.asin(math.sqrt(h))
 
 
-@app.post("/api/ask")
-def ask(body: Question, request: Request):
-    """One question for the AI helper. We don't keep the question or the answer."""
-    if not helper.ready():
-        raise HTTPException(404, "The helper is off")
-    if body.answers.grade < 9:
-        raise HTTPException(403, "The helper is for grades 9 to 12")
-    made = plan(body.answers)
-    try:
-        helper.allow(request.headers.get("cf-connecting-ip") or (request.client.host if request.client else ""))
-        text = helper.ask(body.question, made, body.answers.grade)
-    except helper.Busy:
-        raise HTTPException(429, "Too many questions right now") from None
-    except helper.Unavailable:
-        raise HTTPException(503, "The helper isn't answering") from None
-    return {"answer": text, "sources": helper.sources(made)}
+class Where(BaseModel):
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    lon: float | None = Field(default=None, ge=-180, le=180)
+    state: str = Field(default="", max_length=2)
+
+
+@app.post("/api/nearby")
+def nearby(where: Where):
+    """Colleges near a place, or in a state. It's a POST so the location stays out of web logs, and nothing is saved."""
+    state, away = where.state, {}
+    if where.lat is not None and where.lon is not None:
+        away = {c["id"]: miles(where.lat, where.lon, c["lat"], c["lon"]) for c in COLLEGES if c.get("lat") is not None}
+        closest = min(away, key=away.get, default=None)
+        # The state of the closest college. Far from every college usually means outside the US
+        state = state or (BY_ID[closest]["state"] if closest and away[closest] <= 150 else "")
+        order = lambda c: away[c["id"]]
+        pool = [c for c in COLLEGES if c["id"] in away and away[c["id"]] <= 300] if state else []
+    else:
+        order = lambda c: -(c["students"] or 0)
+        pool = [c for c in COLLEGES if c["state"] == state]
+
+    def show(found):
+        return [{**public(c), "miles": round(away[c["id"]]) if away else None} for c in sorted(found, key=order)]
+
+    rules = [c for c in pool if c["id"] in planner.COLLEGES]
+    others = [c for c in pool if c["id"] not in planner.COLLEGES and (c["students"] or 0) >= 1000 and c["admission_rate"] is not None]
+    return {"state": state, "rules": show(rules)[:8], "others": show(others)[:8],
+            "rules_in_state": sum(c["state"] == state for c in COLLEGES if c["id"] in planner.COLLEGES)}
 
 
 @app.post("/api/plan")

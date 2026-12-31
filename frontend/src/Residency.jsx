@@ -12,7 +12,7 @@ export function ResidencyPicker({ profile, change }) {
     <div className="residency" lang={profile.lang}>
       <p className="lead small">{w.lead}</p>
       <div className="pick-state"><label htmlFor="home">{w.state}</label>
-        <select id="home" value={profile.state} onChange={(e) => change({ state: e.target.value })}>
+        <select id="home" value={profile.state} onChange={(e) => change({ state: e.target.value, near: null })}>
           <option value="">{w.chooseState}</option>{STATES.map((s) => <option key={s}>{s}</option>)}</select></div>
       <div className="choices two" role="group" aria-label={w.status}>
         {STATUSES.map((id) => (

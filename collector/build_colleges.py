@@ -14,6 +14,8 @@ FIELDS = {
     "nicknames": "school.alias",
     "city": "school.city",
     "state": "school.state",
+    "lat": "location.lat",
+    "lon": "location.lon",
     "website": "school.school_url",
     "admission_rate": "latest.admissions.admission_rate.overall",
     "students": "latest.student.size",
