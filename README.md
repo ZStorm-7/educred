@@ -10,7 +10,7 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 - **Near you:** share a rounded location or pick a state to get nearby colleges and see what Educred has for that state. Any college can still be searched
 - **Questions:** one at a time, with a quiz for students who don't know their major yet
 - **Plan:** classes for each year, with the good, the bad, homework hours, and the credit at each college. Try a class or leave one out, and see what changes. It also says why other classes were left out
-- **Virginia:** a check of the state's Standard and Advanced Studies diplomas, and the real class list for 14 Prince William County high schools
+- **Virginia:** a check of the state's Standard and Advanced Studies diplomas, and the real class lists for 19 high schools in Prince William and Stafford counties
 - **Middle school:** a road from grade 6 to grade 12, a math path check, and activities open to younger students
 - **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once. Also what it costs to apply, and a full year at each college with optional travel
 - **Residency and aid (optional):** in-state or out-of-state prices, including for students on a visa such as H-4, how to ask for in-state tuition, and loans without federal aid
@@ -68,7 +68,7 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 | File | What's in it | Source |
 |---|---|---|
 | `data/credit.json` | 2,040 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
-| `data/virginia.json` | Classes at 14 high schools, and Virginia's two main diplomas | Prince William County's 2026-27 catalog, and state rule 8VAC20-132-51 |
+| `data/virginia.json` | Classes at 19 high schools, and Virginia's two main diplomas | Prince William County's and Stafford County's 2026-27 course guides, and state rule 8VAC20-132-51 |
 | `data/colleges.json` | 2,649 colleges, with tuition, and housing and food where reported | College Scorecard |
 | `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |
 | `data/careers.json` | 1,610 majors and their careers | NCES and BLS crosswalk; O*NET 31.1 Database (CC BY 4.0) |
@@ -91,7 +91,7 @@ Residency status can show someone's immigration status, so it stays in the brows
 - We have credit rules for 70 colleges. No person has double-checked them yet. Florida's 12 public universities, 9 University of California campuses and 22 California State campuses use shared lists, and a campus or major can add its own rules.
 - Dual Enrollment rules cover ten common classes in Virginia and Florida only.
 - The Virginia diploma check counts each class as one credit and guesses the core credits until the student enters their own. It isn't official.
-- The school list covers one county. It leaves out Cambridge classes, and Dual Enrollment calculus, biology and chemistry, because the county teaches only the first semester of those.
+- The school list covers two counties. It leaves out Cambridge classes, Stafford's Governor's School sections and new Hartwood High School, and Dual Enrollment classes that teach only the first of the two semesters our credit rules need.
 - Homework hours are our own estimate: 3, 5 or 7 a week for a light, medium or heavy class. For others we link to the College Board search.
 - IB rules aren't collected yet for MIT, Penn, Georgia Tech, Longwood, Duke, Yale and Brown.
 - Credits at colleges that count in quarters or units are converted to semester credits, so they're close estimates.

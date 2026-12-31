@@ -6,7 +6,7 @@ import { EMPTY, question } from "./profile.js";
 import { makeLink } from "./share.js";
 
 globalThis.location ??= { origin: "http://x", pathname: "/" };
-const catalog = { virginia: { district: "Prince William County" }, exams: [] };
+const catalog = { virginia: { districts: [{ name: "Prince William County" }, { name: "Stafford County" }] }, exams: [] };
 
 test("a location is used first, then the state, then nothing", () => {
   assert.deepEqual(nearbyQuery({ ...EMPTY, near: { lat: 38.7, lon: -77.5 }, state: "VA" }), { lat: 38.7, lon: -77.5, state: "VA" });

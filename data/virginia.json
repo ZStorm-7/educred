@@ -1,8 +1,41 @@
 {
- "district": "Prince William County",
- "year": "2026-27",
- "source_url": "https://catalog.pwcs.edu/courses",
- "read_on": "2026-12-30",
+ "districts": [
+  {
+   "name": "Prince William County",
+   "year": "2026-27",
+   "source_url": "https://catalog.pwcs.edu/courses",
+   "read_on": "2026-12-30",
+   "schools": [
+    "Battlefield High School",
+    "Brentsville District High School",
+    "Colgan High School",
+    "Forest Park High School",
+    "Freedom High School",
+    "Gainesville High School",
+    "Gar-Field High School",
+    "Hylton High School",
+    "Independence Nontraditional High School",
+    "Osbourn Park High School",
+    "Patriot High School",
+    "Potomac High School",
+    "Unity Reed High School",
+    "Woodbridge High School"
+   ]
+  },
+  {
+   "name": "Stafford County",
+   "year": "2026-27",
+   "source_url": "https://resources.finalsite.net/images/v1764073416/staffordschoolsnet/gy9ntbpnrflxuhbtcpsr/2026-2027_program_of_studies_11-24-25.pdf",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Brooke Point High School",
+    "Colonial Forge High School",
+    "Mountain View High School",
+    "North Stafford High School",
+    "Stafford High School"
+   ]
+  }
+ ],
  "schools": {
   "Battlefield High School": {
    "afam": [
@@ -1217,6 +1250,811 @@
    ],
    "de_hist": [
     11
+   ]
+  },
+  "Brooke Point High School": {
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    10
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_speech": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "apush": [
+    11,
+    12
+   ],
+   "compgov": [
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "euro": [
+    10,
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ],
+   "ib_eng": [
+    11,
+    12
+   ],
+   "ib_hist": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    11,
+    12
+   ],
+   "de_calc": [
+    11,
+    12
+   ],
+   "ib_mathai": [
+    11,
+    12
+   ],
+   "ib_mathaa": [
+    11,
+    12
+   ],
+   "bio": [
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "env": [
+    10,
+    11,
+    12
+   ],
+   "ib_bio": [
+    11,
+    12
+   ],
+   "ib_spanb": [
+    12
+   ],
+   "ib_frenb": [
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "draw": [
+    11,
+    12
+   ],
+   "art2d": [
+    11,
+    12
+   ],
+   "art3d": [
+    11,
+    12
+   ],
+   "arthist": [
+    11,
+    12
+   ],
+   "ib_art": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Colonial Forge High School": {
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    10,
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_speech": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "apush": [
+    11,
+    12
+   ],
+   "compgov": [
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "euro": [
+    10,
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    11,
+    12
+   ],
+   "de_calc": [
+    11,
+    12
+   ],
+   "bio": [
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "env": [
+    10,
+    11,
+    12
+   ],
+   "french": [
+    11,
+    12
+   ],
+   "german": [
+    11,
+    12
+   ],
+   "latin": [
+    11,
+    12
+   ],
+   "spanlang": [
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "draw": [
+    11,
+    12
+   ],
+   "art2d": [
+    11,
+    12
+   ],
+   "art3d": [
+    11,
+    12
+   ],
+   "arthist": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Mountain View High School": {
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    10
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_speech": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "apush": [
+    11,
+    12
+   ],
+   "compgov": [
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "euro": [
+    10,
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ],
+   "ib_eng": [
+    11,
+    12
+   ],
+   "ib_hist": [
+    11,
+    12
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    11,
+    12
+   ],
+   "de_calc": [
+    11,
+    12
+   ],
+   "ib_mathai": [
+    11,
+    12
+   ],
+   "ib_mathaa": [
+    11,
+    12
+   ],
+   "bio": [
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "env": [
+    10,
+    11,
+    12
+   ],
+   "ib_bio": [
+    11,
+    12
+   ],
+   "ib_chem": [
+    11,
+    12
+   ],
+   "ib_spanb": [
+    12
+   ],
+   "ib_frenb": [
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "draw": [
+    11,
+    12
+   ],
+   "art2d": [
+    11,
+    12
+   ],
+   "art3d": [
+    11,
+    12
+   ],
+   "arthist": [
+    11,
+    12
+   ],
+   "ib_art": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "North Stafford High School": {
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    10,
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_speech": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "apush": [
+    11,
+    12
+   ],
+   "compgov": [
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "euro": [
+    10,
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    11,
+    12
+   ],
+   "de_calc": [
+    11,
+    12
+   ],
+   "bio": [
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "env": [
+    10,
+    11,
+    12
+   ],
+   "french": [
+    11,
+    12
+   ],
+   "german": [
+    11,
+    12
+   ],
+   "latin": [
+    11,
+    12
+   ],
+   "spanlang": [
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "draw": [
+    11,
+    12
+   ],
+   "art2d": [
+    11,
+    12
+   ],
+   "art3d": [
+    11,
+    12
+   ],
+   "arthist": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Stafford High School": {
+   "lang": [
+    11
+   ],
+   "lit": [
+    12
+   ],
+   "seminar": [
+    10,
+    11,
+    12
+   ],
+   "research": [
+    11,
+    12
+   ],
+   "de_eng": [
+    11,
+    12
+   ],
+   "de_speech": [
+    11,
+    12
+   ],
+   "world": [
+    10
+   ],
+   "apush": [
+    11,
+    12
+   ],
+   "compgov": [
+    12
+   ],
+   "usgov": [
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    11,
+    12
+   ],
+   "macro": [
+    11,
+    12
+   ],
+   "micro": [
+    11,
+    12
+   ],
+   "euro": [
+    10,
+    11,
+    12
+   ],
+   "de_hist": [
+    11
+   ],
+   "stats": [
+    11,
+    12
+   ],
+   "precalc": [
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    11,
+    12
+   ],
+   "calcbc": [
+    11,
+    12
+   ],
+   "csa": [
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    11,
+    12
+   ],
+   "de_calc": [
+    11,
+    12
+   ],
+   "bio": [
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    11,
+    12
+   ],
+   "phys1": [
+    11,
+    12
+   ],
+   "phys2": [
+    12
+   ],
+   "env": [
+    10,
+    11,
+    12
+   ],
+   "french": [
+    11,
+    12
+   ],
+   "german": [
+    11,
+    12
+   ],
+   "latin": [
+    11,
+    12
+   ],
+   "spanlang": [
+    11,
+    12
+   ],
+   "music": [
+    11,
+    12
+   ],
+   "draw": [
+    11,
+    12
+   ],
+   "art2d": [
+    11,
+    12
+   ],
+   "art3d": [
+    11,
+    12
+   ],
+   "arthist": [
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
    ]
   }
  },

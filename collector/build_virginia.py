@@ -1,4 +1,4 @@
-"""Build data/virginia.json: one county's class catalog, and the state's diploma rules.
+"""Build data/virginia.json: two counties' class lists, and the state's diploma rules.
 
 Pilot: Prince William County Public Schools, 2026-27. Its public catalog says which
 high schools offer each class and in which grades. We keep only the classes our
@@ -110,6 +110,82 @@ def part(text, heading, stops):
     return "\n".join(rest[:end])
 
 
+# Stafford County publishes one guide with a table of every class: who offers it and in which grades.
+# our class | schools | grades | the county's course number (checked against the guide's text below)
+# Left out: Governor's School sections (students apply for those), and one-semester Dual Enrollment science.
+# Hartwood High School is in the guide's key but is new, so we don't offer it until its classes are clear.
+STAFFORD_URL = "https://resources.finalsite.net/images/v1764073416/staffordschoolsnet/gy9ntbpnrflxuhbtcpsr/2026-2027_program_of_studies_11-24-25.pdf"
+STAFFORD_SCHOOLS = {"B": "Brooke Point High School", "C": "Colonial Forge High School", "M": "Mountain View High School",
+                    "N": "North Stafford High School", "S": "Stafford High School"}
+STAFFORD = """
+lang | ALL | 11 | 1377104
+lit | ALL | 12 | 1377204
+seminar | ALL | 10 | 1357104
+seminar | C-N-S | 10-12 | 1385104
+research | C-N-S | 11-12 | 1385204
+de_eng | ALL | 11-12 | 1361006
+de_speech | ALL | 11-12 | 1382206
+world | ALL | 10 | 4321004
+apush | ALL | 11-12 | 4333004
+compgov | ALL | 12 | 4360004
+usgov | ALL | 12 | 4334004
+hug | ALL | 9-12 | 4311004
+psych | ALL | 11-12 | 4380004
+macro | ALL | 11-12 | 4392004
+micro | ALL | 11-12 | 4392004
+euro | ALL | 10-12 | 4340004
+de_hist | ALL | 11 | 4331006
+ib_eng | B-M | 11-12 | 1361005
+ib_hist | B-M | 11-12 | 4313005
+stats | ALL | 11-12 | 2341204
+precalc | ALL | 10-12 | 2331204
+calcab | ALL | 11-12 | 2332204
+calcbc | ALL | 11-12 | 2332304
+csa | ALL | 10-12 | 2361004
+de_stats | ALL | 11-12 | 2374006
+de_calc | ALL | 11-12 | 2332306
+ib_mathai | B-M | 11-12 | 2353105
+ib_mathaa | B-M | 11-12 | 2354105
+bio | ALL | 10-12 | 332100
+chem | ALL | 11-12 | 3331004
+phys1 | ALL | 11-12 | 3341004
+phys2 | ALL | 12 | 3342004
+env | ALL | 10-12 | 3313004
+ib_bio | B-M | 11-12 | 3321705
+ib_chem | M | 11-12 | 3331705
+french | C-N-S | 11-12 | 8356004
+german | C-N-S | 11-12 | 8365004
+latin | C-N-S | 11-12 | 8376004
+spanlang | C-N-S | 11-12 | 8387004
+ib_spanb | B-M | 12 | 8385215
+ib_frenb | B-M | 12 | 8356205
+music | ALL | 11-12 | 5311304
+draw | ALL | 11-12 | 5335304
+art2d | ALL | 11-12 | 5335104
+art3d | ALL | 11-12 | 5335204
+arthist | ALL | 11-12 | 5330104
+ib_art | B-M | 11-12 | 5333005
+csp | ALL | 9-12 | 6385004
+"""
+
+
+def stafford(known):
+    """{school: {class: grades}} from the table above."""
+    text = Path("data/raw/stafford.txt").read_text(encoding="utf-8")
+    schools = {name: {} for name in STAFFORD_SCHOOLS.values()}
+    for line in STAFFORD.strip().splitlines():
+        exam, codes, span, number = [p.strip() for p in line.split("|")]
+        assert exam in known, exam
+        first, last = int(span.split("-")[0]), int(span.split("-")[-1])
+        # The guide must show this course number beside these schools, followed by these grades
+        row = re.search(rf"\b{codes}\s+{number}\b[\s\S]{{0,160}}?[\d.]{{3}}\s+(?:per\s+(?:year|course)\s+)?{span}\b", text)
+        assert row, f"not found in the guide: {line}"
+        for code in STAFFORD_SCHOOLS if codes == "ALL" else codes.split("-"):
+            school = schools[STAFFORD_SCHOOLS[code]]
+            school[exam] = sorted({*school.get(exam, []), *range(first, last + 1)})
+    return schools
+
+
 def main():
     pages = json.loads(Path("data/raw/pwcs.json").read_text(encoding="utf-8"))
     known = {e["id"] for e in json.loads(Path("data/catalog.json").read_text(encoding="utf-8"))["exams"]}
@@ -135,12 +211,14 @@ def main():
         assert sum(s["credits"] for s in subjects) == total
         assert sum(s["verified"] for s in subjects) == 5
         diplomas[key] = dict(name=name, credits=total, verified=5, subjects=subjects)
-    out = dict(district="Prince William County", year="2026-27", source_url=f"{SITE}/courses", read_on="2026-12-30",
-               schools=dict(sorted(schools.items())), classes=classes,
+    other = stafford(known)
+    districts = [dict(name="Prince William County", year="2026-27", source_url=f"{SITE}/courses", read_on="2026-12-30", schools=sorted(schools)),
+                 dict(name="Stafford County", year="2026-27", source_url=STAFFORD_URL, read_on="2026-12-31", schools=sorted(other))]
+    out = dict(districts=districts, schools={**dict(sorted(schools.items())), **other}, classes=classes,
                diplomas=diplomas, also=ALSO, diploma_read_on="2026-12-30",
                diploma_url="https://law.lis.virginia.gov/admincode/title8/agency20/chapter132/section51/")
     Path("data/virginia.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
-    print("Saved", len(schools), "schools and", len(classes), "class pages")
+    print("Saved", len(out["schools"]), "schools and", len(classes), "class pages")
 
 
 if __name__ == "__main__":

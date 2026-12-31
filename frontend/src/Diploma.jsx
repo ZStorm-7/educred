@@ -8,7 +8,8 @@ const plural = (n) => `${n} credit${n === 1 ? "" : "s"}`;
 // Only for students in Virginia. The rules come from the state's own regulation.
 export default function Diploma({ plan, profile, change, catalog }) {
   const [editing, setEditing] = useState(false);
-  const { diplomas, also, diploma_url, diploma_read_on, district } = catalog.virginia;
+  const { diplomas, also, diploma_url, diploma_read_on, districts } = catalog.virginia;
+  const district = districts.find((d) => d.schools.includes(profile.school))?.name;
   const kind = profile.diploma ?? "advanced";
   const have = { ...guessed(profile.grade), ...profile.credits };
   const adds = planned(plan, { hasLanguage: Boolean(profile.language), econInPlan: Boolean(profile.school) });
@@ -33,7 +34,7 @@ export default function Diploma({ plan, profile, change, catalog }) {
         <p className="hint">Count this year's classes too. High school classes you finished in middle school can count, so look at your transcript.</p></div>}
       <p>You also need {diplomas[kind].verified} "verified" credits, which means you passed the class and a state test. And you need these:</p>
       <ul className="dots gap">{also.map((a) => <li key={a}>{a}</li>)}</ul>
-      <p className="hint gap">This is a guide, not an official check. It counts each class as one credit{profile.school ? `, and ${district} says its AP Economics class covers the state's economics requirement` : ""}.{" "}
+      <p className="hint gap">This is a guide, not an official check. It counts each class as one credit{district ? `, and ${district} says its AP Economics class covers the state's economics requirement` : ""}.{" "}
         <Out href={diploma_url}>Virginia's rule</Out>, read {day(diploma_read_on)}.</p>
     </section>
   );

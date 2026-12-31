@@ -101,10 +101,13 @@ def test_school_grades_are_followed():
 
 
 def test_virginia_catalog_is_complete():
-    assert len(VIRGINIA["schools"]) == 14
+    assert len(VIRGINIA["schools"]) == 19 == sum(len(d["schools"]) for d in VIRGINIA["districts"])
     for classes in VIRGINIA["schools"].values():
         assert classes and all(set(g) <= {9, 10, 11, 12} and g for g in classes.values())
-        assert not {"de_calc", "de_bio", "de_chem"} & set(classes)   # only half of what our credit rules need
+        assert not {"de_bio", "de_chem"} & set(classes)   # one semester only, half of what our credit rules need
+    for district in VIRGINIA["districts"]:   # only Stafford lists both semesters of college calculus
+        has = [("de_calc" in VIRGINIA["schools"][s]) for s in district["schools"]]
+        assert all(has) if district["name"] == "Stafford County" else not any(has)
 
 
 def test_nearby_colleges_are_sorted_by_distance():
@@ -120,3 +123,12 @@ def test_nearby_by_state_and_from_far_away():
     far = web.post("/api/nearby", json={"lat": 28.6, "lon": 77.2}).json()
     assert far["state"] == "" and far["rules"] == [] and far["others"] == []
     assert web.post("/api/nearby", json={"lat": 200, "lon": 0}).status_code == 422
+
+
+def test_stafford_school_grades_are_followed():
+    school = VIRGINIA["schools"]["Stafford High School"]
+    assert school["lang"] == [11] and school["de_calc"] == [11, 12] and "ib_bio" not in school
+    answers = {**ANSWERS, "grade": 9, "math": "algebra2", "programs": ["ap", "de"], "offered": list(school), "grades": school, "limit": 4, "state": "VA", "family": "computing"}
+    plan = web.post("/api/plan", json=answers).json()
+    taken = [(c["id"], y["grade"]) for y in plan["years"] for c in y["classes"]]
+    assert taken and all(exam in school and grade in school[exam] for exam, grade in taken)

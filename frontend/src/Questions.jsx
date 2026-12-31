@@ -353,7 +353,8 @@ function examsFor(profile, catalog) {
 function Offered({ profile, change, catalog }) {
   const all = profile.offered === "all";
   const ids = examsFor(profile, catalog).flatMap(([, list]) => list.map((e) => e.id));
-  const { schools, district, year, source_url } = catalog.virginia;
+  const { schools, districts } = catalog.virginia;
+  const mine = districts.find((d) => d.schools.includes(profile.school));
   const pickSchool = (name) => change(name
     ? { school: name, state: "VA", offered: Object.keys(schools[name]), grades: schools[name] }
     : { school: "", offered: "all", grades: {} });
@@ -366,13 +367,13 @@ function Offered({ profile, change, catalog }) {
         <button type="button" aria-pressed={!all} onClick={() => all && change({ offered: ids })}><strong>Let me choose</strong></button>
       </div>
       {(!profile.state || profile.state === "VA") && <div className="aside c-sky">
-        <label htmlFor="school">Go to school in {district}, Virginia? Pick your high school</label>
+        <label htmlFor="school">Go to school in {districts.map((d) => d.name).join(" or ")}, Virginia? Pick your high school</label>
         <select id="school" value={profile.school} onChange={(e) => pickSchool(e.target.value)}>
-          <option value="">Not on this list</option>{Object.keys(schools).map((s) => <option key={s}>{s}</option>)}
+          <option value="">Not on this list</option>{districts.map((d) => <optgroup key={d.name} label={d.name}>{d.schools.map((s) => <option key={s}>{s}</option>)}</optgroup>)}
         </select>
-        <p className="hint">{profile.school
-          ? `Done. We'll use the ${profile.offered.length} classes the ${year} catalog lists for ${profile.school}, in the grades it allows. Cambridge classes and some Dual Enrollment classes aren't in Educred yet.`
-          : "This is the first school system we've added. We hope to add more."} <Out href={source_url}>See the catalog</Out></p>
+        <p className="hint">{mine
+          ? `Done. We'll use the ${profile.offered.length} classes the ${mine.year} catalog lists for ${profile.school}, in the grades it allows. Cambridge classes and some Dual Enrollment classes aren't in Educred yet.`
+          : "We've added two county school systems so far. We hope to add more."} {(mine ? [mine] : districts).map((d) => <span key={d.name}><Out href={d.source_url}>{mine ? "See the catalog" : `${d.name} catalog`}</Out> </span>)}</p>
       </div>}
       {!all && <>
         <p className="hint">Untap the ones your school doesn't have. {profile.offered.length} chosen.</p>
