@@ -26,15 +26,18 @@ export function ResidencyPicker({ profile, change }) {
 }
 
 export function ResidencyNotes({ profile }) {
-  const { residency: w } = wordsFor(profile);
-  if (profile.residency === "outstate" || profile.residency === "intl") return <div className="fact" lang={profile.lang}><p>{w[profile.residency]}</p></div>;
-  if (profile.residency !== "visa") return null;
+  const { residency: w, aid } = wordsFor(profile);
   return (
     <div className="fact" lang={profile.lang}>
-      <p><strong>{w.alertTitle}</strong>{w.alert}</p>
-      <p>{w.estimate}</p>
-      <details><summary>{w.steps}</summary><ul className="ticks">{w.list.map((s) => <li key={s}>{s}</li>)}</ul>
-        <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
+      {profile.residency === "outstate" || profile.residency === "intl" ? <p>{w[profile.residency]}</p> : null}
+      {profile.residency === "visa" && <>
+        <p><strong>{w.alertTitle}</strong>{w.alert}</p>
+        <p>{w.estimate}</p>
+        <details><summary>{w.steps}</summary><ul className="ticks">{w.list.map((s) => <li key={s}>{s}</li>)}</ul>
+          <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
+      </>}
+      <p><strong>{aid.meritTitle}</strong>{aid.merit}</p>
+      <p><strong>{aid.athleticTitle}</strong>{aid.athletic}</p>
     </div>
   );
 }
@@ -46,6 +49,7 @@ export function AidNote({ profile }) {
     <div className="fact" lang={profile.lang}>
       <p><strong>{w.title}</strong>{w.text}</p>
       <p>{w.cosigner} {w.exceptions} <Out href={SOURCES.aid}>{w.source}</Out></p>
+      <p>{w.parentFinance}</p>
     </div>
   );
 }
