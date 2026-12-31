@@ -77,3 +77,9 @@ def test_dual_enrollment_plan_for_virginia():
 def test_a_school_with_nothing_still_gets_a_roadmap():
     body = web.post("/api/plan", json={**ANSWERS, "programs": []}).json()
     assert body["roadmap"] and all(y["classes"] == [] for y in body["years"])
+
+
+def test_cost_has_housing_and_size_for_the_yearly_total():
+    body = web.get("/api/cost?college=234076&college=110635").json()
+    assert body["housing_checked_on"] >= "2026-12-31"
+    assert all(c["housing"] > 5000 and c["students"] > 1000 for c in body["colleges"])

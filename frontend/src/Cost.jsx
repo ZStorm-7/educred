@@ -1,22 +1,21 @@
 import { useState } from "react";
-import { get, useLoad } from "./api.js";
-import { STATES, amount, day, dollars, hasExams, shortName } from "./profile.js";
+import { useCost } from "./api.js";
+import { amount, day, dollars, hasExams, shortName } from "./profile.js";
 import { Choices, Failed, Out, Waiting } from "./ui.jsx";
 import { usePlan } from "./Plan.jsx";
+import { ApplyCosts, YearCosts } from "./Applying.jsx";
+import { AidNote, ResidencyNotes, ResidencyPicker } from "./Residency.jsx";
+import { loanChanges, noFederalAid, paysInState, tuitionFor } from "./insights.js";
+import { wordsFor } from "./insightText.js";
 
 const EXAM_FEES = "https://apcentral.collegeboard.org/exam-administration-ordering-scores/ordering-fees/exam-fees";
 const FULL_FEE = 99, REDUCED_FEE = 53;   // College Board, exams in May 2027
 const YEAR = 30, SEMESTER = 15;          // credits in a normal college year and semester
 
-export const useCost = (profile) => {
-  const query = [`cip=${encodeURIComponent(profile.major?.cip ?? "")}`, ...profile.colleges.map((c) => `college=${c.id}`)].join("&");
-  return useLoad((o) => get(`/api/cost?${query}`, o), query);
-};
-
 // What the credits would cost if the student paid for them one by one
-export function worth(college, credits, home) {
-  const tuition = home && college.state === home ? college.tuition_in : college.tuition_out ?? college.tuition_in;
-  return { tuition, inState: college.state === home, credits,
+export function worth(college, credits, profile) {
+  const tuition = tuitionFor(college, profile);
+  return { tuition, inState: paysInState(college, profile), credits,
     value: tuition == null ? null : Math.round((tuition / YEAR) * credits / 100) * 100,
     semester: tuition != null && credits >= SEMESTER ? Math.round(tuition / 2 / 100) * 100 : null };
 }
@@ -44,15 +43,21 @@ export default function Cost({ profile, change, catalog }) {
           {plan.data.ib.length > 0 && " IB exam fees are different. Ask your IB coordinator."}</p>
       </section>
 
+      <ApplyCosts profile={profile} change={change} plan={plan.data} catalog={catalog} />
+
+      <section><h2 lang={profile.lang}>{wordsFor(profile).residency.title}</h2>
+        <ResidencyPicker profile={profile} change={change} />
+        <ResidencyNotes profile={profile} /></section>
+
+      {rows.length > 0 && <YearCosts profile={profile} change={change} rows={rows} checkedOn={cost.data.housing_checked_on} />}
+
       <section><h2>What your credit is worth</h2>
         {rows.length === 0 ? <p>Add colleges to your list to see this. <a href="#/questions">Edit answers</a></p> : <>
-          {!profile.state && <p className="controls"><span><label htmlFor="home">Where do you live?</label>
-            <select id="home" value="" onChange={(e) => change({ state: e.target.value })}><option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}</select></span></p>}
           <table className="rules"><caption className="sr">Tuition and the value of your credit at each college</caption>
             <thead><tr><th scope="col">College</th><th scope="col">Tuition for a year</th><th scope="col">Credit that fits your major</th><th scope="col">Price of that credit</th></tr></thead>
             <tbody>{rows.map((c) => {
-              const w = c.total && worth(c, c.total.useful, profile.state);
-              const plain = worth(c, 0, profile.state);
+              const w = c.total && worth(c, c.total.useful, profile);
+              const plain = worth(c, 0, profile);
               return (
                 <tr key={c.id}><th scope="row">{c.total?.short ?? c.name}</th>
                   <td data-label="Tuition">{dollars(plain.tuition)}{c.tuition_in !== c.tuition_out && <small>{plain.inState ? "In-state price" : "Out-of-state price"}</small>}</td>
@@ -66,7 +71,7 @@ export default function Cost({ profile, change, catalog }) {
       </section>
 
       {rows.length > 0 && profile.major?.cip && <Pay rows={rows} major={profile.major.title} data={cost.data} />}
-      {rows.length > 0 && profile.major?.cip && <Loans key={profile.major.cip} rows={rows} profile={profile} />}
+      {rows.length > 0 && profile.major?.cip && <Loans key={`${profile.major.cip}${profile.residency}${profile.state}`} rows={rows} profile={profile} />}
     </>
   );
 }
@@ -116,7 +121,7 @@ function Loans({ rows, profile }) {
     if (!ready) return;
     setState({ busy: true });
     const list = await Promise.all(rows.slice(0, MOST).map(async (c) => {
-      const person = { college: c.id, major: profile.major.cip.slice(0, 5), state: profile.state, family_income: money };
+      const person = { college: c.id, major: profile.major.cip.slice(0, 5), state: profile.state, family_income: money, ...loanChanges(c, profile) };
       const early = (c.total?.useful ?? 0) >= YEAR;
       const [four, three] = await Promise.all([askGradBuddy(person).catch(() => null), early ? askGradBuddy({ ...person, graduation_time: 3 }).catch(() => null) : null]);
       const url = four?.link?.url ?? "";
@@ -128,6 +133,9 @@ function Loans({ rows, profile }) {
   return (
     <section><h2>What you might need to borrow</h2>
       <p>This part is optional. GradBuddy estimates grants, loans and payments for {rows.length === 1 ? "your college" : `${rows.length > MOST ? `your first ${MOST}` : "all your"} colleges at once`}.</p>
+      <AidNote profile={profile} />
+      {noFederalAid(profile) && <p className="warn" lang={profile.lang}>{wordsFor(profile).aid.gradbuddy}</p>}
+      {rows.slice(0, MOST).some((c) => loanChanges(c, profile).tuition) && <p className="hint" lang={profile.lang}>{wordsFor(profile).aid.price}</p>}
       <form className="loan" onSubmit={ask}>
         <div><label htmlFor="income">Family income in a year</label><input id="income" inputMode="numeric" autoComplete="off" placeholder="60,000" value={income} onChange={(e) => setIncome(e.target.value)} aria-describedby="income-note" /></div>
         <button type="submit" className="btn" disabled={!ready || state.busy}>{state.busy ? "Asking GradBuddy…" : "Compare colleges"}</button>
@@ -136,6 +144,7 @@ function Loans({ rows, profile }) {
       <div role="status">
         {state.error && <p className="warn">{state.error}</p>}
         {state.list && <Answers list={state.list} />}
+
       </div>
     </section>
   );

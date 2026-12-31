@@ -10,7 +10,10 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 - **Plan:** classes for each year, with the good, the bad, homework hours, and the credit at each college. Try a class or leave one out, and see what changes. It also says why other classes were left out
 - **Virginia:** a check of the state's Standard and Advanced Studies diplomas, and the real class list for 14 Prince William County high schools
 - **Middle school:** a road from grade 6 to grade 12, a math path check, and activities open to younger students
-- **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once
+- **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once. Also what it costs to apply, and a full year at each college with optional travel
+- **Residency and aid (optional):** in-state or out-of-state prices, including for students on a visa such as H-4, how to ask for in-state tuition, and loans without federal aid
+- **College list:** reach, target and safety tags, a tip for popular majors, and the big intro lectures your credit could skip
+- **GPA check and transfer list:** a note when a year has too many heavy classes outside your main subject, and steps for students coming from a school in another country
 - **Proof:** the college's own page, the date we read it, and whether a person has double-checked it
 - **My journey:** careers, activities, a checklist, and college numbers
 - **Compare:** two majors, or up to three saved plans, side by side
@@ -65,7 +68,7 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 |---|---|---|
 | `data/credit.json` | 2,040 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
 | `data/virginia.json` | Classes at 14 high schools, and Virginia's two main diplomas | Prince William County's 2026-27 catalog, and state rule 8VAC20-132-51 |
-| `data/colleges.json` | 2,649 colleges | College Scorecard |
+| `data/colleges.json` | 2,649 colleges, with tuition, and housing and food where reported | College Scorecard |
 | `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |
 | `data/careers.json` | 1,610 majors and their careers | NCES and BLS crosswalk; O*NET 31.1 Database (CC BY 4.0) |
 | `data/catalog.json` | 71 classes and exams, 66 activities, projects, quiz | College Board 2026 scores. Which classes fit a major, how heavy they are and the activity list are our own advice |
@@ -77,6 +80,8 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 The Cost page asks [GradBuddy](https://gradbuddy.io) for a loan estimate. The browser talks to GradBuddy directly, so family income never reaches our server and is never saved. A shared link holds the plan inside the link itself, so we don't store that either.
 
 If the AI helper is on, a student's question and plan go to Anthropic, which can keep them for up to 30 days. It's only for grades 9 to 12. We don't save questions or answers, and the plan has no name or school in it.
+
+Residency status can show someone's immigration status, so it stays in the browser. It isn't sent to our server or put in shared links, but it does print on the Summary. If a student can't use federal loans, the request to GradBuddy asks it to leave those loans out.
 
 ## Monthly check for changed rules
 
@@ -92,7 +97,10 @@ If the AI helper is on, a student's question and plan go to Anthropic, which can
 - Homework hours are our own estimate: 3, 5 or 7 a week for a light, medium or heavy class. For others we link to the College Board search.
 - IB rules aren't collected yet for MIT, Penn, Georgia Tech, Longwood, Duke, Yale and Brown.
 - Credits at colleges that count in quarters or units are converted to semester credits, so they're close estimates.
-- The Spanish summary was translated by AI. A Spanish speaker still needs to check it.
+- Application fees are official for UC and Cal State. For other colleges we use $85 until the student changes it. Travel ($1,500 a year) is our guess too.
+- In-state prices for students on a visa are an estimate. Each state decides which visas count, and most ask for at least 12 months.
+- The GPA check, major tips and lecture sizes are general advice from families and counselors, not college data.
+- The Spanish (the Summary and the new cost, residency and college list cards) was translated by AI. A Spanish speaker still needs to check it.
 - "Price of credit" is tuition divided by 30 credits. It isn't a promise of savings.
 - Educred isn't a college adviser. Always confirm with the college.
 

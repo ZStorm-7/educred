@@ -1,0 +1,51 @@
+import { STATES } from "./profile.js";
+import { SOURCES, STATUSES, noFederalAid } from "./insights.js";
+import { wordsFor } from "./insightText.js";
+import { Out } from "./ui.jsx";
+
+// Optional: home state and residency status. Used in the questions and on the Cost page.
+export function ResidencyPicker({ profile, change }) {
+  const w = wordsFor(profile).residency;
+  return (
+    <div className="residency" lang={profile.lang}>
+      <p className="lead small">{w.lead}</p>
+      <div className="pick-state"><label htmlFor="home">{w.state}</label>
+        <select id="home" value={profile.state} onChange={(e) => change({ state: e.target.value })}>
+          <option value="">{w.chooseState}</option>{STATES.map((s) => <option key={s}>{s}</option>)}</select></div>
+      <div className="choices two" role="group" aria-label={w.status}>
+        {STATUSES.map((id) => (
+          <button key={id} type="button" aria-pressed={profile.residency === id} onClick={() => change({ residency: id })}>
+            <strong>{w.options[id][0]}</strong><span>{w.options[id][1]}</span></button>
+        ))}
+      </div>
+      {profile.residency && <button type="button" className="link" onClick={() => change({ residency: "" })}>{w.clear}</button>}
+      {profile.residency && !profile.state && profile.residency !== "intl" && <p className="warn">{w.needState}</p>}
+      <p className="hint">{w.private}</p>
+    </div>
+  );
+}
+
+export function ResidencyNotes({ profile }) {
+  const { residency: w } = wordsFor(profile);
+  if (profile.residency === "outstate" || profile.residency === "intl") return <div className="fact" lang={profile.lang}><p>{w[profile.residency]}</p></div>;
+  if (profile.residency !== "visa") return null;
+  return (
+    <div className="fact" lang={profile.lang}>
+      <p><strong>{w.alertTitle}</strong>{w.alert}</p>
+      <p>{w.estimate}</p>
+      <details><summary>{w.steps}</summary><ul className="ticks">{w.list.map((s) => <li key={s}>{s}</li>)}</ul>
+        <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
+    </div>
+  );
+}
+
+export function AidNote({ profile }) {
+  const { aid: w } = wordsFor(profile);
+  if (!noFederalAid(profile)) return null;
+  return (
+    <div className="fact" lang={profile.lang}>
+      <p><strong>{w.title}</strong>{w.text}</p>
+      <p>{w.cosigner} {w.exceptions} <Out href={SOURCES.aid}>{w.source}</Out></p>
+    </div>
+  );
+}

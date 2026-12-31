@@ -26,7 +26,7 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
           <h2>What you get</h2>
           <div>
             <article className="c-sky"><h3>A plan for each year</h3><p>It fits your school, your math level and your free time. Try a class or leave one out, and see what changes.</p></article>
-            <article className="c-peach"><h3>Credit at your colleges</h3><p>Compare your dream, reach, match and safety colleges. Then see what happens if you score one point lower.</p></article>
+            <article className="c-peach"><h3>Credit at your colleges</h3><p>Compare your dream, reach, target and safety colleges. Then see what happens if you score one point lower.</p></article>
             <article className="c-butter"><h3>A list beyond classes</h3><p>Clubs, contests, projects, certificates and careers that match your major. No AP or IB at your school? You still get a plan.</p></article>
           </div>
         </section>

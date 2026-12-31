@@ -14,6 +14,9 @@ export const EMPTY = {
   diploma: null, credits: null,   // the Virginia diploma check
   must: [], skip: [],      // classes the student wants to try or leave out
   versions: [],            // up to three saved plans to compare
+  residency: "",           // optional: resident, outstate, visa or intl. Never sent or put in a link
+  sat: true, otherFee: null, travel: false, travelCost: null,   // the Cost page. null means "use our guess"
+  transfer: false,         // coming from a school in another country
   finished: false,
 };
 
@@ -98,5 +101,5 @@ export const both = (own, semester, unit) => (Math.abs(own - semester) < .05 ? a
 export const isGrade = (exam) => exam.startsWith("de_");
 export const scoreText = (exam, score) => (isGrade(exam) ? " DCBA"[score] ?? score : String(score));
 
-export const day = (iso, locale = "en-US") => new Date(`${iso}T12:00`)
-  .toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric" });
+export const day = (iso, locale = "en-US", month = "long") => new Date(`${iso}T12:00`)
+  .toLocaleDateString(locale, { month, day: "numeric", year: "numeric" });

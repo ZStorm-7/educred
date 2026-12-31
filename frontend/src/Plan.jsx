@@ -4,6 +4,7 @@ import { amount, hasExams, isYoung, number, question, shortName } from "./profil
 import { Flip, calm, gsap } from "./motion.js";
 import Ask from "./Ask.jsx";
 import Diploma from "./Diploma.jsx";
+import Strategy, { GpaGuard, Transfer } from "./Strategy.jsx";
 import { Choices, FIT, Failed, Out, Sheet, Waiting, color } from "./ui.jsx";
 
 export const usePlan = (profile, catalog, changes) => {
@@ -69,8 +70,10 @@ export default function Plan({ profile, change, catalog }) {
           <a className="btn" href="#/questions">Edit my answers</a></div>
       ))}
 
+      {exams && <GpaGuard profile={profile} plan={plan} onLeaveOut={leaveOut} />}
       {exams && !young && <Enough plan={plan} profile={profile} change={act} catalog={catalog} />}
       {exams && plan.totals.length > 0 && cards.length + Object.keys(profile.taken).length > 0 && <Totals plan={plan} />}
+      {!young && <Strategy profile={profile} change={change} plan={plan} />}
 
       {plan.left_out.length > 0 && (
         <section><h2>Why other classes aren't here</h2>
@@ -87,6 +90,7 @@ export default function Plan({ profile, change, catalog }) {
       )}
 
       {!young && road}
+      <Transfer profile={profile} change={change} />
       {(profile.state === "VA" || profile.school) && <Diploma plan={plan} profile={profile} change={change} catalog={catalog} />}
       {catalog.helper && !young && <Ask profile={profile} catalog={catalog} />}
 

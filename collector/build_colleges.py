@@ -21,6 +21,7 @@ FIELDS = {
     "net_price": "latest.cost.avg_net_price.overall",
     "tuition_in": "latest.cost.tuition.in_state",
     "tuition_out": "latest.cost.tuition.out_of_state",
+    "housing": "latest.cost.roomboard.oncampus",
     "earnings": "latest.earnings.10_yrs_after_entry.median",
     "math_low": "latest.admissions.sat_scores.25th_percentile.math",
     "math_high": "latest.admissions.sat_scores.75th_percentile.math",
@@ -55,7 +56,7 @@ while len(colleges) < total:
 
 colleges.sort(key=lambda c: c["name"])
 result = {"source": "https://collegescorecard.ed.gov/data/",
-          "checked_on": str(date.today()), "colleges": colleges}
+          "checked_on": str(date.today()), "housing_checked_on": str(date.today()), "colleges": colleges}
 Path("data/colleges.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
 print(f"Saved {len(colleges)} of {total} colleges")
 

@@ -3,7 +3,8 @@ import { EMPTY, upgrade } from "./profile.js";
 // A shared plan lives inside the link itself, after the #. Browsers never send
 // that part to a server, so there is nothing for us to store.
 const KEYS = ["grade", "programs", "state", "major", "family", "offered", "taken", "math", "language", "limit", "time",
-  "guess", "priority", "most", "scores", "grades", "diploma", "credits", "kinds", "saved", "done", "lang", "must", "skip"];
+  "guess", "priority", "most", "scores", "grades", "diploma", "credits", "kinds", "saved", "done", "lang", "must", "skip",
+  "sat", "otherFee", "travel", "travelCost", "transfer"];   // residency is left out on purpose: it can show immigration status
 
 export function makeLink(profile) {
   const small = Object.fromEntries(KEYS.map((k) => [k, profile[k]]));
@@ -42,6 +43,8 @@ export function readLink(code) {
       grades: table(p.grades, (g) => Array.isArray(g) && g.length < 8 && g.every((n) => whole(n, 9, 12) !== null)),
       diploma: pick(p.diploma, ["advanced", "standard"], null),
       credits: p.credits ? table(p.credits, (n) => typeof n === "number" && n >= 0 && n <= 12) : null,
+      sat: p.sat !== false, travel: p.travel === true, transfer: p.transfer === true,
+      otherFee: whole(p.otherFee, 0, 99999), travelCost: whole(p.travelCost, 0, 99999),
       kinds: texts(p.kinds, 20), saved: texts(p.saved, 60), done: texts(p.done, 60), lang: pick(p.lang, ["en", "es"], "en"),
     };
   } catch {

@@ -8,7 +8,7 @@ const WORDS = [
   ["Elective credit", "Credit that counts toward the total but doesn't replace a class your major needs."],
   ["Semester and quarter", "Two ways to split a year. Three quarter credits are worth two semester credits."],
   ["Prerequisite", "A class you have to finish before another one."],
-  ["Reach, match and safety", "Colleges that are hard, likely and very likely to admit you. A good list has all three."],
+  ["Reach, target and safety", "Colleges that are hard, likely and very likely to admit you. A good list has all three."],
   ["GPA", "The average of your grades, often from 0 to 4."],
   ["Verified credit", "In Virginia, credit for a class where you also passed a state test."],
   ["FAFSA", "The form families fill out in grade 12 to get money for college."],

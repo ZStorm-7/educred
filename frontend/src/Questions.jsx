@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { get, useLoad } from "./api.js";
 import { STATES, hasExams, isGrade, isYoung, percent, scoreText, shortName } from "./profile.js";
 import { Scenery, Sides } from "./Plants.jsx";
+import { ResidencyPicker } from "./Residency.jsx";
+import { wordsFor } from "./insightText.js";
 import Search from "./Search.jsx";
 import { Logo, Out } from "./ui.jsx";
 
@@ -9,7 +11,7 @@ const LANGUAGES = [["spanlang", "Spanish"], ["french", "French"], ["german", "Ge
   ["chinese", "Chinese"], ["japanese", "Japanese"], ["italian", "Italian"], ["", "None of these"]];
 const GROUPS = [
   ["reach", "Reach", "Hard to get into, but worth a try"],
-  ["match", "Match", "Your grades are close to their usual students"],
+  ["match", "Target", "Your grades are close to their usual students"],
   ["safety", "Safety", "You're likely to get in and would be happy there"],
 ];
 
@@ -39,6 +41,7 @@ export default function Questions({ profile, change, catalog, onDone }) {
     ["dream", "What's your dream college?", Dream],
     ["others", "Which other colleges are you thinking about?", Others],
     profile.colleges.length > 1 && ["rank", "Put your colleges in order", Rank],
+    ["residency", wordsFor(profile).residency.question, ResidencyPicker],
     advanced && ["offered", "Which of these can you take?", Offered],
     advanced && ["taken", "Which exams or college classes have you finished?", Taken],
     ["math", "What math class are you in now?", Pick, {
@@ -277,7 +280,7 @@ function Others({ profile, change }) {
         ))}
       </div>
       <p className="lead small">{GROUPS.find(([id]) => id === group)[2]}.</p>
-      <Search key={group} label={`Add a ${group} college`} placeholder="Type a college name" url="/api/colleges?q=" show={(c) => shortName(c.name)}
+      <Search key={group} label={`Add a ${group === "match" ? "target" : group} college`} placeholder="Type a college name" url="/api/colleges?q=" show={(c) => shortName(c.name)}
         detail={placeOf} nothing="No college found. Try its full name." onPick={(c) => change(add(profile, c, group))} />
       {mine.map((c) => <Chosen key={c.id} college={c} onRemove={() => change(drop(profile, c.id))} />)}
       <div className="aside c-sky">

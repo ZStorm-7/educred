@@ -18,7 +18,8 @@ from pydantic import BaseModel, Field
 from backend import helper, planner
 
 DATA = Path(__file__).parent.parent / "data" / "colleges.json"
-COLLEGES = json.loads(DATA.read_text(encoding="utf-8"))["colleges"]
+COLLEGE_DATA = json.loads(DATA.read_text(encoding="utf-8"))
+COLLEGES = COLLEGE_DATA["colleges"]
 CAREER_DATA = json.loads(DATA.with_name("careers.json").read_text(encoding="utf-8"))
 CAREERS = CAREER_DATA["careers"]
 MAJORS = CAREER_DATA["majors"]
@@ -163,9 +164,9 @@ def pay(cip, college_id):
 
 @app.get("/api/cost")
 def cost(cip: str = "", college: list[int] = Query(default=[], max_length=20)):
-    """Tuition and pay for the student's colleges. The student's own details aren't sent."""
-    keep = ("id", "name", "state", "tuition_in", "tuition_out", "net_price")
-    return {"source": PAY["source"], "checked_on": PAY["checked_on"], "nation": PAY["nation"].get(cip.replace(".", "")[:4]),
+    """Tuition, housing and pay for the student's colleges. The student's own details aren't sent."""
+    keep = ("id", "name", "state", "students", "tuition_in", "tuition_out", "housing", "net_price")
+    return {"source": PAY["source"], "checked_on": PAY["checked_on"], "housing_checked_on": COLLEGE_DATA["housing_checked_on"], "nation": PAY["nation"].get(cip.replace(".", "")[:4]),
             "colleges": [{**{k: BY_ID[i][k] for k in keep}, "pay": pay(cip, i)} for i in dict.fromkeys(college) if i in BY_ID]}
 
 

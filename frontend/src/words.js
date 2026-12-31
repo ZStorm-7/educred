@@ -13,7 +13,7 @@ export const WORDS = {
     print: "Print or save as PDF", copy: "Copy a link to this plan", copied: "Copied. Paste it in a message or email.", link: "Copy this link",
     shareNote: "Anyone with the link can see your answers, including exam scores. The link holds the plan, so we don't store it.",
     grade: "Grade", major: "Major", colleges: "Colleges", noColleges: "None chosen yet", taken: "Exams taken",
-    groups: { dream: "dream", reach: "reach", match: "match", safety: "safety" },
+    groups: { dream: "dream", reach: "reach", match: "target", safety: "safety" },
     other: "Other classes that help", credit: "Credit to expect", college: "College", expected: "Expected", lower: "One point lower",
     price: "Price of credit that fits your major", read: "Rules read on", unknown: "Unknown", both,
     priceNote: "The price is a year's tuition divided by 30 credits. It only becomes savings if the credit lets you finish early or pay for fewer classes.",
@@ -21,7 +21,7 @@ export const WORDS = {
     askClasses: (list) => `Can I take ${list} here, and what comes first?`,
     askBusy: "Is my busiest year too much with everything else I do?",
     askLower: (n, college) => `If my scores are a point lower, I could lose ${n} credits at ${college}. Is there a safer choice?`,
-    askColleges: "Is my list of reach, match and safety colleges balanced for my grades?",
+    askColleges: "Is my list of reach, target and safety colleges balanced for my grades?",
     askNeither: "Which honors classes should I take, and can I study for an exam on my own?",
     foot: "Made with Educred, a student project. Credit rules come from official pages and haven't all been double-checked. Confirm with the college.",
     families: {}, classes: {},
@@ -31,9 +31,9 @@ export const WORDS = {
     print: "Imprimir o guardar como PDF", copy: "Copiar un enlace a este plan", copied: "Copiado. Pégalo en un mensaje o correo.", link: "Copia este enlace",
     shareNote: "Cualquier persona con el enlace puede ver tus respuestas, incluso tus notas de examen. El plan va dentro del enlace, así que no lo guardamos.",
     grade: "Grado", major: "Carrera universitaria", colleges: "Universidades", noColleges: "Ninguna todavía", taken: "Exámenes hechos",
-    groups: { dream: "soñada", reach: "difícil", match: "buena opción", safety: "segura" },
+    groups: { dream: "soñada", reach: "difícil", match: "objetivo", safety: "segura" },
     other: "Otras clases que ayudan", credit: "Créditos que puedes esperar", college: "Universidad", expected: "Esperado", lower: "Con un punto menos",
-    price: "Precio de los créditos útiles para tu carrera", read: "Reglas leídas el", unknown: "No se sabe",
+    price: "Precio de los créditos para tu carrera", read: "Reglas leídas el", unknown: "No se sabe",
     both: (own, semester, unit) => {
       const say = (n, many) => `${Number.isInteger(n) ? n : n.toFixed(1)} ${n === 1 ? ONE[many] ?? many : many}`;
       return Math.abs(own - semester) < .05 ? say(own, UNITS[unit] ?? unit) : `${say(Math.round(semester * 10) / 10, "créditos semestrales")} (${say(own, UNITS[unit] ?? unit)})`;

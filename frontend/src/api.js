@@ -7,6 +7,11 @@ async function read(reply) {
 
 export const get = (url, options) => fetch(url, options).then(read);
 
+export const useCost = (profile) => {
+  const query = [`cip=${encodeURIComponent(profile.major?.cip ?? "")}`, ...profile.colleges.map((c) => `college=${c.id}`)].join("&");
+  return useLoad((o) => get(`/api/cost?${query}`, o), query);
+};
+
 export const post = (url, body, options) =>
   fetch(url, {
     method: "POST",

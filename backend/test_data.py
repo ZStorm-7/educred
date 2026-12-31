@@ -1,4 +1,5 @@
 """Checks the data files. A missing link or an impossible score stops the build."""
+import json
 from datetime import date
 from pathlib import Path
 from typing import Literal
@@ -65,3 +66,8 @@ def test_page_refresh_finds_missing_courses():
     names, numbers = pages_for(["odu"])["https://www.odu.edu/academics/academic-records/score-analysis/ap-ib"]
     assert names == {"Old Dominion"} and "121N" in numbers
     assert missing({"121N", "999X"}, "BIOL 121N and more") == ["999X"]
+
+
+def test_every_college_with_rules_has_a_housing_price():
+    colleges = {c["id"]: c for c in json.loads((planner.DATA / "colleges.json").read_text(encoding="utf-8"))["colleges"]}
+    assert all(1000 < colleges[c["id"]]["housing"] < 50000 for c in planner.CREDIT["colleges"])

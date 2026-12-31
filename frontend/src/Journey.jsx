@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { get, useLoad } from "./api.js";
 import { isYoung, day, dollars, percent, shortName } from "./profile.js";
+import { noFederalAid } from "./insights.js";
+import { wordsFor } from "./insightText.js";
 import { Out, Waiting } from "./ui.jsx";
 
 const PREP = { 5: "Usually needs a graduate degree", 4: "Usually needs a bachelor's degree", 3: "Usually needs training or a two-year degree",
@@ -30,7 +32,9 @@ export default function Journey({ profile, change, catalog }) {
   const [moreCareers, setMoreCareers] = useState(false);
   const list = suggestions(profile, catalog);
   const flip = (field, name) => change({ [field]: profile[field].includes(name) ? profile[field].filter((n) => n !== name) : [...profile[field], name] });
-  const mine = [...(STEPS[profile.grade] ?? []), ...profile.saved];
+  const noAid = noFederalAid(profile);
+  const steps = (STEPS[profile.grade] ?? []).map((s) => (noAid && s.includes("FAFSA") ? wordsFor(profile).journeyAid : s));
+  const mine = [...steps, ...profile.saved];
   const careers = major.data?.careers ?? [];
   const finished = mine.filter((m) => profile.done.includes(m)).length;
 
@@ -43,7 +47,7 @@ export default function Journey({ profile, change, catalog }) {
         <p>{finished} of {mine.length} done</p>
         <ul className="todo">{mine.map((m) => (
           <li key={m}><label><input type="checkbox" checked={profile.done.includes(m)} onChange={() => flip("done", m)} /><span>{m}</span></label></li>))}</ul>
-        {profile.grade === 12 && <p><Out href="https://studentaid.gov/h/apply-for-aid/fafsa">Start the FAFSA</Out></p>}
+        {profile.grade === 12 && !noAid && <p><Out href="https://studentaid.gov/h/apply-for-aid/fafsa">Start the FAFSA</Out></p>}
         {profile.saved.length === 0 && <p className="hint">Add something from the activities below to see it here.</p>}
       </section>
 
