@@ -1,7 +1,7 @@
 """Checks the web addresses the site uses."""
 from fastapi.testclient import TestClient
 
-from backend.main import app
+from backend.main import BY_ID, app, fit_category
 
 web = TestClient(app)
 ANSWERS = dict(grade=10, family="life", math="algebra2", programs=["ap"], offered=["bio", "chem", "stats", "psych", "lang"],
@@ -37,6 +37,31 @@ def test_major_page_lists_careers_with_sources():
 def test_suggestions_stay_in_the_state_and_range():
     found = web.get("/api/suggest?state=VA&group=safety").json()
     assert found and all(c["state"] == "VA" and c["admission_rate"] >= .75 for c in found)
+
+
+def test_uc_campuses_are_test_blind_even_without_sat_percentiles():
+    assert fit_category(BY_ID[110635], 1600) == "test_blind"
+
+
+def test_selective_college_remains_a_reach_above_its_score_range():
+    assert fit_category(BY_ID[234076], 1600) == "reach"
+
+
+def test_match_colleges_returns_only_scored_target_and_safety_results():
+    reply = web.get("/api/match-colleges?sat=1600&state=VA")
+    assert reply.status_code == 200
+    found = reply.json()
+    assert found and len(found) <= 12
+    assert all(c["state"] == "VA" and c["fit"] in {"target", "safety"} for c in found)
+    assert all(c["math_low"] is not None and c["reading_low"] is not None for c in found)
+    assert 234076 not in {c["id"] for c in found}
+    covered = [c["covered"] for c in found]
+    assert covered == sorted(covered, reverse=True)
+
+
+def test_high_score_with_middle_admission_rate_is_a_target_fallback():
+    college = dict(name="College", math_low=500, math_high=600, reading_low=500, reading_high=600, admission_rate=.3)
+    assert fit_category(college, 1250) == "target"
 
 
 def test_credit_rules_only_for_covered_colleges():

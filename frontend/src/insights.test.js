@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { applicationCosts, canTransfer, crowdedMajor, gpaRisks, lectureSkips, loanChanges, majorTip, noFederalAid, paysInState, retag, systemOf, tuitionFor, yearCost } from "./insights.js";
+import { ACT_TO_SAT, applicationCosts, canTransfer, crowdedMajor, fitCategory, gpaRisks, lectureSkips, loanChanges, majorTip, noFederalAid, paysInState, retag, satEquivalent, satRange, scorePosition, systemOf, tuitionFor, yearCost } from "./insights.js";
 import { INSIGHTS } from "./insightText.js";
 import { EMPTY, question } from "./profile.js";
 import { makeLink, readLink } from "./share.js";
@@ -106,6 +106,43 @@ test("residency never leaves the browser in a link or a plan request", () => {
   assert.equal(back.residency, "");
   assert.deepEqual([back.travel, back.travelCost, back.transfer, back.sat, back.otherFee], [true, 900, true, false, 0]);
   assert.ok(!("residency" in question(mine, catalog)));
+});
+
+/* SAT/ACT fit */
+test("ACT composite concordance maps to bounded SAT totals", () => {
+  assert.equal(Object.keys(ACT_TO_SAT).length, 36);
+  assert.equal(satEquivalent("act", 36), 1590);
+  assert.equal(satEquivalent("act", 1), 400);
+  assert.equal(satEquivalent("act", 37), null);
+  assert.equal(satEquivalent("sat", 1200), 1200);
+  assert.equal(satEquivalent("sat", 399), null);
+});
+
+test("college fit uses combined percentiles, test-blind campuses, and the reach cap", () => {
+  const uc = { name: "University of California-Berkeley", math_low: null, reading_low: null };
+  const selective = { name: "Selective College", math_low: 600, math_high: 700, reading_low: 600, reading_high: 700, admission_rate: .19 };
+  const broad = { ...selective, name: "Broad College", admission_rate: .3 };
+  assert.equal(fitCategory(uc, 1600), "test_blind");
+  assert.equal(scorePosition(uc, 1600), "test_blind");
+  assert.equal(fitCategory({ ...broad, math_low: null }, 1200), "unreported");
+  assert.deepEqual(satRange(broad), { low: 1200, high: 1400 });
+  assert.equal(scorePosition(broad, 1100), "below");
+  assert.equal(scorePosition(broad, 1300), "within");
+  assert.equal(scorePosition(broad, 1500), "above");
+  assert.equal(fitCategory(selective, 1600), "reach");
+  assert.equal(fitCategory(broad, 1500), "target");   // Target fallback unless Reach or Safety
+  assert.equal(fitCategory({ ...broad, admission_rate: .4 }, 1400), "safety");
+});
+
+test("anticipated test type and score survive shared links and invalid scores are rejected", () => {
+  globalThis.location = { origin: "https://x.test", pathname: "/" };
+  const mine = student({ testType: "act", testScore: 34 });
+  const link = makeLink(mine).split("shared/")[1];
+  assert.deepEqual([readLink(link).testType, readLink(link).testScore], ["act", 34]);
+  const invalid = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({
+    grade: 10, testType: "sat", testScore: 1601,
+  })))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  assert.deepEqual([readLink(invalid).testType, readLink(invalid).testScore], ["sat", null]);
 });
 
 /* College tags and majors */
