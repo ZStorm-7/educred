@@ -38,7 +38,7 @@ export default function How({ catalog }) {
           <article className="card"><h3>Credit has limits</h3><p>Some colleges cap it. AP and IB in the same subject usually count once.</p></article>
           <article className="card"><h3>Saving money takes a full semester</h3><p>Most full-time students pay the same for four classes or five. You save when you finish early.</p></article>
           <article className="card"><h3>Dual Enrollment depends on the state</h3><p>Virginia and Florida publish which classes transfer. We have those two so far.</p></article>
-          <article className="card"><h3>Your school matters too</h3><p>For {Object.keys(catalog.virginia.schools).length} high schools in {catalog.virginia.districts.map((d) => d.name).join(" and ")}, Virginia, we know which classes they offer and in which grades. For others, you choose.</p></article>
+          <article className="card"><h3>Your school matters too</h3><p>For {catalog.virginia.districts.filter((d) => !d.countywide).reduce((n, d) => n + d.schools.length, 0)} Virginia high schools we know which classes they offer and in which grades. For {catalog.virginia.districts.filter((d) => d.countywide).length} more counties we have the county's list. Everyone else chooses.</p></article>
           <article className="card"><h3>Rules change</h3><p>Every rule shows its page and the day we read it. Check again before you send scores.</p></article>
         </div></section>
 

@@ -49,6 +49,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-31 | Added colleges near the student, from our idea, using College Scorecard map positions | Server and frontend tests and a browser check with a pretend location |
 | 2026-12-31 | Added an optional college minor | Compared with every possible plan on 30 small cases with a minor |
 | 2026-12-31 | Added class lists for 5 Stafford County high schools from the county's course guide | The build script checks every course number, school code and grade against the guide. **A student or counselor there needs to confirm it** |
+| 2026-12-31 | Added county-wide class lists for six more Virginia counties | The build script stops if a class isn't in the county's saved guide. Claude read the matched lines. **No person has checked them yet** |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

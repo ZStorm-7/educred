@@ -9,10 +9,11 @@ const plural = (n) => `${n} credit${n === 1 ? "" : "s"}`;
 export default function Diploma({ plan, profile, change, catalog }) {
   const [editing, setEditing] = useState(false);
   const { diplomas, also, diploma_url, diploma_read_on, districts } = catalog.virginia;
-  const district = districts.find((d) => d.schools.includes(profile.school))?.name;
+  // only the counties whose guides say their AP Economics class covers the state's requirement
+  const district = districts.find((d) => d.econ && d.schools.includes(profile.school))?.name;
   const kind = profile.diploma ?? "advanced";
   const have = { ...guessed(profile.grade), ...profile.credits };
-  const adds = planned(plan, { hasLanguage: Boolean(profile.language), econInPlan: Boolean(profile.school) });
+  const adds = planned(plan, { hasLanguage: Boolean(profile.language), econInPlan: Boolean(district) });
   const { rows, left } = check(diplomas[kind], have, adds);
   const missing = rows.filter((r) => r.left > 0);
   const years = plan.roadmap.filter((y) => y.grade >= 9).length;

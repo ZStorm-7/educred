@@ -15,7 +15,7 @@ test("a location is used first, then the state, then nothing", () => {
 });
 
 test("states without our extras are told so", () => {
-  assert.match(stateOffers("VA", 17, catalog).join(), /diploma check, and class lists/);
+  assert.match(stateOffers("VA", 17, catalog).join(), /diploma check, and class lists for 2 county/);
   const ohio = stateOffers("OH", 0, catalog).join();
   assert.match(ohio, /No credit rules/);
   assert.match(ohio, /No diploma check/);

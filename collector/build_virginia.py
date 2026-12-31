@@ -1,4 +1,4 @@
-"""Build data/virginia.json: two counties' class lists, and the state's diploma rules.
+"""Build data/virginia.json: class lists for Virginia counties, and the state's diploma rules.
 
 Pilot: Prince William County Public Schools, 2026-27. Its public catalog says which
 high schools offer each class and in which grades. We keep only the classes our
@@ -10,6 +10,8 @@ teaches only the first college semester of those, and our credit rules are for b
 import json
 import re
 from pathlib import Path
+
+from virginia_counties import county_lists
 
 SITE = "https://catalog.pwcs.edu"
 
@@ -212,9 +214,14 @@ def main():
         assert sum(s["verified"] for s in subjects) == 5
         diplomas[key] = dict(name=name, credits=total, verified=5, subjects=subjects)
     other = stafford(known)
-    districts = [dict(name="Prince William County", year="2026-27", source_url=f"{SITE}/courses", read_on="2026-12-30", schools=sorted(schools)),
-                 dict(name="Stafford County", year="2026-27", source_url=STAFFORD_URL, read_on="2026-12-31", schools=sorted(other))]
-    out = dict(districts=districts, schools={**dict(sorted(schools.items())), **other}, classes=classes,
+    districts = [dict(name="Prince William County", year="2026-27", source_url=f"{SITE}/courses", read_on="2026-12-30", schools=sorted(schools), econ=True),
+                 dict(name="Stafford County", year="2026-27", source_url=STAFFORD_URL, read_on="2026-12-31", schools=sorted(other), econ=True)]
+    everyone = {**dict(sorted(schools.items())), **other}
+    for county, found in county_lists(known):
+        pick = f"Any {county['name']} high school"
+        everyone[pick] = found
+        districts.append(dict(name=county["name"], year="2026-27", source_url=county["url"], read_on="2026-12-31", schools=[pick], countywide=True))
+    out = dict(districts=districts, schools=everyone, classes=classes,
                diplomas=diplomas, also=ALSO, diploma_read_on="2026-12-30",
                diploma_url="https://law.lis.virginia.gov/admincode/title8/agency20/chapter132/section51/")
     Path("data/virginia.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

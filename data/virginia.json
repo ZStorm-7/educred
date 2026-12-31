@@ -20,7 +20,8 @@
     "Potomac High School",
     "Unity Reed High School",
     "Woodbridge High School"
-   ]
+   ],
+   "econ": true
   },
   {
    "name": "Stafford County",
@@ -33,7 +34,68 @@
     "Mountain View High School",
     "North Stafford High School",
     "Stafford High School"
-   ]
+   ],
+   "econ": true
+  },
+  {
+   "name": "Henrico County",
+   "year": "2026-27",
+   "source_url": "https://academicplanningguide.henricoschools.us/high-school-courses",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Any Henrico County high school"
+   ],
+   "countywide": true
+  },
+  {
+   "name": "Montgomery County",
+   "year": "2026-27",
+   "source_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5355/Mcps/63298a5d-eb68-471f-9514-d5a06f88ed2b/High_School_Program_of_Studies.pdf?disposition=inline",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Any Montgomery County high school"
+   ],
+   "countywide": true
+  },
+  {
+   "name": "Williamsburg-James City County",
+   "year": "2026-27",
+   "source_url": "https://wjccschools.org/wp-content/uploads/2026/01/2026-27-Program-of-Studies.pdf",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Any Williamsburg-James City County high school"
+   ],
+   "countywide": true
+  },
+  {
+   "name": "Pittsylvania County",
+   "year": "2026-27",
+   "source_url": "https://cdnsm5-ss18.sharpschool.com/UserFiles/Servers/Server_83467/Image/Departments/Instruction/Secondary/PCS%20High%20School%20Course%20Selection%20Guide%202026%20-%202027.pdf",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Any Pittsylvania County high school"
+   ],
+   "countywide": true
+  },
+  {
+   "name": "Spotsylvania County",
+   "year": "2026-27",
+   "source_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2843/Spotsylvania_Hs/876a02d8-9f77-40a6-8d91-d2b90c754be8/26-27_HS-Course-Pathways.pdf?disposition=inline",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Any Spotsylvania County high school"
+   ],
+   "countywide": true
+  },
+  {
+   "name": "Frederick County",
+   "year": "2026-27",
+   "source_url": "https://courses26-27.frederickcountyschoolsva.net/",
+   "read_on": "2026-12-31",
+   "schools": [
+    "Any Frederick County high school"
+   ],
+   "countywide": true
   }
  ],
  "schools": {
@@ -2051,6 +2113,1050 @@
     12
    ],
    "csp": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Any Henrico County high school": {
+   "seminar": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "research": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "apush": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "world": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "euro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcbc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "compgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "afam": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "micro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "macro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "precalc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csa": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys1": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys2": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "physcm": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "arthist": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art2d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "music": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "french": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "german": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "latin": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "spanlit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chinese": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Any Montgomery County high school": {
+   "seminar": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "research": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "apush": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "world": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "euro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcbc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "compgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "afam": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "precalc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csa": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "physcm": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "physcem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art2d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "french": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_hist": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_calc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_psych": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_prog": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Any Williamsburg-James City County high school": {
+   "seminar": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "research": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "apush": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "micro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "macro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "afam": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "precalc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csa": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys1": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys2": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "arthist": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art2d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art3d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "music": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_eng": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_calc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "de_stats": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Any Pittsylvania County high school": {
+   "lang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "apush": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "world": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "euro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "compgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "micro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "macro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcbc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csa": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "arthist": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "latin": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Any Spotsylvania County high school": {
+   "seminar": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "research": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "apush": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "euro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "hug": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "micro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "macro": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "psych": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "afam": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "precalc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcbc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csa": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys1": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys2": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "art2d": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "draw": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "music": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "french": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "german": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "latin": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "Any Frederick County high school": {
+   "seminar": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lang": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "lit": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "apush": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "world": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "usgov": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "precalc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcab": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "calcbc": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "stats": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csa": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "csp": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "bio": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "chem": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "env": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys1": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "phys2": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "music": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "french": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "latin": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "spanlang": [
     9,
     10,
     11,

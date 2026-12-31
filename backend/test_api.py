@@ -101,11 +101,14 @@ def test_school_grades_are_followed():
 
 
 def test_virginia_catalog_is_complete():
-    assert len(VIRGINIA["schools"]) == 19 == sum(len(d["schools"]) for d in VIRGINIA["districts"])
+    assert len(VIRGINIA["schools"]) == 25 == sum(len(d["schools"]) for d in VIRGINIA["districts"])
     for classes in VIRGINIA["schools"].values():
         assert classes and all(set(g) <= {9, 10, 11, 12} and g for g in classes.values())
-        assert not {"de_bio", "de_chem"} & set(classes)   # one semester only, half of what our credit rules need
-    for district in VIRGINIA["districts"]:   # only Stafford lists both semesters of college calculus
+    for district in VIRGINIA["districts"]:
+        if district.get("countywide"):
+            continue
+        assert all(not {"de_bio", "de_chem"} & set(VIRGINIA["schools"][s]) for s in district["schools"])   # one semester only there
+    for district in (d for d in VIRGINIA["districts"] if not d.get("countywide")):   # only Stafford lists both semesters of college calculus
         has = [("de_calc" in VIRGINIA["schools"][s]) for s in district["schools"]]
         assert all(has) if district["name"] == "Stafford County" else not any(has)
 

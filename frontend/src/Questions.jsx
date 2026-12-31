@@ -367,13 +367,13 @@ function Offered({ profile, change, catalog }) {
         <button type="button" aria-pressed={!all} onClick={() => all && change({ offered: ids })}><strong>Let me choose</strong></button>
       </div>
       {(!profile.state || profile.state === "VA") && <div className="aside c-sky">
-        <label htmlFor="school">Go to school in {districts.map((d) => d.name).join(" or ")}, Virginia? Pick your high school</label>
+        <label htmlFor="school">Go to school in Virginia? Pick your high school or county</label>
         <select id="school" value={profile.school} onChange={(e) => pickSchool(e.target.value)}>
           <option value="">Not on this list</option>{districts.map((d) => <optgroup key={d.name} label={d.name}>{d.schools.map((s) => <option key={s}>{s}</option>)}</optgroup>)}
         </select>
         <p className="hint">{mine
-          ? `Done. We'll use the ${profile.offered.length} classes the ${mine.year} catalog lists for ${profile.school}, in the grades it allows. Cambridge classes and some Dual Enrollment classes aren't in Educred yet.`
-          : "We've added two county school systems so far. We hope to add more."} {(mine ? [mine] : districts).map((d) => <span key={d.name}><Out href={d.source_url}>{mine ? "See the catalog" : `${d.name} catalog`}</Out> </span>)}</p>
+          ? mine.countywide ? `These are the ${profile.offered.length} classes the ${mine.name} ${mine.year} guide lists. Your school may not offer all of them, so untap any it doesn't, and tap any we missed.` : `Done. We'll use the ${profile.offered.length} classes the ${mine.year} catalog lists for ${profile.school}, in the grades it allows. Cambridge classes and some Dual Enrollment classes aren't in Educred yet.`
+          : `We've added ${districts.length} county school systems so far. We hope to add more.`} {mine && <Out href={mine.source_url}>See the catalog</Out>}</p>
       </div>}
       {!all && <>
         <p className="hint">Untap the ones your school doesn't have. {profile.offered.length} chosen.</p>
