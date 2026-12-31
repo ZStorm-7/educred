@@ -67,7 +67,7 @@ const va = { id: UVA, state: "VA", tuition_in: 20000, tuition_out: 60000, housin
 const pa = { id: CMU, state: "PA", tuition_in: 68000, tuition_out: 68000, housing: 18000, students: 7000 };
 const ca = { id: UCLA, state: "CA", tuition_in: 15000, tuition_out: 50000, housing: null, students: 33000 };
 
-test("H-4 and other non-citizens with 18 months in the state get the in-state price at home only", () => {
+test("H-4 students who select the eligible estimate get the in-state price at home only", () => {
   const h4 = student({ residency: "visa" });
   assert.equal(tuitionFor(va, h4), 20000);
   assert.equal(paysInState(va, h4), true);
