@@ -40,6 +40,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-30 | Built an AI helper (Claude) that answers questions about a plan. It's off until we add a key | 6 tests with a pretend AI service. **We haven't tried it with the real one yet, so we need to read its answers before we turn it on** |
 | 2026-12-30 | Added a feedback link (Formaloo) and a script that reads college pages again (Firecrawl) | The link is off until we make the form. The script read 2 real pages |
 | 2026-12-30 | Drafted a user testing guide and a demo video plan (`docs/`) | We need to rewrite the video in our own words and fill in what testers really said |
+| 2026-12-30 | Added 64 IB rules for Mary Washington and Christopher Newport | A script checks course numbers against the saved pages. **No person has checked them yet** |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

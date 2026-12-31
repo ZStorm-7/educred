@@ -95641,7 +95641,7 @@
    "factor": 1,
    "cap": null,
    "note": "NOTMJ on Mary Washington's list means elective credit that can't count toward a major.",
-   "has_ib": false,
+   "has_ib": true,
    "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-advanced-placement-ap-credit/",
    "policy_year": "Read December 2026",
    "checked_on": "2026-12-30",
@@ -97076,6 +97076,710 @@
      "policy_year": "Read December 2026",
      "verified": false,
      "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_bio": 4
+     },
+     "kind": "credit",
+     "credits": 4.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "BIOL 121",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_bio": 5
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "BIOL 121",
+       "elective": false
+      },
+      {
+       "name": "BIOL 132",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_bus": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "BUAD 105",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_chem": 4
+     },
+     "kind": "credit",
+     "credits": 4.0,
+     "note": "The college may give CHEM 105A and 107A (8 credits) instead.",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CHEM 111",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_chem": 5
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CHEM 111",
+       "elective": false
+      },
+      {
+       "name": "CHEM 112",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_cs": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CPSC NOTMJ",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_cs": 5
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CPSC 110",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_cs": 7
+     },
+     "kind": "credit",
+     "credits": 7.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CPSC 110",
+       "elective": false
+      },
+      {
+       "name": "CPSC 220",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_econ": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ECON 201B",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_film": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 245",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_geo": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "GEOG NOTMJ",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_glopol": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PSCI 102A",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_hist": 4
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "HIST 131",
+       "elective": false
+      },
+      {
+       "name": "HIST 132",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_englit": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 205",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_eng": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 205",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_frenb": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FREN 201A",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_frenb": 5
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FREN 202A",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_frenb": 6
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "You can also skip FREN 202.",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FREN 311",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_frenb": 7
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "You can also skip FREN 202.",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FREN 311",
+       "elective": false
+      },
+      {
+       "name": "FREN 312",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_spanb": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "SPAN 201A",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_spanb": 5
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "SPAN 202A",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_spanb": 6
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "You can also skip SPAN 202.",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "SPAN 312",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_spanb": 7
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "You can also skip SPAN 202.",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "SPAN 312",
+       "elective": false
+      },
+      {
+       "name": "SPAN 306",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_mathai": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MATH 120",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_mathaa": 4
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MATH 121",
+       "elective": false
+      },
+      {
+       "name": "MATH 122",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_music": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MUSC NOTMJ",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_phil": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PHIL NOTMJ",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_phys": 4
+     },
+     "kind": "credit",
+     "credits": 4.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PHYS 101",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_phys": 5
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PHYS 101",
+       "elective": false
+      },
+      {
+       "name": "PHYS 102",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_psych": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PSYC 100",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_anth": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ANTH 101",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_art": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ARTS 105",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/",
+     "policy_year": "Read December 2026",
+     "verified": false,
+     "checked_on": "2026-12-30"
     }
    ]
   },
@@ -97087,8 +97791,8 @@
    "unit": "credits",
    "factor": 1,
    "cap": 60,
-   "note": "This is the newest chart we could find, and the college updates it every year. At most 60 credits can come from AP.",
-   "has_ib": false,
+   "note": "This is the newest chart we could find, and the college updates it every year. At most 60 credits can come from AP, and 60 from IB.",
+   "has_ib": true,
    "source_url": "https://cnu.edu/registrar/_pdf/cnu-advanced_placement_score_chart.pdf",
    "policy_year": "2024-2025 chart, for Fall 2025 applicants",
    "checked_on": "2026-12-30",
@@ -98500,6 +99204,766 @@
      ],
      "state": "",
      "source_url": "https://cnu.edu/registrar/_pdf/cnu-advanced_placement_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_bio": 4
+     },
+     "kind": "credit",
+     "credits": 4.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "BIOL 107",
+       "elective": false
+      },
+      {
+       "name": "BIOL 109L",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_bio": 5
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "BIOL 211",
+       "elective": false
+      },
+      {
+       "name": "BIOL 212",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_bus": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "BUSN 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_chem": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CHEM 103",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_chem": 5
+     },
+     "kind": "credit",
+     "credits": 7.0,
+     "note": "The chart says 7 or 8. The second lab counts if you don't major in chemistry or biochemistry.",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CHEM 121",
+       "elective": false
+      },
+      {
+       "name": "CHEM 242",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_cs": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CPSC 125",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_cs": 5
+     },
+     "kind": "credit",
+     "credits": 7.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CPSC 125",
+       "elective": false
+      },
+      {
+       "name": "CPSC 150",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_cs": 7
+     },
+     "kind": "credit",
+     "credits": 11.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "CPSC 125",
+       "elective": false
+      },
+      {
+       "name": "CPSC 150",
+       "elective": false
+      },
+      {
+       "name": "CPSC 250",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_econ": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ECON 202",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_geo": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "GEOG 210",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_geo": 5
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "GEOG 210",
+       "elective": false
+      },
+      {
+       "name": "GEOG 211",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_glopol": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "POLS 215",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_hist": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "HIST 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_eng": 6
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 123",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_eng": 7
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 123",
+       "elective": false
+      },
+      {
+       "name": "ENGL 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_englit": 6
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 123",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_englit": 7
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ENGL 123",
+       "elective": false
+      },
+      {
+       "name": "ENGL 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_frenb": 4
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FREN 101",
+       "elective": false
+      },
+      {
+       "name": "FREN 102",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_frenb": 5
+     },
+     "kind": "credit",
+     "credits": 12.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FREN 101",
+       "elective": false
+      },
+      {
+       "name": "FREN 102",
+       "elective": false
+      },
+      {
+       "name": "FREN 201",
+       "elective": false
+      },
+      {
+       "name": "FREN 202",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_spanb": 4
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "SPAN 101",
+       "elective": false
+      },
+      {
+       "name": "SPAN 102",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_spanb": 5
+     },
+     "kind": "credit",
+     "credits": 12.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "SPAN 101",
+       "elective": false
+      },
+      {
+       "name": "SPAN 102",
+       "elective": false
+      },
+      {
+       "name": "SPAN 201",
+       "elective": false
+      },
+      {
+       "name": "SPAN 202",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_mathaa": 4
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MATH 140",
+       "elective": false
+      },
+      {
+       "name": "MATH 240",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_mathai": 4
+     },
+     "kind": "credit",
+     "credits": 7.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MATH 125",
+       "elective": false
+      },
+      {
+       "name": "MATH 140",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_music": 4
+     },
+     "kind": "credit",
+     "credits": 1.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MUSC 209",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_music": 6
+     },
+     "kind": "credit",
+     "credits": 7.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "MUSC 209",
+       "elective": false
+      },
+      {
+       "name": "MUSC 211",
+       "elective": false
+      },
+      {
+       "name": "MUSC 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_phil": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PHIL 202",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_phys": 4
+     },
+     "kind": "credit",
+     "credits": 4.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PHYS 151",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_phys": 5
+     },
+     "kind": "credit",
+     "credits": 8.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PHYS 151",
+       "elective": false
+      },
+      {
+       "name": "PHYS 152",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_psych": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "PSYC 201",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_anth": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "ANTH 203",
+       "elective": false
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_art": 4
+     },
+     "kind": "credit",
+     "credits": 3.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FNAR 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
+     "policy_year": "2024-2025 chart, for Fall 2025 applicants",
+     "verified": false,
+     "checked_on": "2026-12-30"
+    },
+    {
+     "exams": {
+      "ib_art": 5
+     },
+     "kind": "credit",
+     "credits": 6.0,
+     "note": "",
+     "school": "",
+     "once": "",
+     "courses": [
+      {
+       "name": "FNAR 1XX",
+       "elective": true
+      }
+     ],
+     "state": "",
+     "source_url": "https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf",
      "policy_year": "2024-2025 chart, for Fall 2025 applicants",
      "verified": false,
      "checked_on": "2026-12-30"

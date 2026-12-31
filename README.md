@@ -55,13 +55,15 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 | `FIRECRAWL_API_KEY` | `python collector/refresh_pages.py yale`, which reads college pages again and lists course numbers that disappeared |
 | `SCORECARD_API_KEY` | `python collector/build_colleges.py`, which downloads the college list |
 
-The server reads settings from its environment, not from `.env`. To try the helper on your own computer, set `ANTHROPIC_API_KEY` in the same terminal before you start the server.
+**On your computer:** put the key in `.env`, then start the server with `uvicorn backend.main:app --reload --env-file .env`. `.env` never goes to GitHub.
+
+**On the live site:** in Deployxa, open the project's Environment tab, add the name and value, then redeploy.
 
 ## Data
 
 | File | What's in it | Source |
 |---|---|---|
-| `data/credit.json` | 1,976 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
+| `data/credit.json` | 2,040 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
 | `data/virginia.json` | Classes at 14 high schools, and Virginia's two main diplomas | Prince William County's 2026-27 catalog, and state rule 8VAC20-132-51 |
 | `data/colleges.json` | 2,649 colleges | College Scorecard |
 | `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |
@@ -88,7 +90,7 @@ If the AI helper is on, a student's question and plan go to Anthropic, which can
 - The school list covers one county. It leaves out Cambridge classes, and Dual Enrollment calculus, biology and chemistry, because the county teaches only the first semester of those.
 - The AI helper can be wrong, so its answers always come with links to the colleges' own pages.
 - Homework hours are our own estimate: 3, 5 or 7 a week for a light, medium or heavy class. For others we link to the College Board search.
-- IB rules aren't collected yet for MIT, Penn, Georgia Tech, Longwood, Mary Washington, Christopher Newport, Duke, Yale and Brown.
+- IB rules aren't collected yet for MIT, Penn, Georgia Tech, Longwood, Duke, Yale and Brown.
 - Credits at colleges that count in quarters or units are converted to semester credits, so they're close estimates.
 - The Spanish summary was translated by AI. A Spanish speaker still needs to check it.
 - "Price of credit" is tuition divided by 30 credits. It isn't a promise of savings.

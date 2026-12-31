@@ -171,7 +171,7 @@ world | 5 | HIST 125, HIST 126 | 6
 "umw": dict(
     name="University of Mary Washington", short="Mary Washington", raw="umw.md", year="Read December 2026",
     ap="https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-advanced-placement-ap-credit/",
-    ib="", unit="credits", factor=1, cap=None,
+    ib="https://academics.umw.edu/registrar/transfer-information/transferring-credit-ap-ib-or-previous-coursework/freshmen-international-baccalaureate-ib-credit/", unit="credits", factor=1, cap=None,
     note="NOTMJ on Mary Washington's list means elective credit that can't count toward a major.",
     rows="""
 precalc | 3 | MATH 111 | 3
@@ -241,12 +241,44 @@ apush | 3 | ~HIST NOTMJ | 3
 apush | 4 | HIST 131, HIST 132 | 6
 world | 3 | ~HIST NOTMJ | 3
 world | 4 | HIST 112 | 3
+ib_bio | 4 | BIOL 121 | 4
+ib_bio | 5 | BIOL 121, BIOL 132 | 8
+ib_bus | 4 | BUAD 105 | 3
+ib_chem | 4 | CHEM 111 | 4 | The college may give CHEM 105A and 107A (8 credits) instead.
+ib_chem | 5 | CHEM 111, CHEM 112 | 8
+ib_cs | 4 | ~CPSC NOTMJ | 3
+ib_cs | 5 | CPSC 110 | 3
+ib_cs | 7 | CPSC 110, CPSC 220 | 7
+ib_econ | 4 | ECON 201B | 3
+ib_film | 4 | ENGL 245 | 3
+ib_geo | 4 | ~GEOG NOTMJ | 3
+ib_glopol | 4 | PSCI 102A | 3
+ib_hist | 4 | HIST 131, HIST 132 | 6
+ib_englit | 4 | ENGL 205 | 3
+ib_eng | 4 | ENGL 205 | 3
+ib_frenb | 4 | FREN 201A | 3
+ib_frenb | 5 | FREN 202A | 3
+ib_frenb | 6 | FREN 311 | 3 | You can also skip FREN 202.
+ib_frenb | 7 | FREN 311, FREN 312 | 6 | You can also skip FREN 202.
+ib_spanb | 4 | SPAN 201A | 3
+ib_spanb | 5 | SPAN 202A | 3
+ib_spanb | 6 | SPAN 312 | 3 | You can also skip SPAN 202.
+ib_spanb | 7 | SPAN 312, SPAN 306 | 6 | You can also skip SPAN 202.
+ib_mathai | 4 | MATH 120 | 3
+ib_mathaa | 4 | MATH 121, MATH 122 | 8
+ib_music | 4 | ~MUSC NOTMJ | 3
+ib_phil | 4 | ~PHIL NOTMJ | 3
+ib_phys | 4 | PHYS 101 | 4
+ib_phys | 5 | PHYS 101, PHYS 102 | 8
+ib_psych | 4 | PSYC 100 | 3
+ib_anth | 4 | ANTH 101 | 3
+ib_art | 4 | ARTS 105 | 3
 """),
 
 "cnu": dict(
     name="Christopher Newport University", short="Christopher Newport", raw="cnu.md", year="2024-2025 chart, for Fall 2025 applicants",
-    ap="https://cnu.edu/registrar/_pdf/cnu-advanced_placement_score_chart.pdf", ib="", unit="credits", factor=1, cap=60,
-    note="This is the newest chart we could find, and the college updates it every year. At most 60 credits can come from AP.",
+    ap="https://cnu.edu/registrar/_pdf/cnu-advanced_placement_score_chart.pdf", ib="https://cnu.edu/registrar/_pdf/cnu-ib_score_chart.pdf", unit="credits", factor=1, cap=60,
+    note="This is the newest chart we could find, and the college updates it every year. At most 60 credits can come from AP, and 60 from IB.",
     rows="""
 afam | 3 | ~ENGL 2XX | 3
 arthist | 3 | FNAR 201 | 3
@@ -307,6 +339,38 @@ usgov | 3 | POLS 101 | 3
 apush | 3 | HIST 121 | 3
 apush | 5 | HIST 121, HIST 122 | 6
 world | 3 | HIST 112 | 3
+ib_bio | 4 | BIOL 107, BIOL 109L | 4
+ib_bio | 5 | BIOL 211, BIOL 212 | 8
+ib_bus | 4 | ~BUSN 1XX | 3
+ib_chem | 4 | CHEM 103 | 3
+ib_chem | 5 | CHEM 121, CHEM 242 | 7 | The chart says 7 or 8. The second lab counts if you don't major in chemistry or biochemistry.
+ib_cs | 4 | CPSC 125 | 3
+ib_cs | 5 | CPSC 125, CPSC 150 | 7
+ib_cs | 7 | CPSC 125, CPSC 150, CPSC 250 | 11
+ib_econ | 4 | ECON 202 | 3
+ib_geo | 4 | GEOG 210 | 3
+ib_geo | 5 | GEOG 210, GEOG 211 | 6
+ib_glopol | 4 | POLS 215 | 3
+ib_hist | 4 | ~HIST 1XX | 3
+ib_eng | 6 | ENGL 123 | 3
+ib_eng | 7 | ENGL 123, ~ENGL 1XX | 6
+ib_englit | 6 | ENGL 123 | 3
+ib_englit | 7 | ENGL 123, ~ENGL 1XX | 6
+ib_frenb | 4 | FREN 101, FREN 102 | 6
+ib_frenb | 5 | FREN 101, FREN 102, FREN 201, FREN 202 | 12
+ib_spanb | 4 | SPAN 101, SPAN 102 | 6
+ib_spanb | 5 | SPAN 101, SPAN 102, SPAN 201, SPAN 202 | 12
+ib_mathaa | 4 | MATH 140, MATH 240 | 8
+ib_mathai | 4 | MATH 125, MATH 140 | 7
+ib_music | 4 | MUSC 209 | 1
+ib_music | 6 | MUSC 209, MUSC 211, ~MUSC 1XX | 7
+ib_phil | 4 | PHIL 202 | 3
+ib_phys | 4 | PHYS 151 | 4
+ib_phys | 5 | PHYS 151, PHYS 152 | 8
+ib_psych | 4 | PSYC 201 | 3
+ib_anth | 4 | ANTH 203 | 3
+ib_art | 4 | ~FNAR 1XX | 3
+ib_art | 5 | ~FNAR 1XX | 6
 """),
 
 "richmond": dict(
