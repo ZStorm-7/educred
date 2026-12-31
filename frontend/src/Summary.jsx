@@ -7,6 +7,7 @@ import { worth } from "./Cost.jsx";
 import { range } from "./Applying.jsx";
 import { TRAVEL, amountOr, applicationCosts, canTransfer, majorTip, noFederalAid, yearCost } from "./insights.js";
 import { wordsFor } from "./insightText.js";
+import { virginiaCheck } from "./eligibility.js";
 import { WORDS } from "./words.js";
 import { makeLink } from "./share.js";
 
@@ -75,7 +76,7 @@ function Costs({ profile, plan, catalog, cost, say }) {
     <section className="costs"><h2>{w.costs}</h2>
       <p><strong>{w.apply(apply.count, range(apply.low, apply.high, w.to))}</strong> ({apply.lines.map((l) => `${say.apply.lines[l.id]} ${range(l.low, l.high, w.to)}`).join("; ")})</p>
       {years.length > 0 && <p><strong>{w.year}</strong> {years.map(({ c, y }) => `${name(c)} ${y.total == null ? say.year.missing : dollars(y.total)}${y.total != null && y.housing == null ? ` (${w.noHousing})` : ""}`).join("; ")}. {years.some(({ y }) => y.travel > 0) && w.withTravel(dollars(amountOr(profile.travelCost, TRAVEL)))}</p>}
-      {profile.residency === "visa" && <p><strong>{w.billing}</strong> {say.residency.alert}</p>}
+      {profile.residency === "visa" && !["no", "unclear"].includes(virginiaCheck(profile.va)) && <p><strong>{w.billing}</strong> {say.residency.alert}</p>}
       {noFederalAid(profile) && <p>{w.aid}</p>}
     </section>
   );

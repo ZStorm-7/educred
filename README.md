@@ -12,6 +12,7 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 - **Middle school:** a road from grade 6 to grade 12, a math path check, and activities open to younger students
 - **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once. Also what it costs to apply, and a full year at each college with optional travel
 - **Residency and aid (optional):** in-state or out-of-state prices, including for students on a visa such as H-4, how to ask for in-state tuition, and loans without federal aid
+- **Virginia tuition check and scholarships:** a first screening for students on a visa, and what five national scholarships ask for. Neither is a decision
 - **College list:** reach, target and safety tags, a tip for popular majors, and the big intro lectures your credit could skip
 - **GPA check and transfer list:** a note when a year has too many heavy classes outside your main subject, and steps for students coming from a school in another country
 - **Proof:** the college's own page, the date we read it, and whether a person has double-checked it

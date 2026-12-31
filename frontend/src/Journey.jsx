@@ -33,8 +33,9 @@ export default function Journey({ profile, change, catalog }) {
   const list = suggestions(profile, catalog);
   const flip = (field, name) => change({ [field]: profile[field].includes(name) ? profile[field].filter((n) => n !== name) : [...profile[field], name] });
   const noAid = noFederalAid(profile);
-  const steps = (STEPS[profile.grade] ?? []).map((s) => (noAid && s.includes("FAFSA") ? wordsFor(profile).journeyAid : s));
-  const mine = [...steps, ...profile.saved];
+  // Each line is saved under its normal name, so the saved list never says why the words changed
+  const mine = [...(STEPS[profile.grade] ?? []), ...profile.saved];
+  const label = (step) => (noAid && step.includes("FAFSA") ? wordsFor(profile).journeyAid : step);
   const careers = major.data?.careers ?? [];
   const finished = mine.filter((m) => profile.done.includes(m)).length;
 
@@ -46,7 +47,7 @@ export default function Journey({ profile, change, catalog }) {
       <section><h2>My list for grade {profile.grade}</h2>
         <p>{finished} of {mine.length} done</p>
         <ul className="todo">{mine.map((m) => (
-          <li key={m}><label><input type="checkbox" checked={profile.done.includes(m)} onChange={() => flip("done", m)} /><span>{m}</span></label></li>))}</ul>
+          <li key={m}><label><input type="checkbox" checked={profile.done.includes(m)} onChange={() => flip("done", m)} /><span>{label(m)}</span></label></li>))}</ul>
         {profile.grade === 12 && !noAid && <p><Out href="https://studentaid.gov/h/apply-for-aid/fafsa">Start the FAFSA</Out></p>}
         {profile.saved.length === 0 && <p className="hint">Add something from the activities below to see it here.</p>}
       </section>

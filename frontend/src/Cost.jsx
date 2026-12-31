@@ -4,6 +4,7 @@ import { amount, day, dollars, hasExams, shortName } from "./profile.js";
 import { Choices, Failed, Out, Waiting } from "./ui.jsx";
 import { usePlan } from "./Plan.jsx";
 import { ApplyCosts, YearCosts } from "./Applying.jsx";
+import { Scholarships } from "./Eligibility.jsx";
 import { AidNote, ResidencyNotes, ResidencyPicker } from "./Residency.jsx";
 import { loanChanges, noFederalAid, paysInState, tuitionFor } from "./insights.js";
 import { wordsFor } from "./insightText.js";
@@ -47,7 +48,9 @@ export default function Cost({ profile, change, catalog }) {
 
       <section><h2 lang={profile.lang}>{wordsFor(profile).residency.title}</h2>
         <ResidencyPicker profile={profile} change={change} />
-        <ResidencyNotes profile={profile} /></section>
+        <ResidencyNotes profile={profile} change={change} /></section>
+
+      <Scholarships profile={profile} />
 
       {rows.length > 0 && <YearCosts profile={profile} change={change} rows={rows} checkedOn={cost.data.housing_checked_on} />}
 
@@ -71,7 +74,7 @@ export default function Cost({ profile, change, catalog }) {
       </section>
 
       {rows.length > 0 && profile.major?.cip && <Pay rows={rows} major={profile.major.title} data={cost.data} />}
-      {rows.length > 0 && profile.major?.cip && <Loans key={`${profile.major.cip}${profile.residency}${profile.state}`} rows={rows} profile={profile} />}
+      {rows.length > 0 && profile.major?.cip && <Loans key={`${profile.major.cip}${profile.residency}${profile.state}${JSON.stringify(profile.va)}`} rows={rows} profile={profile} />}
     </>
   );
 }
@@ -132,6 +135,7 @@ function Loans({ rows, profile }) {
   };
   return (
     <section><h2>What you might need to borrow</h2>
+      {profile.residency === "intl" ? <><AidNote profile={profile} /><p>{wordsFor(profile).aid.noEstimate}</p></> : <>
       <p>This part is optional. GradBuddy estimates grants, loans and payments for {rows.length === 1 ? "your college" : `${rows.length > MOST ? `your first ${MOST}` : "all your"} colleges at once`}.</p>
       <AidNote profile={profile} />
       {noFederalAid(profile) && <p className="warn" lang={profile.lang}>{wordsFor(profile).aid.gradbuddy}</p>}
@@ -144,8 +148,8 @@ function Loans({ rows, profile }) {
       <div role="status">
         {state.error && <p className="warn">{state.error}</p>}
         {state.list && <Answers list={state.list} />}
-
       </div>
+      </>}
     </section>
   );
 }

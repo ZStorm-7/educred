@@ -1,3 +1,5 @@
+import { virginiaCheck } from "./eligibility.js";
+
 // The math and rules behind application costs, residency, college tags and the GPA check.
 // Everything here is plain functions, so insights.test.js can check each one.
 
@@ -26,9 +28,11 @@ export const STATUSES = ["resident", "outstate", "visa", "intl"];
 export const onVisa = (profile) => profile.residency === "visa" || profile.residency === "intl";
 export const noFederalAid = onVisa;
 
-// With no answer we keep the old rule: the home state's price at home.
+// With no answer we keep the old rule: the home state's price at home. In Virginia, a student on a visa
+// who did the check gets the in-state price only if the check found a way to it.
+const ruledOut = (college, profile) => profile.residency === "visa" && college.state === "VA" && ["no", "unclear"].includes(virginiaCheck(profile.va));
 export const paysInState = (college, profile) => Boolean(profile.state) && college.state === profile.state
-  && profile.residency !== "outstate" && profile.residency !== "intl";
+  && profile.residency !== "outstate" && profile.residency !== "intl" && !ruledOut(college, profile);
 
 export const tuitionFor = (college, profile) => (paysInState(college, profile)
   ? college.tuition_in : college.tuition_out ?? college.tuition_in);
@@ -65,7 +69,7 @@ export function applicationCosts(profile, plan, catalog) {
 /* A year at one college, before aid. "college" comes from /api/cost */
 export function yearCost(college, profile) {
   const tuition = tuitionFor(college, profile);
-  const away = Boolean(profile.state) && college.state !== profile.state;
+  const away = profile.residency === "intl" || (Boolean(profile.state) && college.state !== profile.state);
   const travel = away && profile.travel ? amountOr(profile.travelCost, TRAVEL) : 0;
   return { tuition, housing: college.housing ?? null, away, travel, inState: paysInState(college, profile),
     total: tuition == null ? null : tuition + (college.housing ?? 0) + travel };

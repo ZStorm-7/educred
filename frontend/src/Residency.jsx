@@ -2,6 +2,8 @@ import { STATES } from "./profile.js";
 import { SOURCES, STATUSES, noFederalAid } from "./insights.js";
 import { wordsFor } from "./insightText.js";
 import { Out } from "./ui.jsx";
+import { VirginiaCheck } from "./Eligibility.jsx";
+import { virginiaCheck } from "./eligibility.js";
 
 // Optional: home state and residency status. Used in the questions and on the Cost page.
 export function ResidencyPicker({ profile, change }) {
@@ -25,18 +27,20 @@ export function ResidencyPicker({ profile, change }) {
   );
 }
 
-export function ResidencyNotes({ profile }) {
+export function ResidencyNotes({ profile, change }) {
   const { residency: w } = wordsFor(profile);
   if (profile.residency === "outstate" || profile.residency === "intl") return <div className="fact" lang={profile.lang}><p>{w[profile.residency]}</p></div>;
   if (profile.residency !== "visa") return null;
-  return (
+  const out = profile.state === "VA" && ["no", "unclear"].includes(virginiaCheck(profile.va));
+  return (<>
+    {profile.state === "VA" && change && <VirginiaCheck profile={profile} change={change} />}
     <div className="fact" lang={profile.lang}>
-      <p><strong>{w.alertTitle}</strong>{w.alert}</p>
-      <p>{w.estimate}</p>
+      {!out && <p><strong>{w.alertTitle}</strong>{w.alert}</p>}
+      <p>{out ? w.outShown : w.estimate}</p>
       <details><summary>{w.steps}</summary><ul className="ticks">{w.list.map((s) => <li key={s}>{s}</li>)}</ul>
         <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
     </div>
-  );
+  </>);
 }
 
 export function AidNote({ profile }) {

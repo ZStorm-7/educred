@@ -44,6 +44,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-31 | Added application costs, residency and visa rules, a year-by-college price with travel, college tags and major tips, a GPA check and a transfer checklist, from a spec based on college admissions videos. All of it is in English and Spanish | 19 new frontend tests and 2 new server tests. Checked at phone and computer sizes, and the Summary prints on one page in both languages. **A Spanish speaker needs to check the new Spanish** |
 | 2026-12-31 | Checked the spec's prices and visa rules against official pages, and changed what didn't match (UC charges visa holders $95, and in-state tuition depends on the state) | Links are on the Cost page. **We need to ask a counselor or residency office about the H-4 advice** |
 | 2026-12-31 | Added housing and food prices for 1,694 colleges | Downloaded from College Scorecard. A test checks that all 70 colleges with credit rules have one |
+| 2026-12-31 | Reviewed the merged code and fixed privacy and price mistakes in shared links. Added a Virginia in-state tuition check and a scholarship list from official pages | Frontend tests and a browser check. **A residency office or counselor needs to confirm the tuition check** |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".

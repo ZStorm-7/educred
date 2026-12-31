@@ -47,7 +47,7 @@ export function YearCosts({ profile, change, rows, checkedOn }) {
   return (
     <section lang={profile.lang}><h2>{w.title}</h2>
       <p>{w.lead}</p>
-      {!profile.state ? <p className="hint">{w.needState}</p> : !away ? <p className="hint">{w.nothingAway}</p> : <>
+      {!profile.state && profile.residency !== "intl" ? <p className="hint">{w.needState}</p> : !away ? <p className="hint">{w.nothingAway}</p> : <>
         <div className="loan"><Check checked={profile.travel} onChange={(travel) => change({ travel })}>{w.toggle}</Check>
           {profile.travel && <Money id="travel" label={w.cost} value={profile.travelCost} usual={TRAVEL} onChange={(travelCost) => change({ travelCost })} />}</div>
         {profile.travel && <p className="hint">{w.note}</p>}</>}

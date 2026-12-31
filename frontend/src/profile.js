@@ -16,6 +16,7 @@ export const EMPTY = {
   versions: [],            // up to three saved plans to compare
   residency: "",           // optional: resident, outstate, visa or intl. Never sent or put in a link
   sat: true, otherFee: null, travel: false, travelCost: null,   // the Cost page. null means "use our guess"
+  va: {},                  // the Virginia tuition check. Never sent or put in a link
   transfer: false,         // coming from a school in another country
   finished: false,
 };

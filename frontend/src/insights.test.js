@@ -104,7 +104,7 @@ test("residency never leaves the browser in a link or a plan request", () => {
   assert.ok(!Buffer.from(code, "base64url").toString().includes("residency"));
   const back = readLink(code);
   assert.equal(back.residency, "");
-  assert.deepEqual([back.travel, back.travelCost, back.transfer, back.sat, back.otherFee], [true, 900, true, false, 0]);
+  assert.deepEqual([back.travel, back.travelCost, back.transfer, back.sat, back.otherFee], [true, 900, false, false, 0]);
   assert.ok(!("residency" in question(mine, catalog)));
 });
 
