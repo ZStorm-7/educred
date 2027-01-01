@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { countVisit } from "./analytics.js";
 import { get, useLoad } from "./api.js";
 import { EMPTY, EXAMPLE, load, save } from "./profile.js";
 import { readLink } from "./share.js";
@@ -59,6 +60,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", move);
   }, []);
   useEffect(() => save(mine), [mine]);
+  useEffect(() => countVisit(where), [where]);
 
   const answers = example ?? mine;
   const known = catalog.data?.families[answers.family];
@@ -118,7 +120,7 @@ export default function App() {
       <Edge />
       <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
         <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} <a href="#/how">{es?.how ?? "How it works"}</a></p>
-        <p>{es?.privacy ?? "Your answers are saved only in this browser. To work out a plan, your grade, class and college choices are sent to our server, which doesn't keep them. Your state is sent to suggest colleges and for Dual Enrollment rules. If you tap Use my location, a rounded location is sent to find colleges and isn't saved on our server. Family income on the Cost page goes only to GradBuddy."}</p>
+        <p>{es?.privacy ?? "Your answers are saved only in this browser, and in any link you choose to share. To work out a plan, your grade, class and college choices and any AP or IB scores are sent to our server, which doesn't keep them. Your state is sent to suggest colleges and for Dual Enrollment rules. If you search for colleges by test score, your SAT score (or the SAT match for your ACT score) is sent too. If you tap Use my location, a rounded location is sent to find colleges and isn't saved on our server. Family income on the Cost page goes only to GradBuddy. We count page visits with Umami, which uses no cookies. It gets the page name, your type of device and your country, not your answers."}</p>
         {catalog.data.feedback && <p><Out href={catalog.data.feedback}>{es?.feedback ?? "Tell us what you think"}</Out></p>}
         {!example && <button type="button" className="link" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}
       </div></footer>

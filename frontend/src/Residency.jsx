@@ -42,7 +42,7 @@ export function ResidencyNotes({ profile, change }) {
           <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
       </>}
       <p><strong>{aid.meritTitle}</strong>{aid.merit}</p>
-      <p><strong>{aid.athleticTitle}</strong>{aid.athletic}</p>
+      <p><strong>{aid.athleticTitle}</strong>{aid.athletic} <Out href={SOURCES.athletics}>NCAA</Out></p>
     </div>
   </>);
 }
@@ -54,7 +54,7 @@ export function AidNote({ profile }) {
     <div className="fact" lang={profile.lang}>
       <p><strong>{w.title}</strong>{w.text}</p>
       <p>{w.cosigner} {w.exceptions} <Out href={SOURCES.aid}>{w.source}</Out></p>
-      <p>{w.parentFinance}</p>
+      <p>{w.parentFinance} <Out href={SOURCES.retirementLoan}>IRS</Out>{profile.residency === "visa" && <>, <Out href={SOURCES.age21}>USCIS (H-4, age 21)</Out></>}</p>
     </div>
   );
 }

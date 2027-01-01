@@ -78,6 +78,8 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 
 ## Money and privacy
 
+We count page visits with [Umami](https://umami.is), which uses no cookies. The site sends only the page's name, never the address, because a shared link holds a student's answers. The server keeps no access log.
+
 The Cost page asks [GradBuddy](https://gradbuddy.io) for a loan estimate. The browser talks to GradBuddy directly, so family income never reaches our server and is never saved. A shared link holds the plan inside the link itself, so we don't store that either.
 
 Residency status can show someone's immigration status, so it stays in the browser. It isn't sent to our server or put in shared links, but it does print on the Summary. If a student can't use federal loans, the request to GradBuddy asks it to leave those loans out.

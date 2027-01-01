@@ -19,6 +19,10 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 
 | Date | What it helped with | How it was checked |
 |---|---|---|
+| 2026-12-31 | A teammate added SAT/ACT college matching and more aid advice for H-4 students (`feature_Uvc`) | **The teammate still needs to record any AI help used** |
+| 2026-12-31 | Claude merged `feature_Uvc` into `main`, combined the two tuition texts and fixed a missing bracket | All tests and the build pass |
+| 2026-12-31 | Checked the athletic aid, 401(k) loan and age-21 advice against NCAA, IRS and USCIS pages, and reworded two points | **A counselor still needs to check the aid advice.** Merit aid advice has no official source |
+| 2026-12-31 | Added Umami visit counting and updated the privacy note | A test shows only page names are sent |
 | 2026-12-26 | Suggested the plan, risks and features | We read it, asked for changes and approved it |
 | 2026-12-26 | Wrote the college list script, college search and first question screen. We ran them | 12 search tests |
 | 2026-12-26 | Collected 693 AP and IB credit rules from 10 colleges' own pages | A script checks course numbers against the saved pages, and a second script re-read 5 colleges. **No person has checked the rows yet** |

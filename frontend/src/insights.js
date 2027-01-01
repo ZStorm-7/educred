@@ -5,6 +5,9 @@ import { virginiaCheck } from "./eligibility.js";
 
 export const CHECKED_ON = "2026-12-31";   // when we read the pages below
 export const SOURCES = {
+  athletics: "https://www.ncaa.org/student-athletes/student-athlete-experience/core-guarantees/",
+  retirementLoan: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-loans",
+  age21: "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/faqs-for-individuals-in-h-1b-nonimmigrant-status",
   uc: "https://admissions.berkeley.edu/Apply",
   csu: "https://www.calstate.edu/apply/freshman",
   ap: "https://apstudents.collegeboard.org/sending-scores",
