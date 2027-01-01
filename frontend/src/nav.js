@@ -1,15 +1,15 @@
 // The site's map: four tabs, each with a few pages. The address of a page is "#/" and its path.
 export const GROUPS = [
-  { id: "mine", label: "My plan", pages: [["plan", "My classes"], ["plan/colleges", "My colleges"], ["plan/years", "Four years"], ["compare", "Compare"], ["proof", "Credit rules"]] },
-  { id: "money", label: "Money", pages: [["cost", "College prices"], ["calculator", "Calculator"], ["cost/applying", "Applying"], ["cost/aid", "Aid"]] },
-  { id: "next", label: "Next steps", pages: [["journey", "To-do list"], ["journey/careers", "Careers"], ["summary", "Summary"]] },
-  { id: "help", label: "Help", pages: [["how", "How it works"]] },
+  { id: "mine", label: "My plan", pages: [["plan", "My classes", "Your advanced classes, year by year"], ["plan/colleges", "My colleges", "Credit and balance at your list"], ["plan/years", "Four years", "Regular classes and diploma"], ["compare", "Compare", "Saved plans side by side"], ["proof", "Credit rules", "Where each rule comes from"]] },
+  { id: "money", label: "Money", pages: [["cost", "College prices", "What each college costs"], ["calculator", "Calculator", "Four years, credits and loans"], ["cost/applying", "Applying", "Fees and fee waivers"], ["cost/aid", "Aid", "Scholarships and residency"]] },
+  { id: "next", label: "Next steps", pages: [["journey", "To-do list", "What to do this year"], ["journey/careers", "Careers", "Jobs that match your major"], ["summary", "Summary", "Print it for your counselor"]] },
+  { id: "help", label: "Help", pages: [["how", "How it works", "How Educred works"]] },
 ];
 
 const OPEN = ["calculator", "how"];   // these work before any question is answered
 export const isOpen = (path) => OPEN.includes(path);
 
-const PAGES = GROUPS.flatMap((group) => group.pages.map(([path, label]) => ({ path, label, group })));
+const PAGES = GROUPS.flatMap((group) => group.pages.map(([path, label, about]) => ({ path, label, about, group })));
 
 // The page for an address. An unknown part after a known page falls back to that page.
 export const findPage = (where) => PAGES.find((p) => p.path === where) ?? PAGES.find((p) => p.path === where.split("/")[0]) ?? null;

@@ -3,6 +3,7 @@ import { post, useLoad } from "./api.js";
 import { amount, hasExams, isYoung, number, question, shortName } from "./profile.js";
 import { Flip, calm, gsap } from "./motion.js";
 import Diploma from "./Diploma.jsx";
+import Garden from "./Garden.jsx";
 import Strategy, { GpaGuard, Transfer } from "./Strategy.jsx";
 import { Choices, FIT, Failed, Out, Sheet, Waiting, color } from "./ui.jsx";
 import { Colleges } from "./Journey.jsx";
@@ -93,6 +94,7 @@ export default function Plan({ profile, change, catalog, tab }) {
 
       {exams && (cards.length > 0 ? <>
         {young && <section><h2>Advanced classes you could take in high school</h2></section>}
+        <Garden plan={plan} onOpen={setOpen} />
         <Schedule plan={plan} onOpen={setOpen} />
         <p className="hint hours-note">Hours are our estimate of homework in a week: 3 for a light class, 5 for a medium one and 7 for a heavy one.
           {profile.saved.length > 0 && ` Your ${profile.saved.length === 1 ? "saved activity" : `${profile.saved.length} saved activities`} could add about ${profile.saved.length * 2} more.`}</p>

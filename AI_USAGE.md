@@ -59,8 +59,17 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
 | 2027-01-01 | Added the Calculator page (four-year cost, credit savings, 529 and loan), from our spec | New tests for the money math and a browser check. The private loan rate (9%) is a guess. **We need to check the loan math against a lender's calculator, and the new Spanish with a speaker** |
 | 2027-01-01 | Sorted the pages into four tabs and made the site easier for first visits | Server and frontend tests and a browser check of every page at phone and computer sizes. **We need to watch a new user try it** |
+| 2027-01-01 | Added an "All pages" menu, sound effects made in the browser, the plan garden, new animations and a design idea list (`docs/design-ideas.md`) | Website tests, and a Chrome check at phone and computer sizes. **We need to listen to the sounds and try it on a real phone** |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".
+
+## Work and choices of our own, added January 1
+
+- One of us wrote the college fit card, the score boxes and the "other language" answer, and merged them as a pull request (December 31). **We still need to note whether any AI helped with that code.**
+- We compared visit counters, chose Umami, and set up its tracking code.
+- We set up the feedback form link, fixed it when it didn't work, and redeployed the site.
+- We asked another AI to review the site and chose which of its suggestions to use.
+- We asked for a phone check, animations, sound effects, a plan that looks unique, grouped pages and one clear menu button, and we decide which ideas in `docs/design-ideas.md` to build.
 
 ## What we still need to do ourselves
 

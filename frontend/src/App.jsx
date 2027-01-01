@@ -3,7 +3,7 @@ import { countVisit } from "./analytics.js";
 import { get, useLoad } from "./api.js";
 import { EMPTY, EXAMPLE, load, save } from "./profile.js";
 import { readLink } from "./share.js";
-import { Failed, Logo, Out, Waiting } from "./ui.jsx";
+import { Failed, Logo, Waiting } from "./ui.jsx";
 import Calculator from "./Calculator.jsx";
 import Compare from "./Compare.jsx";
 import Cost from "./Cost.jsx";
@@ -11,6 +11,7 @@ import Home from "./Home.jsx";
 import How from "./How.jsx";
 import { Edge, Scenery, Sides } from "./Plants.jsx";
 import { WORDS } from "./words.js";
+import Menu, { SoundButton } from "./Menu.jsx";
 import Journey from "./Journey.jsx";
 import Plan from "./Plan.jsx";
 import Proof from "./Proof.jsx";
@@ -113,7 +114,11 @@ export default function App() {
               <a key={group.id} href={`#/${groupHome(group, profile.finished)}`} aria-current={group === page.group ? "true" : undefined}>{say(group.id, group.label)}</a>
             ))}
           </nav>
-          <a className="quiet" href="#/questions" onClick={() => setExample(null)}>{example || !profile.finished ? es?.begin ?? "Start my plan" : es?.edit ?? "Edit answers"}</a>
+          <div className="tools">
+            <a className="btn soft small-btn quiet" href="#/questions" onClick={() => setExample(null)}>{example || !profile.finished ? es?.begin ?? "Start my plan" : es?.edit ?? "Edit answers"}</a>
+            <SoundButton es={es} />
+            <Menu es={es} answered={profile.finished} onEdit={() => setExample(null)} current={page.path} />
+          </div>
         </div>
       </header>
       {page.group.pages.length > 1 && (
@@ -127,19 +132,23 @@ export default function App() {
         <aside className="notice" lang={es ? "es" : undefined} aria-label={shared ? "Shared plan" : "Example plan"}><span className="wrap">{shared ? es?.shared ?? "Someone shared this plan with you. Changes you make here aren't saved." : es?.example ?? "This is an example: a ninth grader who wants to study computer science."}
           <button type="button" className="link" onClick={start}>{es?.start ?? "Start my own plan"}</button></span></aside>
       )}
+      <div className="vine no-print" aria-hidden="true" />
       <Scenery />
       <Sides quiet />
       <main id="main" key={name} tabIndex={-1} className="wrap page">
         {needsAnswers ? <NeedsAnswers label={page.label} onStart={start} onExample={() => setExample(EXAMPLE)} />
           : <Screen profile={profile} change={change} catalog={catalog.data} tab={tab} />}
-        {next && <p className="next no-print" lang={es ? "es" : undefined}><a className="btn soft" href={`#/${next.path}`}>{es?.next ?? "Next"}: {say(next.path, next.label)} →</a></p>}
+        {next && <a className="next no-print" lang={es ? "es" : undefined} href={`#/${next.path}`}>
+          <span><small>{es?.next ?? "Next"}</small><strong>{say(next.path, next.label)}</strong>{!es && <small>{next.about}</small>}</span><b aria-hidden="true">→</b></a>}
       </main>
       <Edge />
       <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
-        <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} <a href="#/how">{es?.how ?? "How it works"}</a></p>
-        <p>{es?.privacy ?? "Your answers are saved only in this browser, and in any link you choose to share. To work out a plan, your grade, class and college choices and any AP or IB scores are sent to our server, which doesn't keep them. Your state is sent to suggest colleges and for Dual Enrollment rules. If you search for colleges by test score, your SAT score (or the SAT match for your ACT score) is sent too. If you tap Use my location, a rounded location is sent to find colleges and isn't saved on our server. Family income on the College prices page goes only to GradBuddy. We count page visits with Umami, which uses no cookies. It gets the page name, your type of device and your country, not your answers."}</p>
-        {catalog.data.feedback && <p><Out href={catalog.data.feedback}>{es?.feedback ?? "Tell us what you think"}</Out></p>}
-        {!example && <button type="button" className="link" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}
+        <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} </p>
+        <div className="foot-buttons"><a className="btn soft small-btn" href="#/how">{es?.how ?? "How it works"}</a>
+          {catalog.data.feedback && <a className="btn soft small-btn" href={catalog.data.feedback} target="_blank" rel="noreferrer">{es?.feedback ?? "Tell us what you think"}<span className="sr"> (opens in a new tab)</span></a>}
+          {!example && <button type="button" className="btn soft small-btn" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}</div>
+        <details className="privacy"><summary>{es ? "Privacidad: qué se guarda y qué se envía" : "Privacy: what we save and send"}</summary>
+          <p>{es?.privacy ?? "Your answers are saved only in this browser, and in any link you choose to share. To work out a plan, your grade, class and college choices and any AP or IB scores are sent to our server, which doesn't keep them. Your state is sent to suggest colleges and for Dual Enrollment rules. If you search for colleges by test score, your SAT score (or the SAT match for your ACT score) is sent too. If you tap Use my location, a rounded location is sent to find colleges and isn't saved on our server. Family income on the College prices page goes only to GradBuddy. We count page visits with Umami, which uses no cookies. It gets the page name, your type of device and your country, not your answers."}</p></details>
       </div></footer>
     </>
   );
