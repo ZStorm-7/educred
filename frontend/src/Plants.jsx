@@ -143,9 +143,24 @@ export function Sides({ quiet = false }) {
   );
 }
 
-export const Edge = () => (
-  <svg className="edge" viewBox="0 -22 1600 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{EDGE.map((p, i) => <Plant key={i} plant={p} />)}</svg>
-);
+// The strip of meadow grows when it scrolls into view
+export function Edge() {
+  const box = useRef(null);
+  useEffect(() => {
+    if (calm() || !window.IntersectionObserver) return undefined;
+    let watch;
+    const area = gsap.context(() => {
+      const growing = grow(box.current, gsap.timeline({ paused: true }));
+      watch = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { growing.play(); watch.disconnect(); } });
+      watch.observe(box.current);
+    }, box);
+    return () => { watch.disconnect(); area.revert(); };
+  }, []);
+  return <svg ref={box} className="edge" viewBox="0 -22 1600 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g className="breeze">{EDGE.map((p, i) => <Plant key={i} plant={p} />)}</g></svg>;
+}
+
+// A few seeds drifting up on the breeze
+export const Seeds = () => <div className="seeds" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>;
 
 // A repeating drawing of loose sprigs, ferns and flowers. It sits behind the page, so it's kept faint.
 const LOOSE = [

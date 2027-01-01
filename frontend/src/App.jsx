@@ -118,7 +118,7 @@ export default function App() {
       )}
       <Scenery />
       <Sides quiet />
-      <main id="main" tabIndex={-1} className="wrap page">
+      <main id="main" key={where} tabIndex={-1} className="wrap page">
         <Screen profile={profile} change={change} catalog={catalog.data} />
       </main>
       <Edge />

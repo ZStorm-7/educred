@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { EXAMPLE, shortName } from "./profile.js";
 import { Logo, Out } from "./ui.jsx";
 import { Schedule, usePlan } from "./Plan.jsx";
-import { Edge, Scenery, Sides } from "./Plants.jsx";
+import { Edge, Scenery, Seeds, Sides } from "./Plants.jsx";
 import { SplitText, calm, gsap } from "./motion.js";
 import Growth from "./Growth.jsx";
 
@@ -59,6 +59,7 @@ function Hero({ started, onStart, onExample, onContinue }) {
     <section className="hero" ref={box}>
       <div className="halo" aria-hidden="true" />
       <Sides />
+      <Seeds />
       <header className="wrap hero-bar"><Logo />
         <nav aria-label="Main"><a href="#/how">How it works</a>{started && <button type="button" className="btn soft" onClick={onContinue}>Open my plan</button>}</nav></header>
       <div className="wrap hero-text">
