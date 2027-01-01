@@ -20,6 +20,10 @@ export const EMPTY = {
   va: {},                  // the Virginia tuition check. Never sent or put in a link
   testType: "", testScore: null,  // optional anticipated SAT or ACT score
   transfer: false,         // coming from a school in another country
+  // The High School Fit card and "Other language". All of these stay in this browser: none go in a shared link
+  customLanguage: "",
+  gpa: null, gpaScale: "4.0", extraCredits: 0,
+  ibDiploma: false, ecTier: "", sportLevel: "none",   // ecTier "" means: go by the saved activities
   finished: false,
 };
 
@@ -76,10 +80,13 @@ export function question(profile, catalog, changes = {}) {
     grades: p.grades ?? {}, taken: p.taken, languages: p.language ? languageExams(p.language) : [],
     colleges: p.colleges.map((c) => c.id), limit: p.limit ?? (p.grade <= 8 ? 2 : 3), most: p.most ?? null, guess: p.guess ?? 4,
     scores: p.scores, time: p.time ?? "some", priority: p.priority ?? "best",
+    // Only the name, for the roadmap. GPA and the other fit answers are never sent
+    customLanguage: p.language === "other" ? (p.customLanguage ?? "").trim() : "",
   };
 }
 
 function languageExams(language) {
+  if (language === "other") return [];   // no AP or IB exam for it in our catalog
   if (language === "spanlang") return ["spanlang", "spanlit", "ib_spanb"];
   if (language === "french") return ["french", "ib_frenb"];
   return [language];
