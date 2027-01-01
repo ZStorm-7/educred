@@ -61,6 +61,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2027-01-01 | Sorted the pages into four tabs and made the site easier for first visits | Server and frontend tests and a browser check of every page at phone and computer sizes. **We need to watch a new user try it** |
 | 2027-01-01 | Added an "All pages" menu, sound effects made in the browser, the plan garden, new animations and a design idea list (`docs/design-ideas.md`) | Website tests, and a Chrome check at phone and computer sizes. **We need to listen to the sounds and try it on a real phone** |
 | 2027-01-01 | Built the rest of the design idea list: family and counselor views, printable garden, class value, jars, time capsule, evening colors, larger text, menu search, undo and offline use | Website and server tests, and a Chrome check. **The new Spanish needs a speaker, and nothing has been tried on a real phone** |
+| 2027-01-01 | At our request: said clearly that Educred is free, changed the text font to Shantell Sans, and drew a new home page background (sun, fields and a path from grade 6 to 12) | All tests and a Chrome check at phone and computer sizes |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".
 

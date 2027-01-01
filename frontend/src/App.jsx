@@ -158,7 +158,7 @@ export default function App() {
       </main>
       <Edge />
       <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
-        <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} </p>
+        <p>{es?.about ?? "Educred is a free student project, not a college adviser. Always confirm credit with the college before you decide."} </p>
         <div className="foot-buttons"><a className="btn soft small-btn" href="#/how">{es?.how ?? "How it works"}</a>
           {catalog.data.feedback && <a className="btn soft small-btn" href={catalog.data.feedback} target="_blank" rel="noreferrer">{es?.feedback ?? "Tell us what you think"}<span className="sr"> (opens in a new tab)</span></a>}
           {!example && <button type="button" className="btn soft small-btn" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}</div>

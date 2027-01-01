@@ -51,7 +51,7 @@ export const WORDS = {
         summary: "Imprímelo para tu consejero", "summary/family": "Tiempo y dinero en palabras sencillas", "summary/counselor": "Preguntas para la reunión", how: "Cómo funciona Educred" } },
     feedback: "Dinos qué piensas",
     begin: "Empezar mi plan", how: "Cómo funciona", clear: "Borrar mis respuestas",
-    about: "Educred es un proyecto de estudiantes, no un consejero universitario. Confirma siempre los créditos con la universidad antes de decidir.",
+    about: "Educred es un proyecto gratuito de estudiantes, no un consejero universitario. Confirma siempre los créditos con la universidad antes de decidir.",
     privacy: "Tus respuestas se guardan solo en este navegador y en los enlaces que decidas compartir. Para calcular un plan, tu grado, tus clases, tus universidades y tus notas de AP o IB se envían a nuestro servidor, que no los guarda. Tu estado se envía para sugerir universidades y para las reglas de Dual Enrollment. Si buscas universidades según tu nota de examen, también se envía tu nota del SAT (o su equivalente para tu nota del ACT). Si tocas el botón «Use my location», se envía una ubicación aproximada para buscar universidades, y nuestro servidor no la guarda. El ingreso familiar de la pestaña Dinero va solo a GradBuddy. Contamos las visitas con Umami, que no usa cookies. Recibe el nombre de la página, tu tipo de dispositivo y tu país, no tus respuestas.",
     edit: "Cambiar respuestas", start: "Hacer mi propio plan",
     example: "Este es un ejemplo: un estudiante de noveno grado que quiere estudiar informática.",

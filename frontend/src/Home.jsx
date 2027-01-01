@@ -5,6 +5,7 @@ import { Schedule, usePlan } from "./Plan.jsx";
 import { Edge, Scenery, Seeds, Sides } from "./Plants.jsx";
 import { SplitText, calm, gsap } from "./motion.js";
 import Growth from "./Growth.jsx";
+import HeroSky from "./HeroSky.jsx";
 import Menu, { SoundButton } from "./Menu.jsx";
 
 export default function Home({ catalog, started, onStart, onExample, onContinue }) {
@@ -24,7 +25,7 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
         <Growth />
 
         <section className="wrap three">
-          <h2>What you get</h2>
+          <h2>What you get, all for free</h2>
           <div>
             <article className="c-sky"><h3>A plan for each year</h3><p>It fits your school, your math level and your free time. Try a class or leave one out, and see what changes.</p></article>
             <article className="c-peach"><h3>Credit at your colleges</h3><p>Compare your dream, reach, target and safety colleges. Then see what happens if you score one point lower.</p></article>
@@ -36,7 +37,7 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
       </main>
       <Edge />
       <footer className="foot"><div className="wrap">
-        <p>Educred is a student project. It isn't a college adviser, so confirm credit with the college before you decide. We count visits with Umami, without cookies.</p>
+        <p><strong>Educred is free.</strong> It is a student project. It isn't a college adviser, so confirm credit with the college before you decide. We count visits with Umami, without cookies.</p>
         <div className="foot-buttons"><a className="btn soft small-btn" href="#/how">How it works</a></div>
         <p>College numbers: <Out href="https://collegescorecard.ed.gov/">College Scorecard</Out>. Careers: <Out href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</Out> by the U.S. Department of Labor, Employment and Training Administration, used under the CC BY 4.0 license. AP is a trademark of the College Board, and IB of the International Baccalaureate Organization. Neither is involved in Educred.</p>
       </div></footer>
@@ -59,18 +60,19 @@ function Hero({ started, onStart, onExample, onContinue }) {
   }, []);
   return (
     <section className="hero" ref={box}>
-      <div className="halo" aria-hidden="true" />
+      <HeroSky />
       <Sides />
       <Seeds />
       <header className="wrap hero-bar"><Logo />
         <div className="tools">{started && <button type="button" className="btn soft small-btn quiet" onClick={onContinue}>Open my plan</button>}<SoundButton /><Menu answered={started} /></div></header>
       <div className="wrap hero-text">
+        <p className="free-badge rise"><strong>100% free</strong> No account. No ads. No payments.</p>
         <h1>Plan your classes, from middle school to college</h1>
         <p className="rise">Answer a few questions. See which AP, IB and Dual Enrollment classes fit your major, and which colleges give credit for them.</p>
         <div className="btns rise"><button type="button" className="btn" onClick={onStart}>Start my plan</button>
           <button type="button" className="btn soft" onClick={onExample}>Try an example</button>
           <a className="btn soft" href="#/calculator">Open the calculator</a></div>
-        <p className="small rise">Free, with no account. For grades 6 to 12.</p>
+        <p className="small rise">For grades 6 to 12.</p>
       </div>
     </section>
   );

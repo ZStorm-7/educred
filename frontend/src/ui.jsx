@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 export const Logo = () => (
-  <a className="logo" href="#/home"><img src="/favicon.svg" alt="" width="28" height="28" />Educred</a>
+  <a className="logo" href="#/home"><img src="/favicon.svg" alt="" width="28" height="28" />Educred<span className="free-tag">Free</span></a>
 );
 
 // The free server falls asleep when nobody visits, so say so if it takes long
