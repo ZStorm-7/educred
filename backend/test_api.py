@@ -1,7 +1,7 @@
 """Checks the web addresses the site uses."""
 from fastapi.testclient import TestClient
 
-from backend.main import VIRGINIA, app, feedback_form
+from backend.main import FEEDBACK_FORM, VIRGINIA, app, feedback_form
 
 web = TestClient(app)
 ANSWERS = dict(grade=10, family="life", math="algebra2", programs=["ap"], offered=["bio", "chem", "stats", "psych", "lang"],
@@ -89,7 +89,7 @@ def test_feedback_link_must_be_formaloo(monkeypatch):
     for link, good in (("https://abc.formaloo.me/xyz12", True), ("https://formaloo.net/xyz", True), ("http://abc.formaloo.me/x", False),
                        ("https://evil.example/formaloo.me/", False), ("https://notformaloo.me/x", False), ("javascript:alert(1)", False), ("", False)):
         monkeypatch.setenv("FORMALOO_URL", link)
-        assert bool(feedback_form()) is good, link
+        assert feedback_form() == (link if good else FEEDBACK_FORM), link
 
 
 def test_school_grades_are_followed():

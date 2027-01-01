@@ -55,7 +55,7 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 
 | Setting | What it turns on |
 |---|---|
-| `FORMALOO_URL` | A "Tell us what you think" link to your Formaloo form at the bottom of every page |
+| `FORMALOO_URL` | Replaces our "Tell us what you think" form link with another Formaloo form |
 | `FIRECRAWL_API_KEY` | `python collector/refresh_pages.py yale`, which reads college pages again and lists course numbers that disappeared |
 | `SCORECARD_API_KEY` | `python collector/build_colleges.py`, which downloads the college list |
 

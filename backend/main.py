@@ -139,10 +139,13 @@ def catalog():
             "feedback": feedback_form()}
 
 
+FEEDBACK_FORM = "https://educred.formaloo.co/qpdhau"   # our public form, so not a secret
+
+
 def feedback_form():
-    """The Formaloo form link from the server's settings. Anything else is ignored."""
+    """The form link from the server's settings if it is a Formaloo link, otherwise ours."""
     link = os.getenv("FORMALOO_URL", "").strip()
-    return link if re.fullmatch(r"https://([a-z0-9-]+\.)*formaloo\.(me|net|com|co)/[\w\-./?=&%]*", link) else ""
+    return link if re.fullmatch(r"https://([a-z0-9-]+\.)*formaloo\.(me|net|com|co)/[\w\-./?=&%]*", link) else FEEDBACK_FORM
 
 
 @app.get("/api/credit/{college_id}")
