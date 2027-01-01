@@ -15,12 +15,10 @@ import Journey from "./Journey.jsx";
 import Plan from "./Plan.jsx";
 import Proof from "./Proof.jsx";
 import Questions from "./Questions.jsx";
+import { GROUPS, findPage, groupHome, isOpen, nextPage } from "./nav.js";
 import Summary from "./Summary.jsx";
 
-const SCREENS = [
-  ["plan", "Plan", Plan], ["proof", "Proof", Proof], ["cost", "Cost", Cost], ["calculator", "Calculator", Calculator], ["journey", "My journey", Journey],
-  ["compare", "Compare", Compare], ["summary", "Summary", Summary],
-];
+const SCREENS = { plan: Plan, proof: Proof, cost: Cost, calculator: Calculator, journey: Journey, compare: Compare, summary: Summary, how: How };
 
 const place = () => window.location.hash.replace(/^#\/?/, "") || "home";
 const SHARED = "educred-shared";   // a shared plan, kept until this tab closes
@@ -63,8 +61,9 @@ export default function App() {
   useEffect(() => save(mine), [mine]);
   useEffect(() => countVisit(where), [where]);
   useEffect(() => {   // on a phone the menu scrolls sideways, so bring the open page's tab into view
-    const tab = document.querySelector(".bar nav [aria-current]");
-    if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
+    for (const tab of document.querySelectorAll(".bar nav [aria-current], .subnav [aria-current]")) {
+      tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
+    }
   });
 
   const answers = example ?? mine;
@@ -74,7 +73,8 @@ export default function App() {
     ? setExample((old) => ({ ...old, ...changes }))
     : setMine((old) => ({ ...old, ...changes })));
 
-  const screen = SCREENS.find(([id]) => id === where);
+  const page = findPage(where);
+  const [name, tab] = (page?.path ?? "").split("/");
   const start = () => { setExample(null); go("questions"); };
   const showExample = () => { setExample(EXAMPLE); go("plan"); };
   const startOver = () => {
@@ -82,24 +82,26 @@ export default function App() {
   };
 
   useEffect(() => {
-    document.title = screen ? `${screen[1]} | Educred` : where === "how" ? "How it works | Educred" : "Educred: class planner for middle and high school students";
+    document.title = page ? `${page.label} | Educred` : "Educred: class planner for middle and high school students";
   }, [where]);
 
-  if (where === "home" || (!screen && where !== "questions" && where !== "how")) {
+  if (where === "home" || (!page && where !== "questions")) {
     return <Home catalog={catalog.data} started={mine.finished} onStart={start} onExample={showExample}
       onContinue={() => { setExample(null); go("plan"); }} />;
   }
   if (!catalog.data) {
     return <main className="wrap page">{catalog.error ? <Failed onRetry={catalog.retry} /> : <Waiting />}</main>;
   }
-  // The calculator works for a visitor who hasn't answered any questions
-  if (where === "questions" || (!profile.finished && screen && where !== "calculator")) {
+  if (where === "questions") {
     return <Questions profile={mine} change={(c) => setMine((old) => ({ ...old, ...c }))} catalog={catalog.data}
       onDone={() => { setMine((old) => ({ ...old, finished: true })); go("plan"); }} />;
   }
 
-  const Screen = screen?.[2] ?? How;
-  const es = where === "summary" && profile.lang === "es" ? WORDS.es : null;   // the whole page is in Spanish then
+  const Screen = SCREENS[name];
+  const es = name === "summary" && profile.lang === "es" ? WORDS.es : null;   // the whole page is in Spanish then
+  const needsAnswers = !profile.finished && !isOpen(page.path);
+  const next = profile.finished ? nextPage(page.path) : null;
+  const say = (id, label) => es?.nav[id] ?? label;
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main").focus(); }}>Skip to content</a>
@@ -107,29 +109,51 @@ export default function App() {
         <div className="wrap">
           <Logo />
           <nav aria-label="Main" lang={es ? "es" : undefined}>
-            {SCREENS.map(([id, label]) => (
-              <a key={id} href={`#/${id}`} aria-current={id === where ? "page" : undefined}>{es?.nav[id] ?? label}</a>
+            {GROUPS.map((group) => (
+              <a key={group.id} href={`#/${groupHome(group, profile.finished)}`} aria-current={group === page.group ? "true" : undefined}>{say(group.id, group.label)}</a>
             ))}
           </nav>
           <a className="quiet" href="#/questions" onClick={() => setExample(null)}>{example || !profile.finished ? es?.begin ?? "Start my plan" : es?.edit ?? "Edit answers"}</a>
         </div>
       </header>
+      {page.group.pages.length > 1 && (
+        <nav className="subnav" aria-label={`${page.group.label} pages`} lang={es ? "es" : undefined}><div className="wrap">
+          {page.group.pages.map(([path, label]) => (
+            <a key={path} href={`#/${path}`} aria-current={path === page.path ? "page" : undefined}>{say(path, label)}</a>
+          ))}
+        </div></nav>
+      )}
       {example && (
         <aside className="notice" lang={es ? "es" : undefined} aria-label={shared ? "Shared plan" : "Example plan"}><span className="wrap">{shared ? es?.shared ?? "Someone shared this plan with you. Changes you make here aren't saved." : es?.example ?? "This is an example: a ninth grader who wants to study computer science."}
           <button type="button" className="link" onClick={start}>{es?.start ?? "Start my own plan"}</button></span></aside>
       )}
       <Scenery />
       <Sides quiet />
-      <main id="main" key={where} tabIndex={-1} className="wrap page">
-        <Screen profile={profile} change={change} catalog={catalog.data} />
+      <main id="main" key={name} tabIndex={-1} className="wrap page">
+        {needsAnswers ? <NeedsAnswers label={page.label} onStart={start} onExample={() => setExample(EXAMPLE)} />
+          : <Screen profile={profile} change={change} catalog={catalog.data} tab={tab} />}
+        {next && <p className="next no-print" lang={es ? "es" : undefined}><a className="btn soft" href={`#/${next.path}`}>{es?.next ?? "Next"}: {say(next.path, next.label)} →</a></p>}
       </main>
       <Edge />
       <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
         <p>{es?.about ?? "Educred is a student project, not a college adviser. Always confirm credit with the college before you decide."} <a href="#/how">{es?.how ?? "How it works"}</a></p>
-        <p>{es?.privacy ?? "Your answers are saved only in this browser, and in any link you choose to share. To work out a plan, your grade, class and college choices and any AP or IB scores are sent to our server, which doesn't keep them. Your state is sent to suggest colleges and for Dual Enrollment rules. If you search for colleges by test score, your SAT score (or the SAT match for your ACT score) is sent too. If you tap Use my location, a rounded location is sent to find colleges and isn't saved on our server. Family income on the Cost page goes only to GradBuddy. We count page visits with Umami, which uses no cookies. It gets the page name, your type of device and your country, not your answers."}</p>
+        <p>{es?.privacy ?? "Your answers are saved only in this browser, and in any link you choose to share. To work out a plan, your grade, class and college choices and any AP or IB scores are sent to our server, which doesn't keep them. Your state is sent to suggest colleges and for Dual Enrollment rules. If you search for colleges by test score, your SAT score (or the SAT match for your ACT score) is sent too. If you tap Use my location, a rounded location is sent to find colleges and isn't saved on our server. Family income on the College prices page goes only to GradBuddy. We count page visits with Umami, which uses no cookies. It gets the page name, your type of device and your country, not your answers."}</p>
         {catalog.data.feedback && <p><Out href={catalog.data.feedback}>{es?.feedback ?? "Tell us what you think"}</Out></p>}
         {!example && <button type="button" className="link" onClick={startOver}>{es?.clear ?? "Clear my answers"}</button>}
       </div></footer>
     </>
+  );
+}
+
+// A new visitor who taps a tab learns what it needs, and isn't dropped into the questions without warning
+function NeedsAnswers({ label, onStart, onExample }) {
+  return (
+    <div className="empty">
+      <h1>{label}: answer a few questions first</h1>
+      <p>This page is built from your grade, school and colleges. It takes a few minutes, needs no account, and you can change your answers any time.</p>
+      <div className="btns"><button type="button" className="btn" onClick={onStart}>Start my plan</button>
+        <button type="button" className="btn soft" onClick={onExample}>See an example</button>
+        <a className="btn soft" href="#/calculator">Use the calculator</a></div>
+    </div>
   );
 }

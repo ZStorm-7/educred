@@ -49,7 +49,7 @@ export default function How({ catalog }) {
         <ul className="dots"><li>It doesn't predict if you'll get in. No one can promise that.</li>
           <li>It doesn't replace your counselor. Bring them your <a href="#/summary">Summary</a>.</li>
           <li>It has credit rules for {catalog.covered.length} colleges, not all of them.</li>
-          <li>{checked ? `A person has double-checked ${checked.toLocaleString()} of ${count("rules").toLocaleString()} rules so far.` : "AI collected the rules, and no person has double-checked them yet."} The <a href="#/proof">Proof</a> page marks each one.</li></ul></section>
+          <li>{checked ? `A person has double-checked ${checked.toLocaleString()} of ${count("rules").toLocaleString()} rules so far.` : "AI collected the rules, and no person has double-checked them yet."} The <a href="#/proof">Credit rules</a> page marks each one.</li></ul></section>
 
       <section><h2>How we built this, and how we used AI</h2>
         <p>Two high school students made Educred as a student project. We chose the problem, what the planner should do and how the site should feel. Claude, an AI tool, wrote most of the code and collected the credit rules from college websites. The planner itself doesn't use AI.</p>

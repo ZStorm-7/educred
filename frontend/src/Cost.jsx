@@ -9,6 +9,11 @@ import { AidNote, ResidencyNotes, ResidencyPicker } from "./Residency.jsx";
 import { loanChanges, noFederalAid, paysInState, tuitionFor } from "./insights.js";
 import { wordsFor } from "./insightText.js";
 
+const HEADS = {
+  prices: ["College prices, and what credit is worth", "What a year costs at your colleges, what your credit could save, and what graduates earn."],
+  applying: ["Costs before college", "Exam fees in high school, and what it costs to apply."],
+  aid: ["Aid and scholarships", "Tell us where you live to get the right prices, and see which national scholarships you can apply for."],
+};
 const EXAM_FEES = "https://apcentral.collegeboard.org/exam-administration-ordering-scores/ordering-fees/exam-fees";
 const FULL_FEE = 99, REDUCED_FEE = 53;   // College Board, exams in May 2027
 const YEAR = 30, SEMESTER = 15;          // credits in a normal college year and semester
@@ -23,7 +28,7 @@ export function worth(college, credits, profile) {
 
 export const examCount = (plan) => plan.years.flatMap((y) => y.classes).filter((c) => c.program === "AP").length;
 
-export default function Cost({ profile, change, catalog }) {
+export default function Cost({ profile, change, catalog, tab }) {
   const plan = usePlan(profile, catalog);
   const cost = useCost(profile);
   const [fee, setFee] = useState(FULL_FEE);
@@ -34,10 +39,10 @@ export default function Cost({ profile, change, catalog }) {
 
   return (
     <>
-      <div className="page-head"><div><h1>What it costs, and what credit is worth</h1>
-        <p className="lead">See what your exams cost, what the credit could save, and what graduates with your major earn.</p></div></div>
+      <div className="page-head"><div><h1>{HEADS[tab ?? "prices"][0]}</h1>
+        <p className="lead">{HEADS[tab ?? "prices"][1]}</p></div></div>
 
-      <section><div className="split-head"><h2>Your AP exams</h2>
+      {tab === "applying" && <><section><div className="split-head"><h2>Your AP exams</h2>
         <Choices label="Exam fee" value={fee} onChange={setFee} options={[[FULL_FEE, "Full price"], [REDUCED_FEE, "Fee reduction"]]} /></div>
         <p>{exams === 0 ? "There are no AP exams in your plan." : <><strong>{exams} {exams === 1 ? "exam" : "exams"} × ${fee} = {dollars(exams * fee)}</strong>, spread over your years in high school.</>}</p>
         <p className="hint">US price for 2027. Families with lower incomes can get the fee reduction, and some states pay even more, so ask your counselor. <Out href={EXAM_FEES}>College Board fees</Out>
@@ -46,12 +51,15 @@ export default function Cost({ profile, change, catalog }) {
 
       <ApplyCosts profile={profile} change={change} plan={plan.data} catalog={catalog} />
 
-      <section><h2 lang={profile.lang}>{wordsFor(profile).residency.title}</h2>
+      </>}
+
+      {tab === "aid" && <><section><h2 lang={profile.lang}>{wordsFor(profile).residency.title}</h2>
         <ResidencyPicker profile={profile} change={change} />
         <ResidencyNotes profile={profile} change={change} /></section>
 
-      <Scholarships profile={profile} />
+      <Scholarships profile={profile} /></>}
 
+      {!tab && <>
       {rows.length > 0 && <YearCosts profile={profile} change={change} rows={rows} checkedOn={cost.data.housing_checked_on} />}
 
       <section><h2>What your credit is worth</h2>
@@ -75,6 +83,7 @@ export default function Cost({ profile, change, catalog }) {
 
       {rows.length > 0 && profile.major?.cip && <Pay rows={rows} major={profile.major.title} data={cost.data} />}
       {rows.length > 0 && profile.major?.cip && <Loans key={`${profile.major.cip}${profile.residency}${profile.state}${JSON.stringify(profile.va)}`} rows={rows} profile={profile} />}
+      </>}
     </>
   );
 }
@@ -144,7 +153,7 @@ function Loans({ rows, profile }) {
         <div><label htmlFor="income">Family income in a year</label><input id="income" inputMode="numeric" autoComplete="off" placeholder="60,000" value={income} onChange={(e) => setIncome(e.target.value)} aria-describedby="income-note" /></div>
         <button type="submit" className="btn" disabled={!ready || state.busy}>{state.busy ? "Asking GradBuddy…" : "Compare colleges"}</button>
       </form>
-      <p className="hint" id="income-note">{profile.state ? "" : "Choose your state above first. "}Your income, state, colleges and major go straight from this page to GradBuddy, which says it doesn't keep them. Educred never sees or saves your income.</p>
+      <p className="hint" id="income-note">{profile.state ? "" : <><a href="#/cost/aid">Choose your state</a> first. </>}Your income, state, colleges and major go straight from this page to GradBuddy, which says it doesn't keep them. Educred never sees or saves your income.</p>
       <div role="status">
         {state.error && <p className="warn">{state.error}</p>}
         {state.list && <Answers list={state.list} />}

@@ -6,6 +6,8 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 
 ## What it does
 
+The site has four tabs: **My plan** (classes, colleges, four years, compare, credit rules), **Money** (prices, calculator, applying, aid), **Next steps** (to-do list, careers, summary) and **Help**. The map is in `frontend/src/nav.js`.
+
 - **Minor (optional):** add a college minor. Its main classes count as helpful, and the major stays first
 - **Near you:** share a rounded location or pick a state to get nearby colleges and see what Educred has for that state. Any college can still be searched
 - **Questions:** one at a time, with a quiz for students who don't know their major yet

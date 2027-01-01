@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { post, useLoad } from "./api.js";
 import { amount, hasExams, isYoung, number, question, shortName } from "./profile.js";
 import { Flip, calm, gsap } from "./motion.js";
 import Diploma from "./Diploma.jsx";
 import Strategy, { GpaGuard, Transfer } from "./Strategy.jsx";
 import { Choices, FIT, Failed, Out, Sheet, Waiting, color } from "./ui.jsx";
+import { Colleges } from "./Journey.jsx";
 
 export const usePlan = (profile, catalog, changes) => {
   const body = question(profile, catalog, changes);
@@ -17,7 +18,7 @@ const cardsOf = (plan) => [...plan.ib, ...plan.years.flatMap((y) => y.classes)];
 const busiest = (plan) => Math.max(0, ...plan.years.map((y) => y.hours));
 const AIMS = [["best", "Best overall"], ["safe", "Good everywhere"], ["most", "Most credits"]];
 
-export default function Plan({ profile, change, catalog }) {
+export default function Plan({ profile, change, catalog, tab }) {
   const { data: plan, error, busy, retry } = usePlan(profile, catalog);
   const [open, setOpen] = useState(null);
   const [before, setBefore] = useState(null);   // the plan before the last change, so we can show what's different
@@ -37,6 +38,37 @@ export default function Plan({ profile, change, catalog }) {
   const tryIt = (id) => act({ must: [...profile.must.filter((e) => e !== id), id], skip: profile.skip.filter((e) => e !== id) });
   const road = <Roadmap plan={plan} young={young} />;
 
+  if (tab === "colleges") return (
+    <div className={busy ? "busy" : ""}>
+      <div className="page-head"><div><h1>Your colleges</h1>
+        <p className="lead">How much credit each one may give you, and whether your list is balanced.</p></div></div>
+      {profile.colleges.length === 0 && <div className="empty"><h2>No colleges yet</h2><p>Add the colleges you're curious about. You can change them any time.</p>
+        <a className="btn" href="#/questions">Add colleges</a></div>}
+      {exams && plan.totals.length > 0 && cards.length + Object.keys(profile.taken).length > 0 && <Totals plan={plan} />}
+      {!young && <Strategy profile={profile} change={change} plan={plan} />}
+      {profile.colleges.length > 0 && <Colleges colleges={profile.colleges} profile={profile} />}
+      {missing.length > 0 && exams && (
+        <section><h2>Colleges we can't check yet</h2>
+          <p>We don't have credit rules for {missing.map((c) => shortName(c.name)).join(", ")}. Look them up on the{" "}
+            <Out href={CREDIT_SEARCH}>College Board credit search</Out> before you decide.</p></section>
+      )}
+    </div>
+  );
+
+  if (tab === "years") return (
+    <div className={busy ? "busy" : ""}>
+      <div className="page-head"><div><h1>All four years</h1>
+        <p className="lead">The regular classes that go around your advanced ones.</p></div></div>
+      {!young && road}
+      <Transfer profile={profile} change={change} />
+      {(profile.state === "VA" || profile.school) && <Diploma plan={plan} profile={profile} change={change} catalog={catalog} />}
+      <section><h2>{exams ? "Other classes that help" : "Classes to look for at your school"}</h2>
+        <ul className="ticks">{plan.family.classes.map((c) => <li key={c}>{c}</li>)}</ul>
+        <p className="hint">{exams ? "These don't need AP or IB. " : "Ask your counselor about honors versions. "}This list is our own advice, not a college rule.</p>
+      </section>
+    </div>
+  );
+
   return (
     <div className={busy ? "busy" : ""} aria-busy={busy}>
       <div className="page-head">
@@ -53,6 +85,7 @@ export default function Plan({ profile, change, catalog }) {
         )}
       </div>
 
+      <StartHere />
       {before && before.plan !== plan && !busy && <Changed old={before.plan} now={plan} onUndo={() => { change(before.undo); setBefore(null); }} onClose={() => setBefore(null)} />}
 
       {young && road}
@@ -71,8 +104,6 @@ export default function Plan({ profile, change, catalog }) {
 
       {exams && <GpaGuard profile={profile} plan={plan} onLeaveOut={leaveOut} />}
       {exams && !young && <Enough plan={plan} profile={profile} change={act} catalog={catalog} />}
-      {exams && plan.totals.length > 0 && cards.length + Object.keys(profile.taken).length > 0 && <Totals plan={plan} />}
-      {!young && <Strategy profile={profile} change={change} plan={plan} />}
 
       {plan.left_out.length > 0 && (
         <section><h2>Why other classes aren't here</h2>
@@ -81,21 +112,6 @@ export default function Plan({ profile, change, catalog }) {
             {e.can_try && !e.asked && <button type="button" className="btn soft" onClick={() => tryIt(e.id)} aria-label={`Try it: ${e.program} ${e.name}`}>Try it</button>}
             {e.asked && <small>You asked for it, but it doesn't fit your other rules</small>}</li>)}</ul></section>
       )}
-
-      {missing.length > 0 && exams && (
-        <section><h2>Colleges we can't check yet</h2>
-          <p>We don't have credit rules for {missing.map((c) => shortName(c.name)).join(", ")}. Look them up on the{" "}
-            <Out href={CREDIT_SEARCH}>College Board credit search</Out> before you decide.</p></section>
-      )}
-
-      {!young && road}
-      <Transfer profile={profile} change={change} />
-      {(profile.state === "VA" || profile.school) && <Diploma plan={plan} profile={profile} change={change} catalog={catalog} />}
-
-      <section><h2>{exams ? "Other classes that help" : "Classes to look for at your school"}</h2>
-        <ul className="ticks">{plan.family.classes.map((c) => <li key={c}>{c}</li>)}</ul>
-        <p className="hint">{exams ? "These don't need AP or IB. " : "Ask your counselor about honors versions. "}This list is our own advice, not a college rule.</p>
-      </section>
 
       <Versions plan={plan} profile={profile} change={change} />
       {card && <ClassSheet card={card} profile={profile} change={act} catalog={catalog} onClose={() => setOpen(null)} onLeaveOut={() => leaveOut(card.id)} />}
@@ -111,8 +127,10 @@ function Changed({ old, now, onUndo, onClose }) {
   const credit = now.totals.map((t) => [t, t.semester - (old.totals.find((o) => o.id === t.id)?.semester ?? t.semester)]).filter(([, d]) => Math.abs(d) >= .05);
   const hours = busiest(now) - busiest(old);
   const same = !added.length && !gone.length && !moved.length && !credit.length;
+  const box = useRef(null);
+  useEffect(() => { box.current.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); }, [now]);
   return (
-    <div className="changed" role="status"><h2>What changed</h2>
+    <div className="changed" role="status" ref={box}><h2>What changed</h2>
       {same ? <p>Your plan stayed the same.</p> : <ul>
         {added.length > 0 && <li><strong>Added:</strong> {list(added)}</li>}
         {gone.length > 0 && <li><strong>Dropped:</strong> {list(gone)}</li>}
@@ -279,5 +297,26 @@ function ClassSheet({ card, profile, change, catalog, onClose, onLeaveOut }) {
             <Out href={c.source_url}>Official page</Out></li>))}</ul></>}
       <button type="button" className="btn soft leave" onClick={onLeaveOut}>Leave this class out</button>
     </Sheet>
+  );
+}
+
+// Three steps for a first visit. It stays away once closed.
+const SEEN = "educred-tips";
+const seen = () => { try { return localStorage.getItem(SEEN) === "1"; } catch { return false; } };
+function StartHere() {
+  const [gone, setGone] = useState(seen);
+  if (gone) return null;
+  const close = () => { try { localStorage.setItem(SEEN, "1"); } catch { /* private window */ } setGone(true); };
+  return (
+    <aside className="start-here no-print" aria-label="How to use your plan">
+      <h2>New here? Do these three things</h2>
+      <ol>
+        <li><strong>Tap a class below</strong> to see why it's there.</li>
+        <li><a href="#/plan/colleges">Check your colleges</a> to see the credit they may give.</li>
+        <li><a href="#/summary">Print your summary</a> and show it to your counselor.</li>
+      </ol>
+      <p className="hint">AP, IB and Dual Enrollment are college-level classes. <a href="#/how">See what other words mean</a>.</p>
+      <button type="button" className="btn soft" onClick={close}>Got it</button>
+    </aside>
   );
 }

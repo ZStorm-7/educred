@@ -25,7 +25,7 @@ export function suggestions(profile, catalog) {
   return fits.sort((a, b) => score(b) - score(a));
 }
 
-export default function Journey({ profile, change, catalog }) {
+export default function Journey({ profile, change, catalog, tab }) {
   const cip = profile.major?.cip;
   const major = useLoad((o) => (cip ? get(`/api/major/${cip}`, o) : Promise.resolve(null)), String(cip));
   const [more, setMore] = useState(false);
@@ -39,9 +39,26 @@ export default function Journey({ profile, change, catalog }) {
   const careers = major.data?.careers ?? [];
   const finished = mine.filter((m) => profile.done.includes(m)).length;
 
+  if (tab === "careers") return (
+    <>
+      <div className="page-head"><div><h1>Careers</h1>
+        <p className="lead">Jobs that people with your major often go into.</p></div></div>
+
+      <section><h2>Where this major can lead</h2>
+        {!cip ? <p>You chose a direction, not a major yet. <a href="#/questions">Pick a major</a> to see its careers.</p>
+          : major.busy ? <Waiting text="Finding careers" /> : major.error ? <p>Careers aren't loading right now. Try again in a minute.</p> : <>
+            <ul className="careers">{careers.slice(0, moreCareers ? 60 : 6).map((c) => (
+              <li key={c.soc}><h3>{c.title}</h3><p>{c.about}</p><span>{PREP[c.zone] ?? "Preparation level not listed"}</span>
+                {" "}<Out href={`https://www.onetonline.org/link/summary/${c.soc}.00`}>More on O*NET</Out></li>))}</ul>
+            {!moreCareers && careers.length > 6 && <button type="button" className="btn soft" onClick={() => setMoreCareers(true)}>Show {careers.length - 6} more careers</button>}
+            <p className="hint">Checked {day(major.data.checked_on)}. Sources: {major.data.sources.map((s, i) => <span key={s.url}>{i > 0 && "; "}<Out href={s.url}>{s.name}</Out></span>)}.</p></>}
+      </section>
+    </>
+  );
+
   return (
     <>
-      <div className="page-head"><div><h1>My journey</h1>
+      <div className="page-head"><div><h1>Your to-do list</h1>
         <p className="lead">Classes are only part of it. Here's what else can help you get to {profile.colleges[0] ? shortName(profile.colleges[0].name) : "college"} and into a job you like.</p></div></div>
 
       <section><h2>My list for grade {profile.grade}</h2>
@@ -67,23 +84,11 @@ export default function Journey({ profile, change, catalog }) {
         {!more && list.length > 6 && <button type="button" className="btn soft" onClick={() => setMore(true)}>Show {list.length - 6} more</button>}
         <p className="hint">We picked these ourselves. Check each website for age limits, costs and deadlines. We don't list those because they change.</p>
       </section>
-
-      <section><h2>Where this major can lead</h2>
-        {!cip ? <p>You chose a direction, not a major yet. <a href="#/questions">Pick a major</a> to see its careers.</p>
-          : major.busy ? <Waiting text="Finding careers" /> : major.error ? <p>Careers aren't loading right now. Try again in a minute.</p> : <>
-            <ul className="careers">{careers.slice(0, moreCareers ? 60 : 6).map((c) => (
-              <li key={c.soc}><h3>{c.title}</h3><p>{c.about}</p><span>{PREP[c.zone] ?? "Preparation level not listed"}</span>
-                {" "}<Out href={`https://www.onetonline.org/link/summary/${c.soc}.00`}>More on O*NET</Out></li>))}</ul>
-            {!moreCareers && careers.length > 6 && <button type="button" className="btn soft" onClick={() => setMoreCareers(true)}>Show {careers.length - 6} more careers</button>}
-            <p className="hint">Checked {day(major.data.checked_on)}. Sources: {major.data.sources.map((s, i) => <span key={s.url}>{i > 0 && "; "}<Out href={s.url}>{s.name}</Out></span>)}.</p></>}
-      </section>
-
-      {profile.colleges.length > 0 && <Colleges colleges={profile.colleges} profile={profile} />}
     </>
   );
 }
 
-function Colleges({ colleges, profile }) {
+export function Colleges({ colleges, profile }) {
   // Look the numbers up again, so old saved answers still show the newest ones
   const fresh = useLoad((o) => Promise.all(colleges.map((c) => get(`/api/colleges?q=${encodeURIComponent(c.name)}`, o)
     .then((found) => found.find((f) => f.id === c.id) ?? c))), colleges.map((c) => c.id).join());

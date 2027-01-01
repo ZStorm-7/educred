@@ -104,6 +104,7 @@ export default function Questions({ profile, change, catalog, onDone }) {
       <main className="wrap ask-main" key={id}>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
         <Screen id={id} profile={profile} change={change} catalog={catalog} next={next} {...extra} />
+        {!single && id !== "programs" && <p className="hint">Not sure? Tap {at + 1 === steps.length ? "See my plan" : "Next"} to skip. You can change your answers later.</p>}
       </main>
       <nav className="ask-foot" aria-label="Questions"><div className="wrap">
         {at > 0

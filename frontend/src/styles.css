@@ -50,6 +50,12 @@ small { display: block; }
 .bar .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 400 23px var(--display); color: var(--ink); text-decoration: none; }
 .bar nav { display: flex; gap: 4px; margin: 0 auto 0 8px; }
+.subnav { border-bottom: 1px solid var(--line); background: var(--card); }
+.subnav .wrap { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.subnav a { display: inline-flex; align-items: center; min-height: 46px; white-space: nowrap; color: var(--soft); text-decoration: none; border-bottom: 3px solid transparent; }
+.subnav a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--green); }
+.next { max-width: none; display: flex; justify-content: flex-end; margin-top: 36px; }
+.start-here { background: var(--card); border: 2px solid var(--mint); border-radius: 16px; padding: 18px 22px; margin-top: 20px; } .start-here h2 { font-size: 21px; } .start-here ol { margin: 10px 0; padding-left: 22px; } .start-here li { padding: 3px 0; } .start-here .btn { margin-top: 10px; min-height: 44px; }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .bar nav a:hover { background: var(--stone); }
 .bar nav a[aria-current] { background: var(--mint); font-weight: 600; }
@@ -344,7 +350,7 @@ details[open] > :not(summary) { animation: rise .3s ease backwards; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 @media print {
   .summary { font-size: 9pt; } .page .summary .rules th, .page .summary .rules td { padding-block: 2px; font-size: 9pt; }
-  .bar, .foot, .notice, .sides, .scenery, .edge, .no-print { display: none !important; } body { font-size: 10pt; line-height: 1.4; background: #fff; } .page { padding: 0; } .page section { margin-top: 16px; break-inside: avoid; }
+  .bar, .subnav, .next, .foot, .notice, .sides, .scenery, .edge, .no-print { display: none !important; } body { font-size: 10pt; line-height: 1.4; background: #fff; } .page { padding: 0; } .page section { margin-top: 16px; break-inside: avoid; }
   .tile strong { font-size: 11pt; } .tile span, small, .hint { font-size: 9pt; } .lead { display: none; } .about { margin-top: 10px; } .about div { padding: 3px 0; grid-template-columns: 150px 1fr; } .year { gap: 5px; } .year h2 { font-size: 12pt; } .tile { gap: 2px; } .page .hint { margin-top: 14px; }
   h1 { font-size: 22pt; } h2 { font-size: 14pt; } .schedule { gap: 8px; margin-top: 14px; } .year { padding: 8px; } .tile { min-height: 0; padding: 8px; } .tile, .year { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .rules th, .rules td { padding: 3px 8px 3px 0; } .rules { margin-top: 0; } .page section { margin-top: 12px; } .page section > h2 { margin-bottom: 6px; } .ticks, .dots { gap: 3px; } .page .hint, .page p { max-width: none; } .page .hint { margin-top: 6px; } .tile { min-height: 0 !important; padding: 5px 8px !important; }
   /* Tight enough for ten colleges, a full plan and the residency notes on one page */

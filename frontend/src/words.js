@@ -38,11 +38,15 @@ export const WORDS = {
       const say = (n, many) => `${Number.isInteger(n) ? n : n.toFixed(1)} ${n === 1 ? ONE[many] ?? many : many}`;
       return Math.abs(own - semester) < .05 ? say(own, UNITS[unit] ?? unit) : `${say(Math.round(semester * 10) / 10, "créditos semestrales")} (${say(own, UNITS[unit] ?? unit)})`;
     },
-    nav: { plan: "Plan", proof: "Pruebas", cost: "Costos", calculator: "Calculadora", journey: "Mi camino", compare: "Comparar", summary: "Resumen" },
+    nav: { mine: "Mi plan", money: "Dinero", next: "Siguientes pasos", help: "Ayuda",
+      plan: "Mis clases", "plan/colleges": "Mis universidades", "plan/years": "Cuatro años", compare: "Comparar", proof: "Reglas de crédito",
+      cost: "Precios", calculator: "Calculadora", "cost/applying": "Solicitudes", "cost/aid": "Ayuda económica",
+      journey: "Tareas", "journey/careers": "Profesiones", summary: "Resumen", how: "Cómo funciona" },
+    next: "Siguiente",
     feedback: "Dinos qué piensas",
     begin: "Empezar mi plan", how: "Cómo funciona", clear: "Borrar mis respuestas",
     about: "Educred es un proyecto de estudiantes, no un consejero universitario. Confirma siempre los créditos con la universidad antes de decidir.",
-    privacy: "Tus respuestas se guardan solo en este navegador y en los enlaces que decidas compartir. Para calcular un plan, tu grado, tus clases, tus universidades y tus notas de AP o IB se envían a nuestro servidor, que no los guarda. Tu estado se envía para sugerir universidades y para las reglas de Dual Enrollment. Si buscas universidades según tu nota de examen, también se envía tu nota del SAT (o su equivalente para tu nota del ACT). Si tocas el botón «Use my location», se envía una ubicación aproximada para buscar universidades, y nuestro servidor no la guarda. El ingreso familiar de la página Costos va solo a GradBuddy. Contamos las visitas con Umami, que no usa cookies. Recibe el nombre de la página, tu tipo de dispositivo y tu país, no tus respuestas.",
+    privacy: "Tus respuestas se guardan solo en este navegador y en los enlaces que decidas compartir. Para calcular un plan, tu grado, tus clases, tus universidades y tus notas de AP o IB se envían a nuestro servidor, que no los guarda. Tu estado se envía para sugerir universidades y para las reglas de Dual Enrollment. Si buscas universidades según tu nota de examen, también se envía tu nota del SAT (o su equivalente para tu nota del ACT). Si tocas el botón «Use my location», se envía una ubicación aproximada para buscar universidades, y nuestro servidor no la guarda. El ingreso familiar de la pestaña Dinero va solo a GradBuddy. Contamos las visitas con Umami, que no usa cookies. Recibe el nombre de la página, tu tipo de dispositivo y tu país, no tus respuestas.",
     edit: "Cambiar respuestas", start: "Hacer mi propio plan",
     example: "Este es un ejemplo: un estudiante de noveno grado que quiere estudiar informática.",
     shared: "Alguien compartió este plan contigo. Los cambios que hagas aquí no se guardan.",

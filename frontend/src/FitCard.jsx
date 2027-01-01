@@ -51,7 +51,7 @@ export default function FitCard({ profile, change, plan, cost }) {
         </select>
       </div>
       <label className="check"><input type="checkbox" checked={profile.ibDiploma} onChange={(e) => change({ ibDiploma: e.target.checked })} /><span>{w.ib}</span></label>
-      {fit.sport !== "none" && <p className="small">{w.athletic} <a href="#/cost">{w.terms}</a>, <Out href={SOURCES.athletics}>NCAA</Out></p>}
+      {fit.sport !== "none" && <p className="small">{w.athletic} <a href="#/cost/aid">{w.terms}</a>, <Out href={SOURCES.athletics}>NCAA</Out></p>}
       <p className="hint">{w.private}</p>
       <ul className="dots" aria-live="polite">{profile.colleges.map((c) => {
         const mine = fit.colleges.find((item) => item.id === c.id);
