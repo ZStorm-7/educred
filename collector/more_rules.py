@@ -408,7 +408,7 @@ GUIDES = {
 }
 DUAL = {
 "VA": dict(raw="de_virginia.md", rows="""
-uva | de_eng | 2 | ENWR 1505, ENWR 1506 | 6 | UVA's first writing requirement needs a B or better in classes taken after high school. | arts | uva-bio
+uva | de_eng | 2 | ENWR 1505, ENWR 1506 | 6 | The UVA Record says dual-enrollment courses may not be used to meet the first writing requirement in Arts & Sciences. Ask the dean's office what this credit counts for. | arts | uva-bio
 uva | de_eng | 2 | ~HSS elective, ENGR 1020 | 6 | | engineering | uva-cs
 uva | de_calc | 2 | MATH 1310 | 4 | The guide lists Calculus I only. Ask about Calculus II. | arts | uva-bio
 uva | de_calc | 2 | APMA 1090, APMA 1110, APMA 2130 | 8 | | engineering | uva-cs

@@ -79,7 +79,7 @@ Result: 69 match, 4 to look at closely, 7 come from other pages.
 | 70 | IB Social and Cultural Anthropology HL | 5 | 3 for ANTH 1010 | Matches |
 | 71 | IB Spanish B HL | 5 | 3 for SPAN 2010 | Matches |
 | 72 | IB Spanish B HL | 7 | 6 for SPAN 2010, SPAN 2020 | Matches |
-| 73 | DE College Composition (arts) | 2 | 6 for ENWR 1505, ENWR 1506 | Look closely: The UVA page says dual-enrollment courses may not be used to meet the first writing requirement |
+| 73 | DE College Composition (arts) | 2 | 6 for ENWR 1505, ENWR 1506 | Look closely: The UVA page says dual-enrollment courses may not be used to meet the first writing requirement. The rule's note now says this |
 | 74 | DE College Composition (engineering) | 2 | 6 for HSS elective, ENGR 1020 | Not on this page: From a Transfer Virginia guide |
 | 75 | DE College Calculus I and II (arts) | 2 | 4 for MATH 1310 | Not on this page: From a Transfer Virginia guide |
 | 76 | DE College Calculus I and II (engineering) | 2 | 8 for APMA 1090, APMA 1110, APMA 2130 | Not on this page: From a Transfer Virginia guide |
