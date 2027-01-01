@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { get, useLoad } from "./api.js";
 import { isYoung, day, dollars, percent, shortName } from "./profile.js";
-import { noFederalAid } from "./insights.js";
+import { anticipatedSat, fitCategory, noFederalAid, scorePosition } from "./insights.js";
 import { wordsFor } from "./insightText.js";
 import { Out, Waiting } from "./ui.jsx";
 
@@ -78,25 +78,33 @@ export default function Journey({ profile, change, catalog }) {
             <p className="hint">Checked {day(major.data.checked_on)}. Sources: {major.data.sources.map((s, i) => <span key={s.url}>{i > 0 && "; "}<Out href={s.url}>{s.name}</Out></span>)}.</p></>}
       </section>
 
-      {profile.colleges.length > 0 && <Colleges colleges={profile.colleges} />}
+      {profile.colleges.length > 0 && <Colleges colleges={profile.colleges} profile={profile} />}
     </>
   );
 }
 
-function Colleges({ colleges }) {
+function Colleges({ colleges, profile }) {
   // Look the numbers up again, so old saved answers still show the newest ones
   const fresh = useLoad((o) => Promise.all(colleges.map((c) => get(`/api/colleges?q=${encodeURIComponent(c.name)}`, o)
     .then((found) => found.find((f) => f.id === c.id) ?? c))), colleges.map((c) => c.id).join());
-  const range = (a, b) => (a && b ? `${a} to ${b}` : "Not reported");
+  const range = (a, b) => (a != null && b != null ? `${a} to ${b}` : "Not reported");
+  const sat = anticipatedSat(profile);
+  const w = wordsFor(profile).strategy;
   if (!fresh.data) return fresh.error ? null : <Waiting text="Getting college numbers" />;
   return (
     <section><h2>Your colleges in numbers</h2>
       <table className="rules"><caption className="sr">Statistics for your colleges</caption>
-        <thead><tr><th scope="col">College</th><th scope="col">Admits</th><th scope="col">Graduate</th><th scope="col">Average yearly cost after aid</th><th scope="col">Typical pay 10 years after starting</th><th scope="col">Middle SAT math</th><th scope="col">Middle SAT reading</th></tr></thead>
-        <tbody>{fresh.data.map((c) => (
+        <thead><tr><th scope="col">College</th><th scope="col">Admits</th><th scope="col">Graduate</th><th scope="col">Average yearly cost after aid</th><th scope="col">Typical pay 10 years after starting</th><th scope="col">Middle SAT math</th><th scope="col">Middle SAT reading</th><th scope="col" lang={profile.lang}>{w.journeyFit}</th></tr></thead>
+        <tbody>{fresh.data.map((c) => {
+          const position = scorePosition(c, sat), fit = fitCategory(c, sat);
+          return (
           <tr key={c.id}><th scope="row">{shortName(c.name)}</th><td data-label="Admits">{percent(c.admission_rate)}</td><td data-label="Graduate">{percent(c.graduation_rate)}</td>
             <td data-label="Yearly cost after aid">{dollars(c.net_price)}</td><td data-label="Typical pay">{dollars(c.earnings)}</td>
-            <td data-label="SAT math">{range(c.math_low, c.math_high)}</td><td data-label="SAT reading">{range(c.reading_low, c.reading_high)}</td></tr>))}</tbody></table>
+            <td data-label="SAT math">{range(c.math_low, c.math_high)}</td><td data-label="SAT reading">{range(c.reading_low, c.reading_high)}</td>
+            <td data-label={w.journeyFit} lang={profile.lang}><span className={`fit-badge fit-${position}`}>{w.positions[position]}</span>
+              {fit && !["test_blind", "unreported"].includes(fit) && <>{" "}<span className={`fit-badge fit-${fit}`}>{w.fit[fit]}</span></>}</td></tr>
+          );
+        })}</tbody></table>
       <p className="hint">Middle SAT means half of the students scored in this range. Pay covers students who got federal aid. Cost is an average for students with aid, and yours may differ. From the{" "}
         <Out href="https://collegescorecard.ed.gov/">College Scorecard</Out>, checked December 26, 2026.</p>
     </section>

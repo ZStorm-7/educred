@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { get, useLoad } from "./api.js";
 import { STATES, hasExams, isGrade, isYoung, percent, scoreText, shortName } from "./profile.js";
+import { satEquivalent } from "./insights.js";
 import { Scenery, Sides } from "./Plants.jsx";
 import { ResidencyPicker } from "./Residency.jsx";
 import { wordsFor } from "./insightText.js";
@@ -284,9 +285,40 @@ function Dream({ profile, change }) {
 
 function Others({ profile, change }) {
   const [group, setGroup] = useState("reach");
+  const [scoreDraft, setScoreDraft] = useState(profile.testScore == null ? "" : String(profile.testScore));
+  const [requested, setRequested] = useState(null);
   const mine = profile.colleges.filter((c) => c.group === group);
   const ideas = useLoad((o) => (profile.state ? get(`/api/suggest?state=${profile.state}&group=${group}`, o) : Promise.resolve([])), profile.state + group);
   const fresh = (ideas.data ?? []).filter((c) => !profile.colleges.some((m) => m.id === c.id));
+  const text = wordsFor(profile).match;
+  const bounds = profile.testType === "sat" ? [400, 1600] : profile.testType === "act" ? [1, 36] : [1, 0];
+  const scoreNumber = /^\d+$/.test(scoreDraft) ? Number(scoreDraft) : null;
+  const validScore = ["sat", "act"].includes(profile.testType) && Number.isInteger(scoreNumber)
+    && scoreNumber >= bounds[0] && scoreNumber <= bounds[1];
+  const matchSat = validScore ? satEquivalent(profile.testType, scoreNumber) : null;
+  const matchKey = requested ? `${requested.sat}|${requested.state}|${requested.attempt}` : "";
+  const matches = useLoad((o) => {
+    if (!requested) return Promise.resolve([]);
+    const params = new URLSearchParams({ sat: String(requested.sat), limit: "12" });
+    if (requested.state) params.set("state", requested.state);
+    return get(`/api/match-colleges?${params}`, o);
+  }, matchKey);
+  const freshMatches = (matches.data ?? []).filter((c) => !profile.colleges.some((m) => m.id === c.id));
+  const requestMatchesCurrent = requested && matchSat === requested.sat && profile.state === requested.state;
+  const submitMatch = (e) => {
+    e.preventDefault();
+    if (matchSat == null) return;
+    setRequested((previous) => ({ sat: matchSat, state: profile.state, attempt: (previous?.attempt ?? 0) + 1 }));
+  };
+  const setTestType = (testType) => {
+    setScoreDraft("");
+    change({ testType, testScore: null });
+  };
+  const setTestScore = (value) => {
+    setScoreDraft(value);
+    const score = /^\d+$/.test(value) ? Number(value) : null;
+    change({ testScore: Number.isInteger(score) && score >= bounds[0] && score <= bounds[1] ? score : null });
+  };
   return (
     <>
       <p className="lead">A good list has a few of each kind.</p>
@@ -306,6 +338,22 @@ function Others({ profile, change }) {
         <select id="state" value={profile.state} onChange={(e) => change({ state: e.target.value, near: null })}>
           <option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}
         </select>
+        <form className="match-form" lang={profile.lang} onSubmit={submitMatch}>
+          <label htmlFor="test-type">{text.testType}</label>
+          <select id="test-type" value={profile.testType} onChange={(e) => setTestType(e.target.value)}>
+            <option value="">{text.noTest}</option><option value="sat">SAT</option><option value="act">ACT</option>
+          </select>
+          <label htmlFor="test-score">{text.testScore}</label>
+          <input id="test-score" type="number" min={bounds[0]} max={bounds[1]} step="1" value={scoreDraft}
+            disabled={!profile.testType} onChange={(e) => setTestScore(e.target.value)} />
+          <button type="submit" className="btn soft" disabled={!validScore}>{text.findMatches}</button>
+        </form>
+        {requestMatchesCurrent && <div lang={profile.lang}>{matches.busy ? <p role="status">{text.searching}</p>
+          : matches.error ? <p className="warn" role="status">{text.error}</p>
+            : freshMatches.length ? <><p className="hint">{text.matchLead}</p><div className="chips">{freshMatches.map((c) => (
+                <button key={c.id} type="button" onClick={() => change(add(profile, c, c.fit === "target" ? "match" : "safety"))}>
+                  {shortName(c.name)} <span>{text.fit[c.fit]}</span></button>))}</div></>
+              : <p className="hint">{text.noneFound}</p>}</div>}
         {profile.state && (fresh.length > 0
           ? <><div className="chips">{fresh.map((c) => (
               <button key={c.id} type="button" onClick={() => change(add(profile, c, group))}>

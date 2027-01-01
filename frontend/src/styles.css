@@ -224,6 +224,11 @@ button.tile:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgb(34 48 3
 .fact details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; } .fact details .ticks { margin-bottom: 12px; }
 .tags { list-style: none; margin: 14px 0; padding: 0; } .tags li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); } .tags select { min-height: 44px; padding: 6px 12px; flex: none; }
 .tag-dream { background: var(--pink); } .tag-reach { background: var(--peach); } .tag-match { background: var(--sky); } .tag-safety { background: var(--mint); }
+.fit-badge { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: 13px; white-space: nowrap; }
+.fit-reach, .fit-below { background: var(--peach); } .fit-target, .fit-within { background: var(--sky); }
+.fit-safety, .fit-above { background: var(--mint); } .fit-test_blind, .fit-unreported, .fit-no_score { background: var(--card); }
+.match-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; width: 100%; }
+.match-form input { width: 100px; min-height: 44px; padding: 6px 10px; }
 .skip-big { background: var(--mint); } .fact .chips { margin-top: 4px; }
 
 @media (max-width: 900px) {

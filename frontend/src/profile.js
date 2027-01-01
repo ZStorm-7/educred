@@ -18,6 +18,7 @@ export const EMPTY = {
   sat: true, otherFee: null, travel: false, travelCost: null,   // the Cost page. null means "use our guess"
   near: null,              // a rounded location, if the student shared it. Never put in a link
   va: {},                  // the Virginia tuition check. Never sent or put in a link
+  testType: "", testScore: null,  // optional anticipated SAT or ACT score
   transfer: false,         // coming from a school in another country
   finished: false,
 };

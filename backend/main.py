@@ -99,6 +99,39 @@ def suggest(state: str, group: Literal["reach", "match", "safety"]):
     return [public(c) for c in found[:6]]
 
 
+def fit_category(college, sat):
+    """Compare a SAT composite with the combined College Scorecard middle-50 range."""
+    if college["name"].startswith("University of California-"):
+        return "test_blind"
+    values = (college["math_low"], college["math_high"], college["reading_low"], college["reading_high"])
+    if any(value is None for value in values):
+        return "unreported"
+    low = college["math_low"] + college["reading_low"]
+    high = college["math_high"] + college["reading_high"]
+    rate = college["admission_rate"]
+    if sat < low or (rate is not None and rate < .2):
+        return "reach"
+    if sat >= high and rate is not None and rate >= .4:
+        return "safety"
+    return "target"
+
+
+@app.get("/api/match-colleges")
+def match_colleges(sat: int = Query(ge=400, le=1600), state: str = Query(default="", max_length=2),
+                   limit: int = Query(default=12, ge=1, le=50)):
+    """Suggest score-fit Target and Safety colleges, preferring those with credit rules."""
+    home = state.upper()
+    found = []
+    for college in COLLEGES:
+        if home and college["state"] != home:
+            continue
+        fit = fit_category(college, sat)
+        if fit in ("target", "safety"):
+            found.append((college["id"] not in planner.COLLEGES, fit != "target", college["name"], college, fit))
+    found.sort(key=lambda row: row[:3])
+    return [{**public(college), "fit": fit} for _, _, _, college, fit in found[:limit]]
+
+
 @app.get("/api/majors")
 def majors(q: str = ""):
     """Search majors by their own name, or by a career they lead to."""
@@ -169,7 +202,8 @@ def pay(cip, college_id):
 @app.get("/api/cost")
 def cost(cip: str = "", college: list[int] = Query(default=[], max_length=20)):
     """Tuition, housing and pay for the student's colleges. The student's own details aren't sent."""
-    keep = ("id", "name", "state", "students", "tuition_in", "tuition_out", "housing", "net_price")
+    keep = ("id", "name", "state", "students", "tuition_in", "tuition_out", "housing", "net_price",
+            "admission_rate", "math_low", "math_high", "reading_low", "reading_high")
     return {"source": PAY["source"], "checked_on": PAY["checked_on"], "housing_checked_on": COLLEGE_DATA["housing_checked_on"], "nation": PAY["nation"].get(cip.replace(".", "")[:4]),
             "colleges": [{**{k: BY_ID[i][k] for k in keep}, "pay": pay(cip, i)} for i in dict.fromkeys(college) if i in BY_ID]}
 

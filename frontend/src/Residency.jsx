@@ -28,17 +28,21 @@ export function ResidencyPicker({ profile, change }) {
 }
 
 export function ResidencyNotes({ profile, change }) {
-  const { residency: w } = wordsFor(profile);
-  if (profile.residency === "outstate" || profile.residency === "intl") return <div className="fact" lang={profile.lang}><p>{w[profile.residency]}</p></div>;
-  if (profile.residency !== "visa") return null;
+  const { residency: w, aid } = wordsFor(profile);
+  const visa = profile.residency === "visa";
   const out = profile.state === "VA" && ["no", "unclear"].includes(virginiaCheck(profile.va));
   return (<>
-    {profile.state === "VA" && change && <VirginiaCheck profile={profile} change={change} />}
+    {visa && profile.state === "VA" && change && <VirginiaCheck profile={profile} change={change} />}
     <div className="fact" lang={profile.lang}>
-      {!out && <p><strong>{w.alertTitle}</strong>{w.alert}</p>}
-      <p>{out ? w.outShown : w.estimate}</p>
-      <details><summary>{w.steps}</summary><ul className="ticks">{w.list.map((s) => <li key={s}>{s}</li>)}</ul>
-        <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
+      {(profile.residency === "outstate" || profile.residency === "intl") && <p>{w[profile.residency]}</p>}
+      {visa && <>
+        {!out && <p><strong>{w.alertTitle}</strong>{w.alert}</p>}
+        <p>{out ? w.outShown : w.estimate}</p>
+        <details><summary>{w.steps}</summary><ul className="ticks">{w.list.map((s) => <li key={s}>{s}</li>)}</ul>
+          <p>{w.other} <Out href={SOURCES.ucVisa}>{w.ucVisa}</Out>, <Out href={SOURCES.vaRule}>{w.vaRule}</Out></p></details>
+      </>}
+      <p><strong>{aid.meritTitle}</strong>{aid.merit}</p>
+      <p><strong>{aid.athleticTitle}</strong>{aid.athletic}</p>
     </div>
   </>);
 }
@@ -50,6 +54,7 @@ export function AidNote({ profile }) {
     <div className="fact" lang={profile.lang}>
       <p><strong>{w.title}</strong>{w.text}</p>
       <p>{w.cosigner} {w.exceptions} <Out href={SOURCES.aid}>{w.source}</Out></p>
+      <p>{w.parentFinance}</p>
     </div>
   );
 }

@@ -23,6 +23,51 @@ export const DE_LOW = 10, DE_HIGH = 30;      // one community college transcript
 export const LONG_LIST = 10, BIG_BILL = 1000;
 export const TRAVEL = 1500;                  // our guess: three round trips at about $500. The student can change it
 
+/* Concordance band midpoints, rounded to the nearest 10 SAT points and floored at 400. */
+export const ACT_TO_SAT = {
+  1: 400, 2: 400, 3: 400, 4: 400, 5: 400, 6: 430, 7: 480, 8: 530, 9: 580,
+  10: 630, 11: 670, 12: 710, 13: 750, 14: 800, 15: 850, 16: 900, 17: 940,
+  18: 970, 19: 1000, 20: 1040, 21: 1080, 22: 1110, 23: 1140, 24: 1180,
+  25: 1210, 26: 1240, 27: 1280, 28: 1310, 29: 1340, 30: 1370, 31: 1400,
+  32: 1430, 33: 1470, 34: 1510, 35: 1550, 36: 1590,
+};
+
+export function satEquivalent(testType, testScore) {
+  if (!Number.isInteger(testScore)) return null;
+  if (testType === "sat") return testScore >= 400 && testScore <= 1600 ? testScore : null;
+  return testType === "act" ? ACT_TO_SAT[testScore] ?? null : null;
+}
+
+export const anticipatedSat = (profile) => satEquivalent(profile.testType, profile.testScore);
+
+export function satRange(college) {
+  const values = [college.math_low, college.math_high, college.reading_low, college.reading_high];
+  if (!values.every(Number.isFinite)) return null;
+  return { low: college.math_low + college.reading_low, high: college.math_high + college.reading_high };
+}
+
+export const isTestBlind = (college) => college.name?.startsWith("University of California-") ?? false;
+
+export function scorePosition(college, sat) {
+  if (isTestBlind(college)) return "test_blind";
+  const range = satRange(college);
+  if (!range) return "unreported";
+  if (sat == null) return "no_score";
+  if (sat < range.low) return "below";
+  if (sat > range.high) return "above";
+  return "within";
+}
+
+export function fitCategory(college, sat) {
+  if (isTestBlind(college)) return "test_blind";
+  const range = satRange(college);
+  if (!range) return "unreported";
+  if (sat == null) return college.admission_rate != null && college.admission_rate < .2 ? "reach" : null;
+  if (sat < range.low || (college.admission_rate != null && college.admission_rate < .2)) return "reach";
+  if (sat >= range.high && college.admission_rate != null && college.admission_rate >= .4) return "safety";
+  return "target";
+}
+
 /* Residency and aid */
 export const STATUSES = ["resident", "outstate", "visa", "intl"];
 export const onVisa = (profile) => profile.residency === "visa" || profile.residency === "intl";

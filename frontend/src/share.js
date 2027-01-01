@@ -6,7 +6,7 @@ import { paysInState } from "./insights.js";
 // that part to a server, so there is nothing for us to store.
 const KEYS = ["grade", "programs", "state", "major", "family", "minor", "offered", "taken", "math", "language", "limit", "time",
   "guess", "priority", "most", "scores", "grades", "diploma", "credits", "kinds", "saved", "done", "lang", "must", "skip",
-  "sat", "otherFee", "travel", "travelCost"];
+  "sat", "otherFee", "travel", "travelCost", "testType", "testScore"];
 // Left out on purpose, because they can show immigration status: residency, va, transfer,
 // and the checklist line written for students who can't use the FAFSA.
 const PRIVATE_STEPS = Object.values(INSIGHTS).map((w) => w.journeyAid);
@@ -53,6 +53,9 @@ export function readLink(code) {
       diploma: pick(p.diploma, ["advanced", "standard"], null),
       credits: p.credits ? table(p.credits, (n) => typeof n === "number" && n >= 0 && n <= 12) : null,
       sat: p.sat !== false, travel: p.travel === true, residency: p.outPrice === true ? "outstate" : "",
+      testType: pick(p.testType, ["sat", "act"], ""),
+      testScore: p.testType === "sat" ? whole(p.testScore, 400, 1600)
+        : p.testType === "act" ? whole(p.testScore, 1, 36) : null,
       otherFee: whole(p.otherFee, 0, 99999), travelCost: whole(p.travelCost, 0, 99999),
       kinds: texts(p.kinds, 20), saved: texts(p.saved, 60), done: texts(p.done, 60), lang: pick(p.lang, ["en", "es"], "en"),
     };

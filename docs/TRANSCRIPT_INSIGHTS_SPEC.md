@@ -19,12 +19,15 @@ Extend the existing College Cost & Loan Comparison view to include upfront, non-
 
 ### Feature B: Residency, Visa Status & Aid Eligibility Advisor (Profile & Costs)
 Add an optional **"Residency & Aid Profile"** selector in the student setup (no PII required):
-- Options: `In-State Resident (US Citizen/PR)`, `Out-of-State Resident`, `Dependent Visa / Non-Citizen (e.g., H4) with 18+ Months State Residency`, `International Student`.
+- Options: `In-State Resident (US Citizen/PR)`, `Out-of-State Resident`, `H-4 Dependent Visa`, `International/F-1 Student`. Keep this optional profile in the browser only; exclude it from shared links.
 - **Actionable Guidance Rules:**
-  - If `Dependent Visa / Non-Citizen (18+ Months State Residency)` is selected:
-    1. Apply **In-State Tuition** rates in the cost calculator.
-    2. Display a **"Billing Verification Alert"** on the Summary/Costs page: *"Universities sometimes default non-citizen residents to International/Out-of-State tuition on initial offers. Contact the Admissions/Residency Office with parent state tax returns and 18+ month address proof to reclassify to In-State tuition."*
-    3. Update the Loan Comparison section to note that **federal FAFSA loans are unavailable** for H4/non-citizen statuses, highlighting private loan options (e.g., Sallie Mae) or family financing.
+  - For an H-4 student, estimate **In-State Tuition** only for colleges in the selected home state, and explain that eligibility depends on state and campus rules. Examples include a parent's established domicile (often 12+ months of residence and state tax filings) or attending at least two years of high school in that state. Do not imply this is universally available; students must confirm with the college. F-1 students remain out-of-state/international.
+  - Display a **"Billing Verification Alert"** on the Summary/Costs page: *"Universities sometimes default H-4 residents to out-of-state or international tuition on initial offers. Contact the registrar or domicile office with parent state tax returns and proof of state domicile to request in-state reclassification."*
+  - For H-4, F-1, and other temporary non-immigrant statuses, configure GradBuddy to exclude federal loans. Explain that federal grants, federal work-study, and Direct Loans are unavailable, while university merit scholarships, institutional grants (often via CSS Profile), family financing, payment plans, and private loans may remain options.
+  - Explain that merit scholarships and out-of-state tuition waivers or adjustments can depend on GPA, test scores, and college policies. Families can share competing financial-aid offers from peer colleges with admissions or financial-aid offices and ask whether the college can match an offer or reconsider its out-of-state rate.
+  - Warn that athletic scholarships may have multi-year or renewal terms and participation/eligibility conditions; stopping participation or losing eligibility may lead to a reduced or revoked award. Advise families to review the specific offer terms with the athletics office.
+  - Alongside private loans and cosigner requirements, mention parent savings and payment plans, and that some families consider employer loans or benefits or a 401(k) loan. Encourage checking plan terms and repayment, tax, and retirement consequences.
+  - Explain the H-4 age-21 transition: dependent status ends at 21; families should ask whether transitioning to F-1 changes tuition classification or institutional aid.
 
 ### Feature C: College Tiering & Major Strategy Tagging
 Allow students to tag each selected college as **Reach**, **Target**, or **Safety**:
