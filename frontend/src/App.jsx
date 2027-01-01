@@ -61,6 +61,10 @@ export default function App() {
   }, []);
   useEffect(() => save(mine), [mine]);
   useEffect(() => countVisit(where), [where]);
+  useEffect(() => {   // on a phone the menu scrolls sideways, so bring the open page's tab into view
+    const tab = document.querySelector(".bar nav [aria-current]");
+    if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
+  });
 
   const answers = example ?? mine;
   const known = catalog.data?.families[answers.family];

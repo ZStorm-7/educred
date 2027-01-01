@@ -78,7 +78,7 @@ export default function Plan({ profile, change, catalog }) {
         <section><h2>Why other classes aren't here</h2>
           <p>Add one to see how your plan changes. You can always undo it.</p>
           <ul className="left-out">{plan.left_out.map((e) => <li key={e.id}><div><strong>{e.program} {e.name}</strong><span>{e.reason}</span></div>
-            {e.can_try && !e.asked && <button type="button" className="btn soft" onClick={() => tryIt(e.id)} aria-label={`Try ${e.program} ${e.name}`}>Try it</button>}
+            {e.can_try && !e.asked && <button type="button" className="btn soft" onClick={() => tryIt(e.id)} aria-label={`Try it: ${e.program} ${e.name}`}>Try it</button>}
             {e.asked && <small>You asked for it, but it doesn't fit your other rules</small>}</li>)}</ul></section>
       )}
 

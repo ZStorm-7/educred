@@ -227,8 +227,9 @@ button.tile:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgb(34 48 3
 .fit-badge { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: 13px; white-space: nowrap; }
 .fit-reach, .fit-below { background: var(--peach); } .fit-target, .fit-within { background: var(--sky); }
 .fit-safety, .fit-above { background: var(--mint); } .fit-test_blind, .fit-unreported, .fit-no_score { background: var(--card); }
-.match-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; width: 100%; }
-.match-form input { width: 100px; min-height: 44px; padding: 6px 10px; }
+.match-form { display: grid; gap: 6px; justify-items: start; width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.match-form input { width: 140px; min-height: 44px; padding: 6px 10px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: start; }
 .skip-big { background: var(--mint); } .fact .chips { margin-top: 4px; }
 
 @media (max-width: 900px) {

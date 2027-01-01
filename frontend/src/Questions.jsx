@@ -338,6 +338,12 @@ function Others({ profile, change }) {
         <select id="state" value={profile.state} onChange={(e) => change({ state: e.target.value, near: null })}>
           <option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}
         </select>
+        {profile.state && (fresh.length > 0
+          ? <><div className="chips">{fresh.map((c) => (
+              <button key={c.id} type="button" onClick={() => change(add(profile, c, group))}>
+                {shortName(c.name)} <span>{percent(c.admission_rate)}</span></button>))}</div>
+            <p className="hint">Sorted by admission rate only. Your own grades matter too, so ask your counselor.</p></>
+          : !ideas.busy && <p className="hint">{ideas.error ? "Ideas aren't loading right now." : "No ideas in this state for this group."}</p>)}
         <form className="match-form" lang={profile.lang} onSubmit={submitMatch}>
           <label htmlFor="test-type">{text.testType}</label>
           <select id="test-type" value={profile.testType} onChange={(e) => setTestType(e.target.value)}>
@@ -354,12 +360,6 @@ function Others({ profile, change }) {
                 <button key={c.id} type="button" onClick={() => change(add(profile, c, c.fit === "target" ? "match" : "safety"))}>
                   {shortName(c.name)} <span>{text.fit[c.fit]}</span></button>))}</div></>
               : <p className="hint">{text.noneFound}</p>}</div>}
-        {profile.state && (fresh.length > 0
-          ? <><div className="chips">{fresh.map((c) => (
-              <button key={c.id} type="button" onClick={() => change(add(profile, c, group))}>
-                {shortName(c.name)} <span>{percent(c.admission_rate)}</span></button>))}</div>
-            <p className="hint">Sorted by admission rate only. Your own grades matter too, so ask your counselor.</p></>
-          : !ideas.busy && <p className="hint">{ideas.error ? "Ideas aren't loading right now." : "No ideas in this state for this group."}</p>)}
       </div>
     </>
   );

@@ -101,8 +101,8 @@ function Colleges({ colleges, profile }) {
           <tr key={c.id}><th scope="row">{shortName(c.name)}</th><td data-label="Admits">{percent(c.admission_rate)}</td><td data-label="Graduate">{percent(c.graduation_rate)}</td>
             <td data-label="Yearly cost after aid">{dollars(c.net_price)}</td><td data-label="Typical pay">{dollars(c.earnings)}</td>
             <td data-label="SAT math">{range(c.math_low, c.math_high)}</td><td data-label="SAT reading">{range(c.reading_low, c.reading_high)}</td>
-            <td data-label={w.journeyFit} lang={profile.lang}><span className={`fit-badge fit-${position}`}>{w.positions[position]}</span>
-              {fit && !["test_blind", "unreported"].includes(fit) && <>{" "}<span className={`fit-badge fit-${fit}`}>{w.fit[fit]}</span></>}</td></tr>
+            <td data-label={w.journeyFit} lang={profile.lang}><span className="badges"><span className={`fit-badge fit-${position}`}>{w.positions[position]}</span>
+              {fit && !["test_blind", "unreported"].includes(fit) && <>{" "}<span className={`fit-badge fit-${fit}`}>{w.fit[fit]}</span></>}</span></td></tr>
           );
         })}</tbody></table>
       <p className="hint">Middle SAT means half of the students scored in this range. Pay covers students who got federal aid. Cost is an average for students with aid, and yours may differ. From the{" "}
