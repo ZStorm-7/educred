@@ -160,3 +160,23 @@ def test_stafford_school_grades_are_followed():
     plan = web.post("/api/plan", json=answers).json()
     taken = [(c["id"], y["grade"]) for y in plan["years"] for c in y["classes"]]
     assert taken and all(exam in school and grade in school[exam] for exam, grade in taken)
+
+
+def language_rows(**changes):
+    body = web.post("/api/plan", json={**ANSWERS, "grade": 8, **changes}).json()
+    return {r["name"] for y in body["roadmap"] for r in y["core"] if r["subject"] == "Language"}
+
+
+def test_roadmap_names_the_students_own_language():
+    assert language_rows(customLanguage="Hindi") == {"Hindi (Years 1–3)"}
+    assert language_rows(customLanguage="   ") == {"Same language every year"}
+    assert language_rows() == {"Same language every year"}
+
+
+def test_a_scheduled_language_exam_keeps_the_usual_wording():
+    found = language_rows(customLanguage="Hindi", offered=["spanlang"], languages=["spanlang"], must=["spanlang"])
+    assert found == {"Same language every year"}
+
+
+def test_a_very_long_language_name_is_refused():
+    assert web.post("/api/plan", json={**ANSWERS, "customLanguage": "x" * 41}).status_code == 422

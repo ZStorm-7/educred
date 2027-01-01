@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { ACT_TO_SAT, applicationCosts, canTransfer, crowdedMajor, fitCategory, gpaRisks, lectureSkips, loanChanges, majorTip, noFederalAid, paysInState, retag, satEquivalent, satRange, scorePosition, systemOf, tuitionFor, yearCost } from "./insights.js";
+import { ACT_TO_SAT, applicationCosts, canTransfer, crowdedMajor, ecTierOf, evaluateStudentFit, normalGpa, rigorCredits, fitCategory, gpaRisks, lectureSkips, loanChanges, majorTip, noFederalAid, paysInState, retag, satEquivalent, satRange, scorePosition, systemOf, tuitionFor, yearCost } from "./insights.js";
 import { INSIGHTS } from "./insightText.js";
 import { EMPTY, question } from "./profile.js";
 import { makeLink, readLink } from "./share.js";
@@ -211,4 +211,83 @@ test("every new string exists in both languages and is translated", () => {
     Object.keys(a).forEach((k) => walk(a[k], b[k], `${path}.${k}`));
   };
   walk(INSIGHTS.en, INSIGHTS.es, "words");
+});
+
+/* High School Fit */
+const school = (changes) => ({ id: 1, name: "Test University", admission_rate: .6, math_low: 550, math_high: 650, reading_low: 550, reading_high: 650, ...changes });
+const empty = plan();
+const rating = (changes, college = school()) => evaluateStudentFit(student(changes), empty, [college]).colleges[0].rating;
+const sat = (testScore) => ({ testType: "sat", testScore });
+
+test("GPA is put on a 4-point scale and bad values are ignored", () => {
+  assert.equal(normalGpa({ gpa: 3.5, gpaScale: "4.0" }), 3.5);
+  assert.equal(normalGpa({ gpa: 4.4, gpaScale: "4.0" }), 4);
+  assert.equal(normalGpa({ gpa: 4.5, gpaScale: "5.0" }), 3.6);
+  assert.deepEqual([null, -1, 5.1, "4"].map((gpa) => normalGpa({ gpa, gpaScale: "4.0" })), [null, null, null, null]);
+});
+
+test("credits add passed exams, extra credits and planned classes without counting one twice", () => {
+  const mine = student({ taken: { hug: 4, apush: 2, ib_bio: 3, de_eng: 2 }, extraCredits: 6 });
+  const planned = plan({ 11: [card("calcbc"), card("hug")] }, [card("ib_hist")]);
+  assert.deepEqual(rigorCredits(mine, planned), { earned: 12, planned: 6, total: 18 });
+  assert.equal(rigorCredits(student({ extraCredits: 500 }), empty).earned, 60);
+});
+
+test("test score, GPA and credits together set the rating", () => {
+  assert.equal(rating({ gpa: 3.9, ...sat(1400) }), "safety");
+  assert.equal(rating({ gpa: 3.5, ...sat(1200) }), "target");
+  assert.equal(rating({ gpa: 3.9, ...sat(1000) }), "reach");                   // below the middle 50%
+  assert.equal(rating({ gpa: 2.5, ...sat(1200) }), "reach");
+  assert.equal(rating({ gpa: 3.5, ...sat(1200) }, school({ admission_rate: .8 })), "target");
+  assert.equal(rating({ gpa: 3.5, extraCredits: 30, ...sat(1400) }), "safety");
+});
+
+test("test-blind and unreported colleges skip the score, and no information gives no rating", () => {
+  const blind = school({ name: "University of California-Davis" });
+  assert.equal(rating({ gpa: 3.8, ...sat(400) }, blind), "target");
+  assert.equal(rating({ gpa: 3.8, ...sat(400) }, school({ math_low: null })), "target");
+  assert.equal(rating({}), "unknown");
+  assert.equal(rating({ ibDiploma: true, ecTier: "national", sportLevel: "recruited" }), "unknown");
+});
+
+test("Ivy League and very low admit rates stay a lottery, and selective colleges are never safeties", () => {
+  const best = { gpa: 4, extraCredits: 60, ibDiploma: true, ecTier: "national", sportLevel: "recruited", ...sat(1600) };
+  assert.equal(rating(best, school({ admission_rate: .1 })), "lottery");
+  assert.equal(rating(best, school({ id: 190415, admission_rate: .2 })), "lottery");   // Cornell, whatever the rate says
+  assert.equal(rating({}, school({ admission_rate: .05 })), "lottery");
+  assert.equal(rating(best, school({ admission_rate: .18 })), "reach");
+  assert.equal(rating(best, school({ admission_rate: .3 })), "target");
+  assert.equal(rating(best, school({ admission_rate: null })), "target");
+});
+
+test("IB Diploma, activities and sports each lift a rating, within a limit", () => {
+  const base = { gpa: 3.2, ...sat(1200) };                                     // one point from the test
+  const points = { ...base, gpa: 3.5 };                                        // two points, two short of a safety
+  assert.equal(rating(points), "target");
+  assert.equal(rating({ ...points, ibDiploma: true, ecTier: "leader" }), "safety");
+  assert.equal(rating({ ...points, sportLevel: "recruited", ecTier: "active" }), "safety");
+  assert.equal(rating({ ...base, gpa: 2.9 }), "reach");
+  assert.equal(rating({ ...base, gpa: 2.9, ibDiploma: true }), "target");
+  assert.equal(rating({ ...base, gpa: 2.9, ecTier: "national" }), "target");
+  assert.equal(rating({ ...base, gpa: 2.9, sportLevel: "recruited" }), "target");
+  assert.equal(rating({ ...base, ibDiploma: true, ecTier: "national", sportLevel: "recruited" }), "target");   // capped at two
+  const { breakdown } = evaluateStudentFit(student({ ...points, ibDiploma: true, sportLevel: "varsity" }), empty, [school()]);
+  assert.deepEqual(breakdown, { test: "helps", academics: "helps", ib: "helps", activities: "neutral", sports: "helps" });
+});
+
+test("saved activities fill in the activity level, and the student can change it", () => {
+  assert.equal(ecTierOf(student({})), "none");
+  assert.equal(ecTierOf(student({ saved: ["a", "b", "c", "d"] })), "active");
+  assert.equal(ecTierOf(student({ saved: ["a"], ecTier: "none" })), "none");
+});
+
+test("GPA and fit answers stay in the browser: not in links, and not in plan requests", () => {
+  const secret = { gpa: 3.87, gpaScale: "5.0", extraCredits: 17, ibDiploma: true, ecTier: "national", sportLevel: "recruited", language: "other", customLanguage: "Tamil" };
+  const back = readLink(makeLink(student(secret)).split("shared/")[1]);
+  for (const key of ["gpa", "gpaScale", "extraCredits", "ibDiploma", "ecTier", "sportLevel", "customLanguage"]) assert.equal(back[key], EMPTY[key], key);
+  const body = question(student(secret), catalog);
+  assert.equal(body.customLanguage, "Tamil");
+  assert.deepEqual(body.languages, []);
+  assert.doesNotMatch(JSON.stringify(body), /gpa|3\.87|extraCredits|ibDiploma|ecTier|sportLevel/);
+  assert.equal(question(student({ ...secret, language: "french" }), catalog).customLanguage, "");
 });

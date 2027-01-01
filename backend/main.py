@@ -267,6 +267,7 @@ class Profile(BaseModel):
     grades: dict[str, list[int]] = Field(default={}, max_length=100)   # grades the school allows, if we know them
     taken: dict[str, int] = {}
     languages: list[str] = []
+    customLanguage: str = Field(default="", max_length=40)   # a language with no AP or IB exam here, for the roadmap
     colleges: list[int] = Field(default=[], max_length=20)   # best-loved first
     limit: int = Field(default=3, ge=0, le=8)
     most: int | None = Field(default=None, ge=1, le=20)      # total AP exams, if the student wants fewer
@@ -325,7 +326,7 @@ def plan(answers: Profile):
         "offered": [e for e in dict.fromkeys(answers.offered) if e in planner.EXAMS and planner.EXAMS[e]["program"] in wanted],
         "grades": answers.grades,
         "taken": {e: s for e, s in answers.taken.items() if e in planner.EXAMS and 1 <= s <= 7},
-        "languages": answers.languages, "scores": answers.scores, "guess": answers.guess,
+        "languages": answers.languages, "custom_language": " ".join(answers.customLanguage.split()), "scores": answers.scores, "guess": answers.guess,
         # The first college counts three times, the second two and a half, and so on down to one
         "colleges": [(c, max(1, 3 - i / 2)) for i, c in enumerate(ranked)],
         "limit": answers.limit, "most": answers.most, "priority": answers.priority, "ap_too": bool({"AP", "DE"} & wanted),

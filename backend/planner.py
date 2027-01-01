@@ -498,6 +498,10 @@ def roadmap(profile, plan):
     """The regular classes for each year. An advanced class in the same subject takes the regular one's place."""
     start = min(profile["grade"] + 1, 12)
     years = []
+    # The student's own language, unless an AP or IB language exam is on the plan
+    custom = profile.get("custom_language")
+    exam_planned = any(EXAMS[e]["subject"] == "World languages" for e in plan)
+    language = f"{custom} (Years 1–3)" if custom and not exam_planned else "Same language every year"
     for year in range(start, 13):
         mine = [e for e, y in plan.items() if y == year or (y == IB_YEAR and year >= 11)]
         english, science, history = USUAL[year]
@@ -512,7 +516,7 @@ def roadmap(profile, plan):
                 honors = profile.get("honors") and year >= 9 and not usual.startswith(("A ", "Calculus", "Statistics"))
                 rows.append(dict(subject=subject, name=f"Honors {usual}" if honors else usual, advanced=False))
         if year >= 9 and year <= 11:
-            rows.append(dict(subject="Language", name="Same language every year", advanced=any(EXAMS[e]["subject"] == "World languages" for e in mine)))
+            rows.append(dict(subject="Language", name=language, advanced=any(EXAMS[e]["subject"] == "World languages" for e in mine)))
         if profile.get("cte") and year >= 10:
             rows.append(dict(subject="Career class", name="Next class in your career and technical program", advanced=False))
         years.append(dict(grade=year, core=rows))

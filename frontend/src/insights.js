@@ -71,6 +71,81 @@ export function fitCategory(college, sat) {
   return "target";
 }
 
+/* High School Fit: a self-rating from fixed rules. It is not an admission chance. */
+export const IVY = new Set([217156, 190150, 190415, 182670, 166027, 215062, 186131, 130794]);
+export const LOTTERY_RATE = .15;
+export const CREDITS_PER_CLASS = 3;   // our estimate for one AP, IB or Dual Enrollment class
+export const MANY_CREDITS = 24;
+export const EC_TIERS = ["none", "active", "leader", "national"];
+export const SPORT_LEVELS = ["none", "varsity", "recruited"];
+const EC_POINTS = { none: 0, active: .5, leader: 1, national: 1.5 };
+const SPORT_POINTS = { none: 0, varsity: .5, recruited: 1.5 };
+const HOLISTIC_MOST = 2;   // activities, IB and sports together can't add more than this
+
+// Saving activities only shows interest, so on its own it never counts as leading
+export const ecTierOf = (profile) => (EC_TIERS.includes(profile.ecTier) ? profile.ecTier : profile.saved?.length ? "active" : "none");
+
+// GPA on a 4-point scale. A 4.0-scale GPA above 4 (weighted) counts as 4
+export function normalGpa({ gpa, gpaScale }) {
+  if (!Number.isFinite(gpa) || gpa < 0 || gpa > 5) return null;
+  return Math.min(4, gpaScale === "5.0" ? (gpa * 4) / 5 : gpa);
+}
+
+const passed = (exam, score) => score >= (isDual(exam) ? 2 : exam.startsWith("ib_") ? 4 : 3);
+const isDual = (exam) => exam.startsWith("de_");
+
+// Credits already earned (passed exams plus extra ones) and credits the plan adds
+export function rigorCredits(profile, plan) {
+  const taken = profile.taken ?? {};
+  const done = Object.entries(taken).filter(([exam, score]) => passed(exam, score)).length;
+  const extra = Number.isInteger(profile.extraCredits) ? Math.min(60, Math.max(0, profile.extraCredits)) : 0;
+  const planned = plan ? new Set(classesIn(plan).map((c) => c.id).filter((id) => !(id in taken))).size : 0;
+  const earned = done * CREDITS_PER_CLASS + extra;
+  return { earned, planned: planned * CREDITS_PER_CLASS, total: earned + planned * CREDITS_PER_CLASS };
+}
+
+const TEST_POINTS = { above: 2, within: 1, below: -1 };
+const gpaPoints = (gpa) => (gpa == null ? null : gpa >= 3.75 ? 2 : gpa >= 3.4 ? 1 : gpa >= 3 ? 0 : -1);
+const RANK = ["reach", "target", "safety"];
+
+function rate(college, position, academics, holistic) {
+  const admit = college.admission_rate;
+  if (IVY.has(college.id) || (admit != null && admit < LOTTERY_RATE)) return "lottery";
+  const test = TEST_POINTS[position];
+  if (academics.gpa == null && test == null) return "unknown";   // activities alone say too little
+  const score = (test ?? 0) + (academics.gpa ?? 0) + academics.credits + holistic + (admit >= .75 ? 1 : 0);
+  if (position === "below" || score < 1) return "reach";
+  // However strong the student, a selective college can't be a safety
+  const most = admit != null && admit < .2 ? "reach" : admit == null || admit < .4 ? "target" : "safety";
+  const mine = score >= 4 ? "safety" : "target";
+  return RANK[Math.min(RANK.indexOf(most), RANK.indexOf(mine))];
+}
+
+const effect = (points) => (points == null ? "none" : points > 0 ? "helps" : points < 0 ? "hurts" : "neutral");
+
+// "colleges" come from /api/cost, which has each college's score range and admission rate
+export function evaluateStudentFit(profile, plan, colleges) {
+  const sat = anticipatedSat(profile), gpa = normalGpa(profile), credits = rigorCredits(profile, plan);
+  const tier = ecTierOf(profile), sport = SPORT_LEVELS.includes(profile.sportLevel) ? profile.sportLevel : "none";
+  const academics = { gpa: gpaPoints(gpa), credits: credits.total >= MANY_CREDITS ? 1 : 0 };
+  const points = { ib: profile.ibDiploma ? 1 : 0, activities: EC_POINTS[tier], sports: SPORT_POINTS[sport] };
+  const holistic = Math.min(HOLISTIC_MOST, points.ib + points.activities + points.sports);
+  const rated = colleges.map((c) => {
+    const position = scorePosition(c, sat);
+    return { id: c.id, position, range: satRange(c), rating: rate(c, position, academics, holistic) };
+  });
+  const scored = rated.filter((c) => c.position in TEST_POINTS);
+  const inRange = scored.filter((c) => c.position !== "below").length;
+  const academic = academics.gpa == null && !credits.total ? null : (academics.gpa ?? 0) + academics.credits;
+  return {
+    colleges: rated, gpa, credits, tier, sport, inRange, scored: scored.length,
+    breakdown: {
+      test: !scored.length ? "none" : inRange ? "helps" : "hurts",
+      academics: effect(academic), ib: effect(points.ib), activities: effect(points.activities), sports: effect(points.sports),
+    },
+  };
+}
+
 /* Residency and aid */
 export const STATUSES = ["resident", "outstate", "visa", "intl"];
 export const onVisa = (profile) => profile.residency === "visa" || profile.residency === "intl";

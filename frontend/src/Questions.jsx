@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { get, useLoad } from "./api.js";
 import { STATES, hasExams, isGrade, isYoung, percent, scoreText, shortName } from "./profile.js";
-import { satEquivalent } from "./insights.js";
+import { anticipatedSat } from "./insights.js";
 import { Scenery, Sides } from "./Plants.jsx";
 import { ResidencyPicker } from "./Residency.jsx";
 import { wordsFor } from "./insightText.js";
+import ScoreFields from "./ScoreFields.jsx";
 import Search from "./Search.jsx";
 import { NearColleges, Where } from "./Near.jsx";
 import { Logo, Out } from "./ui.jsx";
@@ -52,8 +53,7 @@ export default function Questions({ profile, change, catalog, onDone }) {
       options: [["algebra1", "Algebra 1 or lower"], ["geometry", "Geometry"], ["algebra2", "Algebra 2"],
         ["precalc", "Precalculus"], ["calculus", "Calculus or higher"]],
       hint: "This tells us when calculus and physics can fit." }],
-    advanced && ["language", "Which language are you studying?", Pick, { options: LANGUAGES,
-      hint: "Language exams make sense after about four years of classes." }],
+    advanced && ["language", "Which language are you studying?", Language],
     advanced && ["limit", "How many advanced classes can you take in one year?", Pick, {
       options: [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]],
       hint: "Some schools set a limit. If yours doesn't, choose what feels right to you." }],
@@ -159,6 +159,30 @@ function Programs({ profile, change }) {
 }
 
 // One big choice. Picking it moves on.
+function Language({ profile, change, next }) {
+  const w = wordsFor(profile).language;
+  const [other, setOther] = useState(profile.language === "other");
+  return (
+    <>
+      <p className="lead">Language exams make sense after about four years of classes.</p>
+      <div className="choices two">
+        {LANGUAGES.map(([value, text]) => (
+          <button key={value} type="button" aria-pressed={!other && profile.language === value}
+            onClick={() => { change({ language: value, customLanguage: "" }); next(); }}><strong>{text}</strong></button>
+        ))}
+        <button type="button" lang={profile.lang} aria-pressed={other}
+          onClick={() => { setOther(true); change({ language: "other" }); }}><strong>{w.other}</strong></button>
+      </div>
+      {other && <form className="loan" lang={profile.lang} onSubmit={(e) => { e.preventDefault(); next(); }}>
+        <div><label htmlFor="custom-language">{w.label}</label>
+          <input id="custom-language" value={profile.customLanguage} maxLength={40} autoComplete="off" placeholder={w.placeholder}
+            onChange={(e) => change({ customLanguage: e.target.value })} /></div>
+        <button type="submit" className="btn soft" disabled={!profile.customLanguage.trim()}>{w.save}</button>
+      </form>}
+    </>
+  );
+}
+
 function Pick({ id, profile, change, options, hint, next }) {
   return (
     <>
@@ -285,17 +309,12 @@ function Dream({ profile, change }) {
 
 function Others({ profile, change }) {
   const [group, setGroup] = useState("reach");
-  const [scoreDraft, setScoreDraft] = useState(profile.testScore == null ? "" : String(profile.testScore));
   const [requested, setRequested] = useState(null);
   const mine = profile.colleges.filter((c) => c.group === group);
   const ideas = useLoad((o) => (profile.state ? get(`/api/suggest?state=${profile.state}&group=${group}`, o) : Promise.resolve([])), profile.state + group);
   const fresh = (ideas.data ?? []).filter((c) => !profile.colleges.some((m) => m.id === c.id));
   const text = wordsFor(profile).match;
-  const bounds = profile.testType === "sat" ? [400, 1600] : profile.testType === "act" ? [1, 36] : [1, 0];
-  const scoreNumber = /^\d+$/.test(scoreDraft) ? Number(scoreDraft) : null;
-  const validScore = ["sat", "act"].includes(profile.testType) && Number.isInteger(scoreNumber)
-    && scoreNumber >= bounds[0] && scoreNumber <= bounds[1];
-  const matchSat = validScore ? satEquivalent(profile.testType, scoreNumber) : null;
+  const matchSat = anticipatedSat(profile);
   const matchKey = requested ? `${requested.sat}|${requested.state}|${requested.attempt}` : "";
   const matches = useLoad((o) => {
     if (!requested) return Promise.resolve([]);
@@ -311,15 +330,6 @@ function Others({ profile, change }) {
     e.preventDefault();
     if (matchSat == null) return;
     setRequested((previous) => ({ sat: matchSat, state: profile.state, attempt: (previous?.attempt ?? 0) + 1 }));
-  };
-  const setTestType = (testType) => {
-    setScoreDraft("");
-    change({ testType, testScore: null });
-  };
-  const setTestScore = (value) => {
-    setScoreDraft(value);
-    const score = /^\d+$/.test(value) ? Number(value) : null;
-    change({ testScore: Number.isInteger(score) && score >= bounds[0] && score <= bounds[1] ? score : null });
   };
   return (
     <>
@@ -347,14 +357,8 @@ function Others({ profile, change }) {
             <p className="hint">Sorted by admission rate only. Your own grades matter too, so ask your counselor.</p></>
           : !ideas.busy && <p className="hint">{ideas.error ? "Ideas aren't loading right now." : "No ideas in this state for this group."}</p>)}
         <form className="match-form" lang={profile.lang} onSubmit={submitMatch}>
-          <label htmlFor="test-type">{text.testType}</label>
-          <select id="test-type" value={profile.testType} onChange={(e) => setTestType(e.target.value)}>
-            <option value="">{text.noTest}</option><option value="sat">SAT</option><option value="act">ACT</option>
-          </select>
-          <label htmlFor="test-score">{text.testScore}</label>
-          <input id="test-score" type="number" min={bounds[0]} max={bounds[1]} step="1" value={scoreDraft}
-            disabled={!profile.testType} onChange={(e) => setTestScore(e.target.value)} />
-          <button type="submit" className="btn soft" disabled={!validScore}>{text.findMatches}</button>
+          <ScoreFields profile={profile} change={change} />
+          <button type="submit" className="btn soft" disabled={matchSat == null}>{text.findMatches}</button>
         </form>
         {requestMatchesCurrent && <div lang={profile.lang}>{matches.busy ? <p role="status">{text.searching}</p>
           : matches.error ? <p className="warn" role="status">{text.error}</p>
