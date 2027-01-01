@@ -86,7 +86,7 @@ export default function Calculator({ profile, catalog }) {
             {college && cost.busy && <p className="hint">{w.loading}</p>}
             {cost.error && <p className="warn">{w.failed} <button type="button" className="link" onClick={cost.retry}>{w.retry}</button></p>}
             {found && (found.tuition_in == null || found.housing == null) && <p className="hint">{w.noPrice}</p>}
-            <div className="calc-pair">
+            <div className="calc-pair home">
               <Select label={w.state} value={state} onChange={(value) => reprice({ state: value, inState: undefined })}>
                 <option value="">{w.chooseState}</option>{STATES.map((s) => <option key={s}>{s}</option>)}</Select>
               <Select label={w.residency} value={residency} onChange={(value) => reprice({ residency: value, inState: undefined })}>
