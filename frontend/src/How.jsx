@@ -52,7 +52,7 @@ export default function How({ catalog }) {
           <li>{checked ? `A person has double-checked ${checked.toLocaleString()} of ${count("rules").toLocaleString()} rules so far.` : "AI collected the rules, and no person has double-checked them yet."} The <a href="#/proof">Proof</a> page marks each one.</li></ul></section>
 
       <section><h2>How we built this, and how we used AI</h2>
-        <p>Two high school students made Educred for Cosmo Hacks 2026. We chose the problem, what the planner should do and how the site should feel. Claude, an AI tool, wrote most of the code and collected the credit rules from college websites. The planner itself doesn't use AI.</p>
+        <p>Two high school students made Educred as a student project. We chose the problem, what the planner should do and how the site should feel. Claude, an AI tool, wrote most of the code and collected the credit rules from college websites. The planner itself doesn't use AI.</p>
         <p className="gap"><Out href="https://github.com/ZStorm-7/educred/blob/main/AI_USAGE.md">Read our full AI log</Out> or <Out href="https://github.com/ZStorm-7/educred">see the code</Out>.</p></section>
 
       <section><h2>Use our data</h2>

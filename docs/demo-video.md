@@ -16,7 +16,7 @@ Say it in your own words. Replace every [bracket] with something true before you
 
 Before you record: use the live site, close other tabs, hide notifications, and make the text bigger. Don't show anyone's real scores.
 
-## Questions judges may ask
+## Questions people may ask
 
 - **How does the planner choose?** Each class in each year is a yes or no. The solver finds the mix with the most useful credit that follows the rules.
 - **How do you know it's right?** For small cases we try every possible plan and check that the solver's is just as good.

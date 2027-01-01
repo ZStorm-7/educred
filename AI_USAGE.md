@@ -26,7 +26,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-26 | Wrote the planner and the server | Compared with trying every possible plan on 120 small random cases |
 | 2026-12-26 | Designed and wrote all the website screens | Claude tested them at phone and computer sizes, by keyboard, and with an accessibility checker |
 | 2026-12-26 | Tested about 12,000 random students and fixed what it found | One bug made a lower score look better at a college with a credit limit. It now has its own test |
-| 2026-12-26 | Researched the judging rules, similar tools and ideas for what to add | We decide what gets built |
+| 2026-12-26 | Researched the project requirements, similar tools and ideas for what to add | We decide what gets built |
 | 2026-12-26 | Suggested nine more features, and built them after we said yes: costs, loan estimates, pay by major, a "too many AP exams" check, share links, mistake reports, a Spanish summary, and a monthly check for changed rules | 178 tests, browser tests on phone and computer sizes, and broken share links on purpose. The monthly check hasn't run in n8n yet |
 | 2026-12-26 | Added 242 credit rules for 14 more colleges (UNC, Georgia Tech and Florida's 12 public universities) | A second script compared 173 of the AP rules with the original tables. **No person has checked them yet** |
 | 2026-12-26 | Reread UVA's page and footnotes, and made a tool for checking rules by hand | Found one mistake: UVA lists Statistics credit for Arts & Sciences only, but we gave it to Engineering students too. Fixed, with a test |

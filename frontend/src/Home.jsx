@@ -35,7 +35,7 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
       </main>
       <Edge />
       <footer className="foot"><div className="wrap">
-        <p>Educred is a student project for Cosmo Hacks 2026. It isn't a college adviser, so confirm credit with the college before you decide. <a href="#/how">How it works</a></p>
+        <p>Educred is a student project. It isn't a college adviser, so confirm credit with the college before you decide. <a href="#/how">How it works</a></p>
         <p>College numbers: <Out href="https://collegescorecard.ed.gov/">College Scorecard</Out>. Careers: <Out href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</Out> by the U.S. Department of Labor, Employment and Training Administration, used under the CC BY 4.0 license. AP is a trademark of the College Board, and IB of the International Baccalaureate Organization. Neither is involved in Educred.</p>
       </div></footer>
     </>

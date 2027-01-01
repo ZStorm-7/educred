@@ -2,7 +2,7 @@
 
 **Try it:** https://educred.deployxa.online (click "Try an example")
 
-Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment classes that fit their major and earn credit at the colleges they want. Made for Cosmo Hacks 2026 (Tech for Student & Community Life).
+Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment classes that fit their major and earn credit at the colleges they want. It is a student project.
 
 ## What it does
 
