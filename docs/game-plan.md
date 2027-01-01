@@ -24,7 +24,7 @@ The website is built. What's left needs people.
 
 | By | Step | Done when |
 |---|---|---|
-| Jan 2 | Open the Devpost rules and prize pages yourself. Check every prize below, and join the Discord and fill in division and country | Both teammates registered |
+| Jan 2 | Fill in division and country on Devpost, join the Discord, claim the perks you want | Both teammates registered |
 | Jan 2 | Send the invite message in `user-testing.md` | Five students and one counselor said yes |
 | Jan 3 | Check UVA's rules: `python collector/check_rules.py uva`, then `python collector/build_credit.py` | Site shows "a person checked" |
 | Jan 5 | Finish testing and write what you changed in `user-testing.md` | Table filled in |
@@ -36,30 +36,59 @@ The website is built. What's left needs people.
 | Jan 13 | Record the video with `demo-video.md`. Say your division first | Under 3 minutes |
 | Jan 15 | Paste `submission.md` into Devpost, add screenshots and links | Draft saved |
 | Jan 16 | Read it all once more. Open the live site on two phones | No surprises |
-| Jan 18 | Attend the last live session, send its form, check the submission before 4 PM CST | Submitted |
+| Jan 18 | Attend the last live session if you can, send its form, check the submission before 4 PM CST | Submitted |
 
 ## Prizes and sponsors
 
-Devpost and the organizer's site block automated reading, so this comes from notes saved earlier and web search. **Confirm each one on the [rules page](https://cosmohacks.devpost.com/rules).**
+From the [Devpost page](https://cosmohacks.devpost.com/) and [rules](https://cosmohacks.devpost.com/rules), read January 1, 2027.
 
-| Prize or sponsor | Reward | Where we stand |
+### How judging works
+Five parts, 20 points each: **creativity, functionality, technical implementation, impact and theme fit, presentation.** Plus 3 points per verified workshop. Middle/High School is judged separately.
+
+### Rules that matter
+- Demo video of 2 to 3 minutes explaining the idea, how it was built and how it works
+- Public GitHub repository
+- AI is allowed, but you must understand the project and explain how you used AI
+- Built between December 19 and January 18, and the team's own work
+- Credit outside material
+- Workshop bonus: attend live. Only with a real time zone conflict, say so on the form, watch the recording and send a short takeaway
+
+### Prizes you can win for what the project is
+| Prize | Reward | Where we stand |
 |---|---|---|
-| Middle/High School, 1st to 3rd | $400 / $200 / $100 | Main goal |
-| GradBuddy Best Overall / Best High School | $200 / $100 | **Strong.** Their estimate is on the Cost page. Show it in the video |
-| Most Creative (Momen) | Momen credits | **Good.** Plan garden, hear your plan. Check if a Momen product is required |
-| Best Technical Implementation (WCH) | Dev board kits | **Good.** Solver tested against every possible plan |
-| Organizers' Favorite | Swag kit | Depends on story and demo |
-| Formaloo (overall top three) | Credits | Used for feedback. Show real answers |
-| Deployxa (overall) | Hosting and credits | Site runs on it |
-| n8n | Cloud Pro licenses | Workflow written, **run it** |
-| Firecrawl | API credits | Script written, **run it** |
-| MeDo | Credits | We don't use MeDo. Overall placement credits may still apply |
-| ONLYOFFICE | Cash | **Unknown requirement.** Read the rules. If it needs their editor, consider a summary download that opens in it |
-| MojoAuth / SSOJet | Licenses for finalists | We have no login on purpose. Don't add one just for this |
-| Algoverse, Cursis | Programs, dashboards | Unknown. Check the rules |
-| Kensington Best Beginner | Keyboards and mice | Only if you honestly count as beginners |
-| Defold, Banana Pi | Game and hardware prizes | Skip |
-| Live session bonus points | Up to 21 | Check that earlier forms were accepted |
+| Middle/High School 1st, 2nd, 3rd | $400 / $200 / $100 | Main goal |
+| GradBuddy Best High School Project | $100 | **Strong.** "Help students decide how to pay for college." We use their API |
+| GradBuddy Best Overall | $200 | **Strong**, but includes college teams |
+| Momen, Most Creative | $2,000 credits per member | **Good.** No Momen product is named as required |
+| WCH, Best Technical Implementation | Dev board kits | **Good.** Solver tested against every possible plan |
+| Organizers' Favorite | Swag kit | Story and demo |
+| Kensington Best Beginner | Keyboards and mice, US shipping | Only if you honestly count as beginners |
+| Defold game, Banana Pi hardware | | Not our kind of project |
+
+You can win a division prize and a GradBuddy prize together.
+
+### Comes with placing (no extra work)
+| Place | What else comes with it |
+|---|---|
+| Top five in division | $500 Rise scholarship per member (others $250) |
+| Division top three | DevSwarm Pro for a year, extra Algoverse discount, Mobbin (awaiting sponsor) |
+| Overall top five | MojoAuth and SSOJet licenses, PCBWay codes, Tackside (pending) |
+| Overall top three | Formaloo $500, Deployxa credits, MeDo credits, CodeCrafters, Pyxel Edit |
+| Overall 1st or 2nd | Spine (1st), CleanShot X, Adaption Labs (1st), NordVPN bundle (2nd, ages 18+) |
+
+### Perks to claim as a participant
+Check each one's instructions on Devpost or Discord. Some have age limits.
+
+| Perk | Claim by |
+|---|---|
+| n8n Cloud Pro, one month | January 24 |
+| Firecrawl, 10,000 credits | Read the instructions |
+| Mobbin Pro, 3 months | January 25 |
+| DevSwarm Pro, one month | January 31 |
+| Momen $100, MeDo 300 credits, .xyz domain | Read the instructions |
+| Agentboxd (16+), Tin Computer (18+ or a parent's account) | January 18 for Agentboxd |
+
+**No sponsor requires another tool in the site.** ONLYOFFICE is not on the prize list.
 
 ## Suggestions to win
 
