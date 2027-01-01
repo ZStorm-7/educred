@@ -61,12 +61,13 @@ function Hero({ started, onStart, onExample, onContinue }) {
       <Sides />
       <Seeds />
       <header className="wrap hero-bar"><Logo />
-        <nav aria-label="Main"><a href="#/how">How it works</a>{started && <button type="button" className="btn soft" onClick={onContinue}>Open my plan</button>}</nav></header>
+        <nav aria-label="Main"><a href="#/calculator">Calculator</a><a href="#/how">How it works</a>{started && <button type="button" className="btn soft" onClick={onContinue}>Open my plan</button>}</nav></header>
       <div className="wrap hero-text">
         <h1>Plan your classes, from middle school to college</h1>
         <p className="rise">Answer a few questions. See which AP, IB and Dual Enrollment classes fit your major, and which colleges give credit for them.</p>
         <div className="btns rise"><button type="button" className="btn" onClick={onStart}>Start my plan</button>
-          <button type="button" className="btn soft" onClick={onExample}>Try an example</button></div>
+          <button type="button" className="btn soft" onClick={onExample}>Try an example</button>
+          <a className="btn soft" href="#/calculator">Open the calculator</a></div>
         <p className="small rise">Free, with no account. For grades 6 to 12.</p>
       </div>
     </section>

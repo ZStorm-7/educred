@@ -57,6 +57,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2026-12-31 | Added class lists for 5 Stafford County high schools from the county's course guide | The build script checks every course number, school code and grade against the guide. **A student or counselor there needs to confirm it** |
 | 2026-12-31 | Added county-wide class lists for six more Virginia counties | The build script stops if a class isn't in the county's saved guide. Claude read the matched lines. **No person has checked them yet** |
 | 2026-12-26 | Wrote the README and the first version of this page | We need to read it and correct anything that's wrong |
+| 2027-01-01 | Added the Calculator page (four-year cost, credit savings, 529 and loan), from our spec | New tests for the money math and a browser check. The private loan rate (9%) is a guess. **We need to check the loan math against a lender's calculator, and the new Spanish with a speaker** |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".
 

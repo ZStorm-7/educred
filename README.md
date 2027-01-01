@@ -13,6 +13,7 @@ Educred helps students in grades 6 to 12 choose AP, IB and Dual Enrollment class
 - **Virginia:** a check of the state's Standard and Advanced Studies diplomas, and class lists for 19 high schools in Prince William and Stafford counties, and county-wide lists for six more counties
 - **Middle school:** a road from grade 6 to grade 12, a math path check, and activities open to younger students
 - **Cost:** what credit is worth, pay by major, and a loan estimate for up to six colleges at once. Also what it costs to apply, and a full year at each college with optional travel
+- **Calculator:** four years of cost, what credit and a 529 take off, and a loan payment and payoff year. It works without answering the questions, and fills in from them if you have (`#/calculator`)
 - **Residency and aid (optional):** in-state or out-of-state prices, including for students on a visa such as H-4, how to ask for in-state tuition, and loans without federal aid
 - **Virginia tuition check and scholarships:** a first screening for students on a visa, and what five national scholarships ask for. Neither is a decision
 - **College list:** reach, target and safety tags, a tip for popular majors, and the big intro lectures your credit could skip

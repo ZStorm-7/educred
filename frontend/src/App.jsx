@@ -4,6 +4,7 @@ import { get, useLoad } from "./api.js";
 import { EMPTY, EXAMPLE, load, save } from "./profile.js";
 import { readLink } from "./share.js";
 import { Failed, Logo, Out, Waiting } from "./ui.jsx";
+import Calculator from "./Calculator.jsx";
 import Compare from "./Compare.jsx";
 import Cost from "./Cost.jsx";
 import Home from "./Home.jsx";
@@ -17,7 +18,7 @@ import Questions from "./Questions.jsx";
 import Summary from "./Summary.jsx";
 
 const SCREENS = [
-  ["plan", "Plan", Plan], ["proof", "Proof", Proof], ["cost", "Cost", Cost], ["journey", "My journey", Journey],
+  ["plan", "Plan", Plan], ["proof", "Proof", Proof], ["cost", "Cost", Cost], ["calculator", "Calculator", Calculator], ["journey", "My journey", Journey],
   ["compare", "Compare", Compare], ["summary", "Summary", Summary],
 ];
 
@@ -91,7 +92,8 @@ export default function App() {
   if (!catalog.data) {
     return <main className="wrap page">{catalog.error ? <Failed onRetry={catalog.retry} /> : <Waiting />}</main>;
   }
-  if (where === "questions" || (!profile.finished && screen)) {
+  // The calculator works for a visitor who hasn't answered any questions
+  if (where === "questions" || (!profile.finished && screen && where !== "calculator")) {
     return <Questions profile={mine} change={(c) => setMine((old) => ({ ...old, ...c }))} catalog={catalog.data}
       onDone={() => { setMine((old) => ({ ...old, finished: true })); go("plan"); }} />;
   }
