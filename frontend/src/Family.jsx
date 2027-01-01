@@ -4,11 +4,11 @@ import { yearCost } from "./insights.js";
 import { worth } from "./Cost.jsx";
 
 const TEXT = {
-  en: { title: "For your family", lead: "The plan in plain words: time and money.", time: "Time", money: "Money", print: "Print", classes: (n) => `${n} college-level classes are in the plan.`,
+  en: { title: "For your family", lead: "The plan in plain words: time and money.", time: "Time", money: "Money", print: "Print", classes: (n) => (n === 1 ? "1 college-level class is in the plan." : `${n} college-level classes are in the plan.`),
     hours: (h) => `The busiest year needs about ${h} hours of homework a week. That's our estimate.`, credit: (n, c) => `At ${c}, the plan could earn about ${n} semester credits.`,
     worth: (v) => `Paid one by one, those credits would cost about ${v}. You only save this if they let you finish early or pay for fewer classes.`,
     year: "One year of college, before most financial aid", none: "Add colleges to see prices.", unknown: "not reported", confirm: "These are estimates. Confirm credit and prices with each college." },
-  es: { title: "Para tu familia", lead: "El plan en palabras sencillas: tiempo y dinero.", time: "Tiempo", money: "Dinero", print: "Imprimir", classes: (n) => `El plan tiene ${n} clases de nivel universitario.`,
+  es: { title: "Para tu familia", lead: "El plan en palabras sencillas: tiempo y dinero.", time: "Tiempo", money: "Dinero", print: "Imprimir", classes: (n) => (n === 1 ? "El plan tiene 1 clase de nivel universitario." : `El plan tiene ${n} clases de nivel universitario.`),
     hours: (h) => `El año más ocupado necesita unas ${h} horas de tarea por semana. Es nuestro cálculo.`, credit: (n, c) => `En ${c}, el plan podría dar unos ${n} créditos semestrales.`,
     worth: (v) => `Pagados uno por uno, esos créditos costarían unos ${v}. Solo se ahorra si permiten terminar antes o pagar menos clases.`,
     year: "Un año de universidad, antes de la mayoría de la ayuda económica", none: "Añade universidades para ver precios.", unknown: "no se publica", confirm: "Son cálculos aproximados. Confirma créditos y precios con cada universidad." },

@@ -10,12 +10,12 @@ import CoveredColleges from "./Colleges.jsx";
 import Faq from "./Faq.jsx";
 import Menu, { SoundButton } from "./Menu.jsx";
 
-export default function Home({ catalog, started, onStart, onExample, onContinue }) {
+export default function Home({ catalog, started, onStart, onExample, onTour, onContinue }) {
   return (
     <>
       <Scenery />
       <main>
-        <Hero started={started} onStart={onStart} onExample={onExample} onContinue={onContinue} />
+        <Hero started={started} onStart={onStart} onExample={onExample} onTour={onTour} onContinue={onContinue} />
 
         <section className="wrap sample">
           <div className="sample-text"><h2>A real plan, made in about a second</h2>
@@ -49,7 +49,7 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
   );
 }
 
-function Hero({ started, onStart, onExample, onContinue }) {
+function Hero({ started, onStart, onExample, onTour, onContinue }) {
   const box = useRef(null);
   useEffect(() => {
     if (calm()) return undefined;
@@ -75,6 +75,7 @@ function Hero({ started, onStart, onExample, onContinue }) {
         <p className="rise">Answer a few questions. See which AP, IB and Dual Enrollment classes fit your major, and which colleges give credit for them.</p>
         <div className="btns rise"><button type="button" className="btn" onClick={onStart}>Start my plan</button>
           <button type="button" className="btn soft" onClick={onExample}>Try an example</button>
+          <button type="button" className="btn soft" onClick={onTour}>Take the 1-minute tour</button>
           <a className="btn soft" href="#/calculator">Open the calculator</a></div>
         <p className="small rise">For grades 6 to 12.</p>
       </div>

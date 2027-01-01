@@ -20,8 +20,12 @@ The site has four tabs: **My plan** (classes, colleges, four years, compare, cre
 - **Virginia tuition check and scholarships:** a first screening for students on a visa, and what five national scholarships ask for. Neither is a decision
 - **College list:** reach, target and safety tags, a tip for popular majors, and the big intro lectures your credit could skip
 - **GPA check and transfer list:** a note when a year has too many heavy classes outside your main subject, and steps for students coming from a school in another country
-- **Proof:** the college's own page, the date we read it, and whether a person has double-checked it
-- **My journey:** careers, activities, a checklist, and college numbers
+- **Credit rules:** the college's own page, the date we read it, and whether a person has double-checked it
+- **To-do list and careers:** activities, a checklist, college numbers and jobs for the major
+- **Plan garden:** each class is a leaf that flowers when a college may give credit. It can be saved, printed or played as a tune
+- **Family and counselor views:** time and money in plain words (English or Spanish), and questions to bring to a meeting
+- **All pages menu:** every page by category, with search, evening colors, larger text and Spanish menus
+- **College finder and Questions:** on the home page
 - **Compare:** two majors, or up to three saved plans, side by side
 - **Summary:** a page to print for a counselor, in English or Spanish
 - **How it works:** the planner, credit rules, words to know, and how we used AI (`#/how`)
@@ -109,4 +113,4 @@ Residency status can show someone's immigration status, so it stays in the brows
 
 ## Design
 
-The plants are our own SVG drawings (`frontend/src/Plants.jsx`). Animations use [GSAP](https://gsap.com) and turn off for people who ask their device for less motion.
+The plants and the home page scene are our own SVG drawings (`frontend/src/Plants.jsx`, `HeroSky.jsx`). Text is Shantell Sans and headings are Young Serif. Sounds are made in the browser and are off until turned on. A service worker keeps a copy for use without internet. Animations use [GSAP](https://gsap.com) and turn off for people who ask their device for less motion.

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { GroupArt } from "./Art.jsx";
 import Jump from "./Jump.jsx";
+import Tour, { startTour } from "./Tour.jsx";
 import { visit } from "./prefs.js";
 import { calm } from "./motion.js";
 import { countVisit } from "./analytics.js";
@@ -88,6 +89,7 @@ export default function App() {
   const [name, tab] = (page?.path ?? "").split("/");
   const start = () => { setExample(null); go("questions"); };
   const showExample = () => { setExample(EXAMPLE); go("plan"); };
+  const showTour = () => { startTour(); showExample(); };
   const startOver = () => {
     if (window.confirm("Clear all your answers and start over?")) { setCleared(mine); forgetPlans(); setMine(EMPTY); setExample(null); go("home"); }
   };
@@ -100,7 +102,7 @@ export default function App() {
     <button type="button" className="btn small-btn" onClick={() => { setMine(cleared); setCleared(null); go("plan"); }}>Undo</button>
     <button type="button" className="btn soft small-btn" onClick={() => setCleared(null)}>Dismiss</button></div>;
   if (where === "home" || (!page && where !== "questions")) {
-    return <>{undo}<Home catalog={catalog.data} started={mine.finished} onStart={start} onExample={showExample}
+    return <>{undo}<Home catalog={catalog.data} started={mine.finished} onStart={start} onExample={showExample} onTour={showTour}
       onContinue={() => { setExample(null); go("plan"); }} /></>;
   }
   if (!catalog.data) {
@@ -156,6 +158,7 @@ export default function App() {
         {next && <a className="next no-print" lang={es ? "es" : undefined} href={`#/${next.path}`}>
           <span><small>{es?.next ?? "Next"}</small><strong>{say(next.path, next.label)}</strong>{!es && <small>{next.about}</small>}</span><b aria-hidden="true">→</b></a>}
       </main>
+      {example && !shared && <Tour />}
       <Edge />
       <footer className="foot" lang={es ? "es" : undefined}><div className="wrap">
         <p>{es?.about ?? "Educred is a free student project, not a college adviser. Always confirm credit with the college before you decide."} </p>

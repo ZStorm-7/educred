@@ -57,6 +57,15 @@ export default function How({ catalog, tab }) {
         <p>Two high school students made Educred as a student project. We chose the problem, what the planner should do and how the site should feel. Claude, an AI tool, wrote most of the code and collected the credit rules from college websites. The planner itself doesn't use AI.</p>
         <p className="gap"><Out href="https://github.com/ZStorm-7/educred/blob/main/AI_USAGE.md">Read our full AI log</Out> or <Out href="https://github.com/ZStorm-7/educred">see the code</Out>.</p></section>
 
+      <section><h2>Tools we built with</h2>
+        <ul className="dots">
+          <li><Out href="https://gradbuddy.io">GradBuddy</Out>: loan and payment estimates on the College prices page.</li>
+          <li><Out href="https://www.formaloo.com">Formaloo</Out>: our feedback form.</li>
+          <li><Out href="https://www.firecrawl.dev">Firecrawl</Out>: a script that reads college pages again and lists course numbers that disappeared.</li>
+          <li><Out href="https://n8n.io">n8n</Out>: a workflow for a monthly check that our rules still match.</li>
+          <li><Out href="https://deployxa.online">Deployxa</Out>: hosting for the live site.</li>
+        </ul></section>
+
       <section><h2>Use our data</h2>
         <p>Download every rule as a <a href="/api/rules.csv" download>spreadsheet (CSV)</a> or <a href="/api/rules.json" download="educred-credit-rules.json">JSON</a>. College numbers come from the <Out href="https://collegescorecard.ed.gov/">College Scorecard</Out>, careers from <Out href="https://www.onetcenter.org/database.html">O*NET</Out>, and loan estimates from <Out href="https://gradbuddy.io">GradBuddy</Out>.</p></section>
     </div>

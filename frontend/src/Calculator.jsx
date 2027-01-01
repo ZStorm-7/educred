@@ -138,7 +138,7 @@ export default function Calculator({ profile, catalog }) {
           </div>
           <Table w={w} four={four} saved={saved} pays={pays} result={result} monthly={toNumber(box.monthly, 20000)} />
           {!empty && <Donut w={w} total={four.total} parts={[["savings", pays.creditSavings], ["contributions", pays.contributions], ["growth", pays.growth], ["loan", pays.loan]]} />}
-          {!empty && <><h3>{w.yearly}</h3>
+          {!empty && <><h2>{w.yearly}</h2>
             <dl className="calc-years">{four.years.map((y) => <div key={y.year}><dt>{w.year(y.year)}</dt><dd>{money(y.total)}</dd></div>)}</dl></>}
           <p className="hint">{w.disclaimer}</p>
         </section>

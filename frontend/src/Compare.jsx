@@ -81,7 +81,7 @@ function Capsule({ profile, change, plan, mine }) {
   return (
     <section className="fact"><h2>Time capsule</h2>
       {!capsule ? <><p>Put today's plan away. Come back next year to see how much you've changed.</p><button type="button" className="btn" onClick={keep}>Bury today's plan</button></>
-        : <><p><strong>Buried on {day(capsule.date)}</strong> for {capsule.major}, with {capsule.classes.length} classes.</p>
+        : <><p><strong>Buried on {day(capsule.date)}</strong> for {capsule.major}, with {capsule.classes.length} {capsule.classes.length === 1 ? "class" : "classes"}.</p>
           <p>{diff.added.length || diff.gone.length ? [diff.added.length && `New since then: ${diff.added.join(", ")}.`, diff.gone.length && `No longer there: ${diff.gone.join(", ")}.`].filter(Boolean).join(" ") : "Your plan is still the same."}</p>
           <div className="btns"><button type="button" className="btn soft" onClick={keep}>Bury a new one</button><button type="button" className="btn soft" onClick={() => change({ capsule: null })}>Remove</button></div></>}
     </section>

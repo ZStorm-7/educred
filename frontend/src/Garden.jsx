@@ -46,7 +46,7 @@ export default function Garden({ plan, onOpen, lang = "en", title }) {
             <button type="button" className="btn soft small-btn" onClick={printPoster}>{w.print}</button></>}</div></div>
       {onOpen && <p className="hint">{w.count(count, flowers)}</p>}
       {!title && flowers > 0 && <Bee />}
-      <svg ref={box} viewBox={`0 0 ${stems.length * WIDE} ${height}`} style={{ maxWidth: stems.length * WIDE * 1.15 }} {...(!onOpen && { role: "img", "aria-label": `${count} classes, ${flowers} ${w.bloom}` })}>
+      <svg ref={box} viewBox={`0 0 ${stems.length * WIDE} ${height}`} style={{ maxWidth: stems.length * WIDE * 1.15 }} {...(!onOpen && { role: "img", "aria-label": `${lang === "es" ? "Clases" : "Classes"}: ${count}, ${w.bloom}: ${flowers}` })}>
         <path className="soil" d={`M4 ${ground}Q${stems.length * WIDE / 2} ${ground - 10} ${stems.length * WIDE - 4} ${ground}`} />
         {stems.map((stem, s) => {
           const x = s * WIDE + WIDE / 2, top = ground - Math.max(stem.cards.length, .6) * STEP - 14;

@@ -12,6 +12,8 @@ export default function Faq({ catalog, heading: Heading = "h2" }) {
     ["My school has no AP or IB. Can I still use it?", <>Yes. You'll get a plan with what your school does offer, plus activities and careers.</>],
     ["I'm in middle school. Is this for me?", <>Yes, grades 6 to 8 get a shorter set of questions and a road to high school.</>],
     ["Does Educred use AI?", <>The planner doesn't. It's math, so the same answers give the same plan. AI helped write the code and collect the rules.</>],
+    ["Can I see how it works without typing anything?", <>Yes. Tap "Take the 1-minute tour" at the top of the home page.</>],
+    ["Can it help with paying for college?", <>The Money tab shows yearly prices, what credit could be worth, and an optional loan estimate from GradBuddy.</>],
     ["Can it tell me if I'll get in?", <>No. Nothing can promise that. It shows published numbers so your list can be balanced.</>],
     ["Is there a Spanish version?", <>The summary, the family view and the menus are in Spanish. Most other pages are in English for now.</>],
     ["I found a mistake. How do I tell you?", catalog?.feedback ? <>Please <a href={catalog.feedback} target="_blank" rel="noreferrer">tell us here<span className="sr"> (opens in a new tab)</span></a>, with the college and class.</> : <>Please use the feedback link at the bottom of any plan page.</>],

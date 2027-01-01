@@ -80,7 +80,7 @@ export default function Journey({ profile, change, catalog, tab }) {
           <article key={a.name} className="card"><h3>{a.name}</h3><p>{a.about}</p>
             <div className="card-foot"><span>{KIND[a.kind]}</span><Out href={a.url}>Website</Out>
               <button type="button" className="btn soft" aria-pressed={profile.saved.includes(a.name)} onClick={() => flip("saved", a.name)}
-                aria-label={`${profile.saved.includes(a.name) ? "Remove" : "Add"} ${a.name}`}>{profile.saved.includes(a.name) ? "Added" : "Add"}</button></div></article>))}</div>
+                aria-label={profile.saved.includes(a.name) ? `Added ${a.name}. Tap to remove` : `Add ${a.name}`}>{profile.saved.includes(a.name) ? "Added" : "Add"}</button></div></article>))}</div>
         {!more && list.length > 6 && <button type="button" className="btn soft" onClick={() => setMore(true)}>Show {list.length - 6} more</button>}
         <p className="hint">We picked these ourselves. Check each website for age limits, costs and deadlines. We don't list those because they change.</p>
       </section>
