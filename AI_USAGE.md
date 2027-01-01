@@ -19,6 +19,8 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 
 | Date | What it helped with | How it was checked |
 |---|---|---|
+| 2026-12-31 | Claude added plant animations and small hover and tap effects, and fixed the phone menu and score search layout | Checked at phone and desktop widths, and with reduced motion |
+| 2026-12-31 | A High School Fit card and an "Other language" choice were added by pull request | **Whoever wrote it still needs to record any AI help used** |
 | 2026-12-31 | A teammate added SAT/ACT college matching and more aid advice for H-4 students (`feature_Uvc`) | **The teammate still needs to record any AI help used** |
 | 2026-12-31 | Claude merged `feature_Uvc` into `main`, combined the two tuition texts and fixed a missing bracket | All tests and the build pass |
 | 2026-12-31 | Checked the athletic aid, 401(k) loan and age-21 advice against NCAA, IRS and USCIS pages, and reworded two points | **A counselor still needs to check the aid advice.** Merit aid advice has no official source |
