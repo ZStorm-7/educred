@@ -64,6 +64,7 @@ We used Claude Code (Anthropic's AI coding assistant) for most of this project. 
 | 2027-01-01 | At our request: said clearly that Educred is free, changed the text font to Shantell Sans, and drew a new home page background (sun, fields and a path from grade 6 to 12) | All tests and a Chrome check at phone and computer sizes |
 | 2027-01-01 | At our request: a new share picture, a searchable college list in place of the long list of links, and a Questions section | Tests and a Chrome check. **We need to read the answers and agree with them** |
 | 2027-01-01 | Audited every page, fixed what was found, added a one-minute tour and a tools list, and drafted the game plan and Devpost text | Tests, random planner cases and a Chrome audit. **We must rewrite the Devpost draft in our own words** |
+| 2027-01-01 | Let students add their own activities. A second computer check found JMU gives 8 credits for a 4 in Environmental Science, not 4, and it was added. Rules now show whether a program, AI or a person checked them | Tests and a Chrome check. **Someone should open JMU's page and confirm the new rule** |
 
 Claude also saved some of the work to GitHub from our computer, with our permission. Those commits are under our account and say "Co-Authored-By: Claude".
 

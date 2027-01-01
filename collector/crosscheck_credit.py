@@ -2,7 +2,11 @@
 and compare them with data/credit.json. Prints every difference."""
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from check_rules import row_id, says
 
 NAMES = {  # words that identify an exam's row -> our exam id
  "african american":"afam","art history":"arthist","2-d":"art2d","3-d":"art3d","drawing":"draw","music theory":"music",
@@ -25,6 +29,7 @@ def total(cell):
 
 
 checked = different = 0
+matched = {}   # rules whose amount this script found on the saved page
 for key, (file, col_name, col_score, col_credit) in FILES.items():
     ours = {(e, s): r["credits"] for r in credit[key]["rows"] if len(r["exams"]) == 1 for e, s in r["exams"].items()}
     last = ""
@@ -42,8 +47,23 @@ for key, (file, col_name, col_score, col_credit) in FILES.items():
             continue
         theirs, mine = total(cells[col_credit]), ours.get((exam, int(score[0])))
         checked += 1
+        if mine == theirs:
+            for r in credit[key]["rows"]:
+                if r["exams"] == {exam: int(score[0])} and not r["school"]:
+                    matched[row_id(key, r)] = [says(r), "script"]
         if mine != theirs:
             # Rows with the same credits at a higher score can be merged by us
             different += 1
             print(key, exam, "score", score[0], "page:", theirs, "ours:", mine)
 print(f"{checked} rows compared, {different} to look at")
+
+# UVA's AP and IB rules were also compared by AI with the page (docs/uva-precheck.md)
+uva = credit["uva"]["rows"]
+for line in Path("docs/uva-precheck.md").read_text(encoding="utf-8").splitlines():
+    cells = [c.strip() for c in line.strip("|").split("|")]
+    if line.startswith("|") and cells[0].isdigit() and cells[-1] == "Matches":
+        r = uva[int(cells[0]) - 1]
+        if says(r) == cells[3]:
+            matched[row_id("uva", r)] = [says(r), "ai"]
+Path("data/compared.json").write_text(json.dumps(matched, indent=0), encoding="utf-8")
+print(f"{len(matched)} rules recorded in data/compared.json")

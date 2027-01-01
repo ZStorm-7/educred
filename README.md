@@ -74,7 +74,7 @@ Educred works without any of these. Copy `.env.example` to `.env` for the script
 
 | File | What's in it | Source |
 |---|---|---|
-| `data/credit.json` | 2,040 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
+| `data/credit.json` | 2,041 credit rules for 70 colleges, including Dual Enrollment in Virginia and Florida | Each college's own page, or the list shared by a state system (Florida, University of California, California State University), linked in every row |
 | `data/virginia.json` | Classes at 19 high schools and 6 counties, and Virginia's two main diplomas | Each county's 2026-27 course guide, and state rule 8VAC20-132-51 |
 | `data/colleges.json` | 2,649 colleges, with tuition, and housing and food where reported | College Scorecard |
 | `data/pay.json` | Pay one and five years after graduating, by major and college | College Scorecard, Field of Study file |

@@ -440,6 +440,7 @@ macro | 4 | ECON 200 | 3
 lang | 4 | WRTC 103 | 3
 lit | 5 | GNED 1234 | 3
 env | 3 | ENVT 101 | 4
+env | 4 | GEOL 115, ISCI 104, ISAT 0003 | 8 | For students outside the ISAT major. ISAT majors have another option.
 french | 3 | FR 231 | 3
 french | 4 | FR 232 | 3
 french | 5 | ~FR 300-level | 3
@@ -1058,6 +1059,8 @@ def dual_rows(college):
 def main():
     ids = {c["name"]: c["id"] for c in json.loads(Path("data/colleges.json").read_text())["colleges"]}
     checked_by_hand = confirmed()
+    seen = Path("data/compared.json")
+    compared = json.loads(seen.read_text(encoding="utf-8")) if seen.exists() else {}
     out, missing = [], []
     for key, c in {**COLLEGES, **MORE}.items():
         read_on = CHECKED_MORE if key in MORE else CHECKED
@@ -1083,6 +1086,9 @@ def main():
             text_then, day = checked_by_hand.get(row_id(key, r), ("", ""))
             day = day if text_then == says(r) else ""
             r["verified"] = bool(day)
+            # A second look by a program or by AI. It is not a person's check
+            text_seen, how = compared.get(row_id(key, r), ("", ""))
+            r["compared"] = how if text_seen == says(r) else ""
             r["checked_on"] = day or (CHECKED_MORE if guide else read_on)
         for i, (name, short) in enumerate(c.get("names") or [(c["name"], c["short"])]):
             out.append(dict(key=f"{key}{i or ''}", id=ids[name], name=name, short=short, unit=c["unit"],

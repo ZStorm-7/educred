@@ -12,6 +12,9 @@ function report(college, row, exam) {
   return `https://github.com/ZStorm-7/educred/issues/new?${new URLSearchParams({ title, body })}`;
 }
 
+// None of these but the first is a person's check, and the labels say so
+const STATUS = { ai: "Matched to the page by AI", script: "Amount matched twice by computer" };
+
 const needed = (r) => {
   const all = [...new Set(Object.entries(r.exams).map(([e, s]) => scoreText(e, s)))].join(" and ");
   return Object.keys(r.exams).some(isGrade) ? `Grade of ${all} or better` : `${all} or higher`;
@@ -29,6 +32,7 @@ export default function Proof({ profile, catalog }) {
   const college = rules.data;
   const rows = (college?.rows ?? []).filter((r) => all || (Object.keys(r.exams).some((e) => planned.has(e)) && (!r.state || r.state === profile.state)));
   const checked = college?.rows.filter((r) => r.verified).length;
+  const twice = college?.rows.filter((r) => !r.verified && r.compared).length;
 
   return (
     <>
@@ -47,7 +51,7 @@ export default function Proof({ profile, catalog }) {
           <p><strong><Out href={college.source_url}>{college.short}'s official page</Out></strong> Rules for: {college.policy_year}. We read it on {day(college.checked_on)}.</p>
           {college.note && <p>{college.note}</p>}
           {!college.has_ib && <p>We haven't collected this college's IB rules yet.</p>}
-          <p>{checked === 0 ? "A computer check matched these rows to the saved page. A person hasn't double-checked them yet, so each one is marked." : `A person has double-checked ${checked} of ${college.rows.length} rows.`}</p>
+          <p><strong>How much has been checked:</strong> {checked} of {college.rows.length} rules by a person{twice > 0 && `, and ${twice} more matched a second time by a program or AI`}. Every rule links to its page, so confirm the ones you rely on.</p>
         </div>
         {rows.length === 0 ? <div className="empty"><h2>No rules match your classes</h2><p>This college doesn't list the classes in your plan.</p>
           <button type="button" className="btn" onClick={() => setAll(true)}>Show all rules</button></div> : (
@@ -61,7 +65,7 @@ export default function Proof({ profile, catalog }) {
                   : r.courses.map((c) => c.name).join(", ")}{r.kind === "credit" && r.courses.every((c) => c.elective) && " (elective)"}{r.note && <small>{r.note}</small>}{r.state && <small>For classes taken in {r.state === "VA" ? "Virginia" : "Florida"}</small>}</td>
                 <td data-label="Amount">{r.kind === "credit" ? amount(r.credits, college.unit) : "No credit"}</td>
                 <td data-label="Checked"><Out href={r.source_url}>{r.checked_on}</Out>
-                  <small className={r.verified ? "yes" : "no"}>{r.verified ? "Double-checked" : "Not double-checked"}</small>
+                  <small className={`check-chip ${r.verified ? "person" : r.compared ? "twice" : "waiting"}`}>{r.verified ? "Checked by a person" : STATUS[r.compared] ?? "Waiting for a person"}</small>
                   <a className="report" href={report(college, r, Object.keys(r.exams).map((e) => names[e]).join(" and "))} target="_blank" rel="noreferrer">Report a mistake<span className="sr"> in this rule (opens in a new tab)</span></a></td>
               </tr>))}</tbody></table>
         )}

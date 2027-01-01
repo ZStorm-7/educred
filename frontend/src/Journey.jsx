@@ -74,6 +74,8 @@ export default function Journey({ profile, change, catalog, tab }) {
         <p className="hint">These are our own ideas. A finished project gives you something real to show and talk about.</p>
       </section>
 
+      <OwnActivities profile={profile} change={change} catalog={catalog} />
+
       <section><h2>Things to do outside class</h2>
         {isYoung(profile) && <p>These are open to students in grade {profile.grade}.</p>}
         <div className="cards">{list.slice(0, more ? 40 : 6).map((a) => (
@@ -85,6 +87,30 @@ export default function Journey({ profile, change, catalog, tab }) {
         <p className="hint">We picked these ourselves. Check each website for age limits, costs and deadlines. We don't list those because they change.</p>
       </section>
     </>
+  );
+}
+
+// Clubs, sports, jobs or anything else that isn't on our list
+function OwnActivities({ profile, change, catalog }) {
+  const [name, setName] = useState("");
+  const ours = new Set(catalog.activities.map((a) => a.name));
+  const own = profile.saved.filter((s) => !ours.has(s));
+  const add = (e) => {
+    e.preventDefault();
+    const text = name.trim().replace(/\s+/g, " ").slice(0, 60);
+    if (!text) return;
+    if (!profile.saved.some((s) => s.toLowerCase() === text.toLowerCase())) change({ saved: [...profile.saved, text] });
+    setName("");
+  };
+  const remove = (gone) => change({ saved: profile.saved.filter((s) => s !== gone), done: profile.done.filter((s) => s !== gone) });
+  return (
+    <section><h2>Add your own activity</h2>
+      <p>A club, sport, job, volunteering or anything else you do. It goes on your list and your Summary.</p>
+      <form className="loan" onSubmit={add}><div><label htmlFor="own">Activity</label><input id="own" value={name} maxLength={60} autoComplete="off" placeholder="Robotics club" onChange={(e) => setName(e.target.value)} /></div>
+        <button type="submit" className="btn" disabled={!name.trim()}>Add</button></form>
+      {own.length > 0 && <ul className="own-list">{own.map((o) => <li key={o}><span>{o}</span><button type="button" className="btn soft small-btn" onClick={() => remove(o)} aria-label={`Remove ${o}`}>Remove</button></li>)}</ul>}
+      <p className="hint">Leave out names and other private details. A link you share includes your list.</p>
+    </section>
   );
 }
 

@@ -1,0 +1,1214 @@
+{
+"vt afam 3": [
+"3 for AFST 2XXX",
+"script"
+],
+"vt art2d 3": [
+"3 for ART 2XXX",
+"script"
+],
+"vt art3d 3": [
+"3 for ART 1XXX",
+"script"
+],
+"vt arthist 3": [
+"3 for ART 2385",
+"script"
+],
+"vt arthist 4": [
+"6 for ART 2385, ART 2386",
+"script"
+],
+"vt draw 3": [
+"3 for ART 1404",
+"script"
+],
+"vt bio 3": [
+"3 for BIOL 1014",
+"script"
+],
+"vt bio 4": [
+"8 for BIOL 1105, BIOL 1115, BIOL 1106, BIOL 1116",
+"script"
+],
+"vt chem 3": [
+"8 for CHEM 1015, CHEM 1025, CHEM 1016, CHEM 1026",
+"script"
+],
+"vt chem 4": [
+"8 for CHEM 1035, CHEM 1045, CHEM 1036, CHEM 1046",
+"script"
+],
+"vt chinese 3": [
+"3 for CHN 2XXX",
+"script"
+],
+"vt chinese 4": [
+"3 for CHN 3XXX",
+"script"
+],
+"vt chinese 5": [
+"6 for CHN 3XXX",
+"script"
+],
+"vt csa 3": [
+"3 for CS 1114",
+"script"
+],
+"vt csp 3": [
+"3 for CS 1014",
+"script"
+],
+"vt macro 3": [
+"3 for ECON 1XXX",
+"script"
+],
+"vt macro 4": [
+"3 for ECON 2006",
+"script"
+],
+"vt micro 3": [
+"3 for ECON 1XXX",
+"script"
+],
+"vt micro 4": [
+"3 for ECON 2005",
+"script"
+],
+"vt env 3": [
+"3 for ENSC 1015",
+"script"
+],
+"vt env 4": [
+"6 for ENSC 1015, ENSC 1016",
+"script"
+],
+"vt hug 3": [
+"3 for GEOG 1004",
+"script"
+],
+"vt euro 3": [
+"3 for HIST 1025",
+"script"
+],
+"vt euro 4": [
+"6 for HIST 1025, HIST 1026",
+"script"
+],
+"vt apush 3": [
+"3 for HIST 1115",
+"script"
+],
+"vt apush 4": [
+"6 for HIST 1115, HIST 1116",
+"script"
+],
+"vt world 3": [
+"3 for HIST 1215",
+"script"
+],
+"vt world 4": [
+"6 for HIST 1215, HIST 1216",
+"script"
+],
+"vt italian 3": [
+"3 for ITAL 2XXX",
+"script"
+],
+"vt italian 4": [
+"3 for ITAL 3XXX",
+"script"
+],
+"vt italian 5": [
+"6 for ITAL 3XXX",
+"script"
+],
+"vt japanese 3": [
+"3 for JPN 2XXX",
+"script"
+],
+"vt japanese 4": [
+"3 for JPN 3XXX",
+"script"
+],
+"vt japanese 5": [
+"6 for JPN 3XXX",
+"script"
+],
+"vt latin 3": [
+"3 for LAT 2XXX",
+"script"
+],
+"vt latin 4": [
+"3 for LAT 3XXX",
+"script"
+],
+"vt latin 5": [
+"6 for LAT 3XXX",
+"script"
+],
+"vt calcab 3": [
+"6 for MATH 1025, MATH 1026",
+"script"
+],
+"vt calcab 4": [
+"7 for MATH 1225, MATH 1026",
+"script"
+],
+"vt calcbc 3": [
+"7 for MATH 1225, MATH 1026",
+"script"
+],
+"vt calcbc 4": [
+"8 for MATH 1225, MATH 1226",
+"script"
+],
+"vt precalc 3": [
+"3 for MATH 1014",
+"script"
+],
+"vt music 3": [
+"3 for MUS 1005",
+"script"
+],
+"vt music 5": [
+"3 for MUS 2025",
+"script"
+],
+"vt phys1 3": [
+"4 for PHYS 2205, PHYS 2215",
+"script"
+],
+"vt phys2 3": [
+"4 for PHYS 2206, PHYS 2216",
+"script"
+],
+"vt psych 3": [
+"3 for PSYC 1XXX",
+"script"
+],
+"vt psych 4": [
+"3 for PSYC 1004",
+"script"
+],
+"vt spanlit 3": [
+"3 for SPAN 2XXX",
+"script"
+],
+"vt spanlit 4": [
+"6 for SPAN 3XXX",
+"script"
+],
+"vt stats 3": [
+"3 for STAT 2004",
+"script"
+],
+"vt stats 5": [
+"3 for STAT 3604",
+"script"
+],
+"wm afam 3": [
+"3 for AFST 1XX",
+"script"
+],
+"wm arthist 5": [
+"6 for ARTH 251, ARTH 252",
+"script"
+],
+"wm bio 5": [
+"8 for BIOL 203, BIOL 203L, BIOL 204, BIOL 204L",
+"script"
+],
+"wm calcab 4": [
+"4 for MATH 111",
+"script"
+],
+"wm calcbc 4": [
+"8 for MATH 111, MATH 112",
+"script"
+],
+"wm calcbc 3": [
+"4 for MATH 111",
+"script"
+],
+"wm precalc 3": [
+"3 for MATH 103",
+"script"
+],
+"wm chem 5": [
+"8 for CHEM 103, CHEM 103L, CHEM Elective, CHEM 254",
+"script"
+],
+"wm chem 4": [
+"4 for CHEM 103, CHEM 103L",
+"script"
+],
+"wm chinese 5": [
+"8 for CHIN 205, CHIN 206",
+"script"
+],
+"wm chinese 4": [
+"4 for CHIN 205",
+"script"
+],
+"wm chinese 3": [
+"4 for CHIN 202",
+"script"
+],
+"wm csa 4": [
+"4 for CSCI 141",
+"script"
+],
+"wm csp 4": [
+"3 for CSCI 131",
+"script"
+],
+"wm env 5": [
+"4 for ENSP 101",
+"script"
+],
+"wm env 4": [
+"skip ENSP 101, no credits",
+"script"
+],
+"wm euro 5": [
+"6 for HIST 111, HIST 112",
+"script"
+],
+"wm hug 4": [
+"3 for HIST 1XX",
+"script"
+],
+"wm italian 5": [
+"3 for ITAL 202",
+"script"
+],
+"wm italian 4": [
+"3 for ITAL 201",
+"script"
+],
+"wm japanese 5": [
+"4 for JAPN 202",
+"script"
+],
+"wm japanese 4": [
+"3 for JAPN 1XX",
+"script"
+],
+"wm latin 5": [
+"6 for LATN 201, LATN 202",
+"script"
+],
+"wm latin 4": [
+"4 for LATN 102",
+"script"
+],
+"wm latin 3": [
+"4 for LATN 101",
+"script"
+],
+"wm macro 4": [
+"3 for ECON 102",
+"script"
+],
+"wm micro 4": [
+"3 for ECON 101",
+"script"
+],
+"wm music 5": [
+"4 for MUSC 201, MUSC 201L",
+"script"
+],
+"wm music 3": [
+"skip MUSC 101, no credits",
+"script"
+],
+"wm phys1 5": [
+"4 for PHYS 107, PHYS 107L",
+"script"
+],
+"wm phys2 5": [
+"4 for PHYS 108, PHYS 108L",
+"script"
+],
+"wm psych 5": [
+"6 for PSYC 201, PSYC 202",
+"script"
+],
+"wm psych 4": [
+"skip PSYC 201, no credits",
+"script"
+],
+"wm spanlit 5": [
+"6 for HISP 207, HISP 208",
+"script"
+],
+"wm spanlit 4": [
+"3 for HISP 207",
+"script"
+],
+"wm spanlit 3": [
+"3 for HISP 202",
+"script"
+],
+"wm stats 4": [
+"3 for MATH 106",
+"script"
+],
+"wm apush 5": [
+"6 for HIST 121, HIST 122",
+"script"
+],
+"wm world 5": [
+"6 for HIST 1XX, HIST 192",
+"script"
+],
+"gmu arthist 3": [
+"3 for ARTH 200",
+"script"
+],
+"gmu arthist 4": [
+"6 for ARTH 200, ARTH 201",
+"script"
+],
+"gmu art2d 3": [
+"3 for AVT elective",
+"script"
+],
+"gmu art2d 4": [
+"3 for AVT 104",
+"script"
+],
+"gmu art3d 3": [
+"3 for AVT elective",
+"script"
+],
+"gmu art3d 4": [
+"3 for AVT 105",
+"script"
+],
+"gmu draw 3": [
+"3 for AVT elective",
+"script"
+],
+"gmu draw 4": [
+"3 for AVT 222",
+"script"
+],
+"gmu music 3": [
+"3 for MUSI 100",
+"script"
+],
+"gmu music 5": [
+"3 for MUSI 115",
+"script"
+],
+"gmu afam 3": [
+"3 for AFAM elective",
+"script"
+],
+"gmu euro 3": [
+"3 for HIST 100",
+"script"
+],
+"gmu euro 4": [
+"6 for HIST 100, HIST L388",
+"script"
+],
+"gmu hug 3": [
+"3 for GGS 103",
+"script"
+],
+"gmu hug 4": [
+"6 for GGS 101, GGS 103",
+"script"
+],
+"gmu macro 3": [
+"3 for ECON elective",
+"script"
+],
+"gmu macro 4": [
+"3 for ECON 104",
+"script"
+],
+"gmu micro 3": [
+"3 for ECON elective",
+"script"
+],
+"gmu micro 4": [
+"3 for ECON 103",
+"script"
+],
+"gmu psych 3": [
+"3 for PSYC 100",
+"script"
+],
+"gmu apush 3": [
+"3 for HIST 121",
+"script"
+],
+"gmu apush 4": [
+"6 for HIST 121, HIST 122",
+"script"
+],
+"gmu world 3": [
+"3 for HIST 125",
+"script"
+],
+"gmu world 4": [
+"6 for HIST 125, HIST L387",
+"script"
+],
+"gmu calcab 3": [
+"3 for MATH 123",
+"script"
+],
+"gmu calcab 4": [
+"4 for MATH 113",
+"script"
+],
+"gmu calcbc 3": [
+"3 for MATH 123",
+"script"
+],
+"gmu calcbc 4": [
+"8 for MATH 113, MATH 114",
+"script"
+],
+"gmu csa 3": [
+"4 for CS 108",
+"script"
+],
+"gmu csa 4": [
+"4 for CS 112",
+"script"
+],
+"gmu csp 3": [
+"3 for CS Elective",
+"script"
+],
+"gmu csp 4": [
+"3 for CS 100",
+"script"
+],
+"gmu precalc 3": [
+"3 for MATH 103T",
+"script"
+],
+"gmu precalc 4": [
+"4 for MATH 105",
+"script"
+],
+"gmu stats 3": [
+"3 for STAT 105T",
+"script"
+],
+"gmu stats 4": [
+"3 for STAT 250",
+"script"
+],
+"gmu bio 3": [
+"3 for BIOL 103",
+"script"
+],
+"gmu bio 4": [
+"4 for BIOL 103, BIOL 105",
+"script"
+],
+"gmu bio 5": [
+"8 for BIOL 103, BIOL 105, BIOL 102",
+"script"
+],
+"gmu chem 3": [
+"4 for CHEM 103",
+"script"
+],
+"gmu chem 4": [
+"4 for CHEM 211, CHEM 213",
+"script"
+],
+"gmu env 3": [
+"4 for EVPP 108, EVPP 109",
+"script"
+],
+"gmu env 4": [
+"8 for EVPP 108, EVPP 109, EVPP 112, EVPP 113",
+"script"
+],
+"gmu phys1 3": [
+"4 for PHYS 103",
+"script"
+],
+"gmu phys1 4": [
+"4 for PHYS 243, PHYS 244",
+"script"
+],
+"gmu phys2 3": [
+"4 for PHYS 104",
+"script"
+],
+"gmu phys2 4": [
+"4 for PHYS 245, PHYS 246",
+"script"
+],
+"gmu chinese 3": [
+"6 for CHIN 110",
+"script"
+],
+"gmu chinese 4": [
+"9 for CHIN 110, CHIN 201",
+"script"
+],
+"gmu chinese 5": [
+"12 for CHIN 110, CHIN 201, CHIN 202",
+"script"
+],
+"gmu italian 3": [
+"6 for ITAL 110",
+"script"
+],
+"gmu italian 4": [
+"9 for ITAL 110, ITAL 201",
+"script"
+],
+"gmu italian 5": [
+"12 for ITAL 110, ITAL 201, ITAL 202",
+"script"
+],
+"gmu japanese 3": [
+"6 for JAPA 110",
+"script"
+],
+"gmu japanese 4": [
+"9 for JAPA 110, JAPA 201",
+"script"
+],
+"gmu japanese 5": [
+"12 for JAPA 110, JAPA 201, JAPA 202",
+"script"
+],
+"gmu latin 3": [
+"6 for LATN 101, LATN 102",
+"script"
+],
+"gmu latin 4": [
+"9 for LATN 101, LATN 102, LATN 201",
+"script"
+],
+"gmu latin 5": [
+"12 for LATN 101, LATN 102, LATN 201, LATN 202",
+"script"
+],
+"gmu spanlit 3": [
+"3 for SPAN L488",
+"script"
+],
+"jmu art2d 4": [
+"3 for FDS 102",
+"script"
+],
+"jmu art3d 4": [
+"3 for ART 000",
+"script"
+],
+"jmu afam 4": [
+"3 for GNED 142",
+"script"
+],
+"jmu afam 3": [
+"2 for AAAD 000",
+"script"
+],
+"jmu arthist 4": [
+"3 for ARTH 206",
+"script"
+],
+"jmu bio 4": [
+"8 for BIO 140, BIO 140L, BIO 150, BIO 150L",
+"script"
+],
+"jmu bio 3": [
+"4 for BIO 140, BIO 140L",
+"script"
+],
+"jmu calcab 4": [
+"4 for MATH 235",
+"script"
+],
+"jmu calcab 3": [
+"3 for MATH 205",
+"script"
+],
+"jmu calcbc 4": [
+"8 for MATH 235, MATH 236",
+"script"
+],
+"jmu chem 4": [
+"6 for CHEM 131, CHEM 132",
+"script"
+],
+"jmu chem 3": [
+"4 for CHEM 120",
+"script"
+],
+"jmu chinese 5": [
+"3 for CHIN 300-level",
+"script"
+],
+"jmu chinese 4": [
+"3 for CHIN 232",
+"script"
+],
+"jmu chinese 3": [
+"3 for CHIN 231",
+"script"
+],
+"jmu csa 5": [
+"3 for CS 149",
+"script"
+],
+"jmu csa 3": [
+"3 for CS 000",
+"script"
+],
+"jmu csp 3": [
+"3 for CS 000",
+"script"
+],
+"jmu draw 4": [
+"3 for ART 000",
+"script"
+],
+"jmu micro 4": [
+"3 for ECON 201",
+"script"
+],
+"jmu macro 4": [
+"3 for ECON 200",
+"script"
+],
+"jmu env 3": [
+"4 for ENVT 101",
+"script"
+],
+"jmu hug 3": [
+"3 for GEOG 200",
+"script"
+],
+"jmu euro 3": [
+"3 for HIST 000",
+"script"
+],
+"jmu apush 4": [
+"4 for HIST 225",
+"script"
+],
+"jmu world 4": [
+"3 for HIST 102",
+"script"
+],
+"jmu italian 5": [
+"3 for ITAL 300-level",
+"script"
+],
+"jmu italian 4": [
+"3 for ITAL 232",
+"script"
+],
+"jmu italian 3": [
+"3 for ITAL 231",
+"script"
+],
+"jmu japanese 5": [
+"3 for JAPN 300-level",
+"script"
+],
+"jmu japanese 4": [
+"3 for JAPN 232",
+"script"
+],
+"jmu japanese 3": [
+"3 for JAPN 231",
+"script"
+],
+"jmu latin 4": [
+"3 for LAT 232",
+"script"
+],
+"jmu latin 3": [
+"3 for LAT 231",
+"script"
+],
+"jmu phys1 3": [
+"4 for PHYS 140, PHYS 140L",
+"script"
+],
+"jmu phys2 3": [
+"4 for PHYS 150, PHYS 150L",
+"script"
+],
+"jmu precalc 3": [
+"3 for MATH 155",
+"script"
+],
+"jmu psych 4": [
+"3 for PSYC 101",
+"script"
+],
+"jmu spanlit 5": [
+"3 for SPAN 300-level",
+"script"
+],
+"jmu spanlit 4": [
+"3 for SPAN 232",
+"script"
+],
+"jmu spanlit 3": [
+"3 for SPAN 231",
+"script"
+],
+"jmu stats 3": [
+"3 for MATH 220",
+"script"
+],
+"vcu afam 3": [
+"3 for AFAM 111",
+"script"
+],
+"vcu arthist 3": [
+"6 for ARTH 103, ARTH 104",
+"script"
+],
+"vcu draw 4": [
+"1 for ARTF 139",
+"script"
+],
+"vcu art2d 4": [
+"1 for ARTF 139",
+"script"
+],
+"vcu art3d 4": [
+"1 for ARTF 139",
+"script"
+],
+"vcu bio 3": [
+"4 for BIOL 101, BIOZ 101",
+"script"
+],
+"vcu bio 4": [
+"4 for BIOL 152, BIOZ 152",
+"script"
+],
+"vcu bio 5": [
+"8 for BIOL 151, BIOZ 151, BIOL 152, BIOZ 152",
+"script"
+],
+"vcu calcab 3": [
+"4 for MATH 200",
+"script"
+],
+"vcu calcbc 3": [
+"4 for MATH 200",
+"script"
+],
+"vcu calcbc 4": [
+"8 for MATH 200, MATH 201",
+"script"
+],
+"vcu chem 3": [
+"4 for CHEM 101, CHEZ 101",
+"script"
+],
+"vcu chem 5": [
+"8 for CHEM 101, CHEZ 101, CHEM 102, CHEZ 102",
+"script"
+],
+"vcu chinese 3": [
+"3 for FRLG 101",
+"script"
+],
+"vcu chinese 4": [
+"6 for CHIN 201, CHIN 202",
+"script"
+],
+"vcu csa 3": [
+"4 for CMSC 254",
+"script"
+],
+"vcu csa 4": [
+"4 for CMSC 255",
+"script"
+],
+"vcu csp 3": [
+"3 for CMSC 1XX",
+"script"
+],
+"vcu csp 4": [
+"4 for CMSC 254",
+"script"
+],
+"vcu macro 3": [
+"3 for ECON 211",
+"script"
+],
+"vcu micro 3": [
+"3 for ECON 210",
+"script"
+],
+"vcu env 3": [
+"3 for BIOL 103",
+"script"
+],
+"vcu euro 3": [
+"6 for HIST 101, HIST 102",
+"script"
+],
+"vcu hug 3": [
+"3 for URSP 102",
+"script"
+],
+"vcu italian 3": [
+"3 for ITAL 102",
+"script"
+],
+"vcu italian 4": [
+"6 for ITAL 201, ITAL 202",
+"script"
+],
+"vcu italian 5": [
+"6 for ITAL 202, ITAL 3XX",
+"script"
+],
+"vcu japanese 3": [
+"3 for FRLG 101",
+"script"
+],
+"vcu japanese 4": [
+"6 for FRLG 201, FRLG 202",
+"script"
+],
+"vcu latin 3": [
+"3 for LATN 201",
+"script"
+],
+"vcu music 3": [
+"2 for MHIS 115",
+"script"
+],
+"vcu phys1 3": [
+"4 for PHYS 201",
+"script"
+],
+"vcu phys2 3": [
+"4 for PHYS 202",
+"script"
+],
+"vcu psych 3": [
+"4 for PSYC 101",
+"script"
+],
+"vcu precalc 3": [
+"4 for MATH 151",
+"script"
+],
+"vcu spanlit 3": [
+"3 for SPAN 202",
+"script"
+],
+"vcu spanlit 4": [
+"3 for SPAN 330",
+"script"
+],
+"vcu spanlit 5": [
+"6 for SPAN 330, SPAN 331",
+"script"
+],
+"vcu stats 3": [
+"3 for STAT 210",
+"script"
+],
+"vcu apush 3": [
+"6 for HIST 103, HIST 104",
+"script"
+],
+"vcu world 3": [
+"6 for HIST 1XX",
+"script"
+],
+"uva afam 4": [
+"3 for AAS 1000T",
+"ai"
+],
+"uva draw 4": [
+"3 for ARTS 1000T",
+"ai"
+],
+"uva art2d 4": [
+"3 for ARTS 1000T",
+"ai"
+],
+"uva art3d 4": [
+"3 for ARTS 1000T",
+"ai"
+],
+"uva arthist 4": [
+"3 for ARTH 1000T",
+"ai"
+],
+"uva arthist 5": [
+"4 for ARTH 1051",
+"ai"
+],
+"uva bio 4": [
+"6 for BIOL 1000T",
+"ai"
+],
+"uva bio 5": [
+"8 for BIOL 2100, BIOL 2200",
+"ai"
+],
+"uva chem 4": [
+"6 for CHEM 1410, CHEM 1420",
+"ai"
+],
+"uva chinese 4": [
+"4 for CHIN 2010",
+"ai"
+],
+"uva chinese 5": [
+"8 for CHIN 2010, CHIN 2020",
+"ai"
+],
+"uva csa 4": [
+"3 for CS 1110",
+"ai"
+],
+"uva csp 3": [
+"3 for CS 1010",
+"ai"
+],
+"uva micro 4": [
+"3 for ECON 1000T",
+"ai"
+],
+"uva micro 5": [
+"3 for ECON 2010",
+"ai"
+],
+"uva macro 4": [
+"3 for ECON 1000T",
+"ai"
+],
+"uva macro 5": [
+"3 for ECON 2020",
+"ai"
+],
+"uva lang 4": [
+"3 for ENWR 1000T",
+"ai"
+],
+"uva lit 4": [
+"3 for ENGL 1000T",
+"ai"
+],
+"uva env 4": [
+"3 for EVSC 1010",
+"ai"
+],
+"uva french 3": [
+"skip FREN 2020, no credits",
+"ai"
+],
+"uva french 4": [
+"3 for FREN 3031",
+"ai"
+],
+"uva german 4": [
+"3 for GERM 2010",
+"ai"
+],
+"uva german 5": [
+"6 for GERM 2010, GERM 2020",
+"ai"
+],
+"uva usgov 4": [
+"3 for PLAP 1000T",
+"ai"
+],
+"uva compgov 4": [
+"3 for PLCP 1000T",
+"ai"
+],
+"uva apush 4": [
+"3 for HIST 1000T",
+"ai"
+],
+"uva euro 4": [
+"3 for HIST 1000T",
+"ai"
+],
+"uva world 4": [
+"3 for HIST 1000T",
+"ai"
+],
+"uva hug None": [
+"no credit",
+"ai"
+],
+"uva italian 4": [
+"6 for ITAL 2010, ITAL 2020",
+"ai"
+],
+"uva japanese 4": [
+"4 for JAPN 1000T",
+"ai"
+],
+"uva latin 4": [
+"3 for LATI 3000T",
+"ai"
+],
+"uva calcab 4 arts": [
+"4 for MATH 1310",
+"ai"
+],
+"uva calcbc 4 arts": [
+"8 for MATH 1310, MATH 1320",
+"ai"
+],
+"uva calcab 5 engineering": [
+"3 for APMA 1090",
+"ai"
+],
+"uva calcbc 4 engineering": [
+"3 for APMA 1090",
+"ai"
+],
+"uva calcbc 5 engineering": [
+"7 for APMA 1090, APMA 1110",
+"ai"
+],
+"uva music 4": [
+"3 for MUSI 2000T",
+"ai"
+],
+"uva phys1 4 arts": [
+"3 for PHYS 1000T",
+"ai"
+],
+"uva phys2 4 arts": [
+"3 for PHYS 1000T",
+"ai"
+],
+"uva phys1 4 engineering": [
+"1 for PHYS 1429",
+"ai"
+],
+"uva phys2 4 engineering": [
+"1 for PHYS 2419",
+"ai"
+],
+"uva physcm 4": [
+"3 for PHYS 1425",
+"ai"
+],
+"uva physcem 4": [
+"3 for PHYS 2415",
+"ai"
+],
+"uva psych 3": [
+"3 for PSYC 1010",
+"ai"
+],
+"uva spanlang 4": [
+"6 for SPAN 2010, SPAN 2020",
+"ai"
+],
+"uva spanlit 4": [
+"6 for SPAN 2010, SPAN 2020",
+"ai"
+],
+"uva stats 4 arts": [
+"3 for STAT 1120",
+"ai"
+],
+"uva stats 5 arts": [
+"4 for STAT 2120",
+"ai"
+],
+"uva ib_art 7": [
+"3 for ARTS 1000T",
+"ai"
+],
+"uva ib_bio 6": [
+"8 for BIOL 2100, BIOL 2200",
+"ai"
+],
+"uva ib_bus 6": [
+"3 for COMM 1800",
+"ai"
+],
+"uva ib_chem 5": [
+"6 for CHEM 1410, CHEM 1420",
+"ai"
+],
+"uva ib_cs 5": [
+"3 for CS 1110",
+"ai"
+],
+"uva ib_cs 6": [
+"7 for CS 1110, CS 2100",
+"ai"
+],
+"uva ib_econ 5": [
+"6 for ECON 2010, ECON 2020",
+"ai"
+],
+"uva ib_englit 5": [
+"3 for ENGL 1000T",
+"ai"
+],
+"uva ib_eng 5": [
+"3 for ENGL 1000T",
+"ai"
+],
+"uva ib_frenb 5": [
+"3 for FREN 2010",
+"ai"
+],
+"uva ib_frenb 7": [
+"6 for FREN 2010, FREN 2020",
+"ai"
+],
+"uva ib_geo 5": [
+"3 for EVSC 1000T",
+"ai"
+],
+"uva ib_mathaa 5 engineering": [
+"3 for APMA 1090",
+"ai"
+],
+"uva ib_phil 6": [
+"3 for PHIL 1000T",
+"ai"
+],
+"uva ib_phys 5": [
+"8 for PHYS 2010, PHYS 2020",
+"ai"
+],
+"uva ib_psych 4": [
+"3 for PSYC 1010",
+"ai"
+],
+"uva ib_anth 5": [
+"3 for ANTH 1010",
+"ai"
+],
+"uva ib_spanb 5": [
+"3 for SPAN 2010",
+"ai"
+],
+"uva ib_spanb 7": [
+"6 for SPAN 2010, SPAN 2020",
+"ai"
+]
+}
