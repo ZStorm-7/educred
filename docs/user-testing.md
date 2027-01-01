@@ -11,6 +11,9 @@ Give them the link and say: "Pretend you're planning your classes. Think out lou
 3. Ask: "Would you trust it? What would make you trust it more?"
 4. Ask them to find out why one class was left out.
 5. If they live in Virginia, ask: "Which credits do you still need for your diploma?"
+6. Say "Find where you'd see what college costs." Do they use the tabs or "All pages"?
+7. Point to the garden: "What do you think this shows?" Don't explain it first.
+8. Ask if the sounds and movement help or get in the way.
 
 Write down where they stopped, what they misread, and one thing they'd change. Don't write down full names, grades or scores.
 
@@ -21,6 +24,7 @@ Write down where they stopped, what they misread, and one thing they'd change. D
 3. Are the classes and grades listed for your school correct?
 4. Would you want students to bring the printed summary to a meeting? What's missing from it?
 5. Is our middle school math advice right?
+6. Open "For your counselor". Are these the right questions to bring to a meeting?
 
 ## Feedback form (for Formaloo)
 
