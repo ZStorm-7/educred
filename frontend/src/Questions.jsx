@@ -305,6 +305,8 @@ function Others({ profile, change }) {
   }, matchKey);
   const freshMatches = (matches.data ?? []).filter((c) => !profile.colleges.some((m) => m.id === c.id));
   const requestMatchesCurrent = requested && matchSat === requested.sat && profile.state === requested.state;
+  // A college already shown as a score match isn't listed again under the state ideas
+  const matched = new Set(requestMatchesCurrent && !matches.busy && !matches.error ? freshMatches.map((c) => c.id) : []);
   const submitMatch = (e) => {
     e.preventDefault();
     if (matchSat == null) return;
@@ -339,7 +341,7 @@ function Others({ profile, change }) {
           <option value="">Choose a state</option>{STATES.map((s) => <option key={s}>{s}</option>)}
         </select>
         {profile.state && (fresh.length > 0
-          ? <><div className="chips">{fresh.map((c) => (
+          ? <><div className="chips">{fresh.filter((c) => !matched.has(c.id)).map((c) => (
               <button key={c.id} type="button" onClick={() => change(add(profile, c, group))}>
                 {shortName(c.name)} <span>{percent(c.admission_rate)}</span></button>))}</div>
             <p className="hint">Sorted by admission rate only. Your own grades matter too, so ask your counselor.</p></>
