@@ -166,7 +166,7 @@ def major(cip: str):
 @app.get("/api/catalog")
 def catalog():
     covered = [{k: c[k] for k in ("id", "key", "name", "short", "policy_year", "source_url", "has_ib", "checked_on")}
-                | {"rules": len(c["rows"]), "verified": sum(r["verified"] for r in c["rows"])}
+                | {"rules": len(c["rows"]), "verified": sum(r["verified"] for r in c["rows"]), "state": BY_ID[c["id"]]["state"]}
                for c in planner.CREDIT["colleges"]]
     return {**planner.CATALOG, "covered": covered, "virginia": VIRGINIA,
             "feedback": feedback_form()}

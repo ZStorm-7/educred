@@ -1,4 +1,5 @@
 import { Out } from "./ui.jsx";
+import Faq from "./Faq.jsx";
 
 const WORDS = [
   ["AP", "Advanced Placement. A college-level class in high school with an exam in May, scored 1 to 5."],
@@ -14,9 +15,10 @@ const WORDS = [
   ["FAFSA", "The form families fill out in grade 12 to get money for college."],
 ];
 
-export default function How({ catalog }) {
+export default function How({ catalog, tab }) {
   const count = (key) => catalog.covered.reduce((sum, c) => sum + c[key], 0);
   const checked = count("verified");
+  if (tab === "faq") return <div className="how"><Faq catalog={catalog} heading="h1" /></div>;
   return (
     <div className="how">
       <div className="page-head"><div><h1>How Educred works</h1>

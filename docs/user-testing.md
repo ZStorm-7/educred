@@ -2,6 +2,12 @@
 
 Goal: 5 or more students and one counselor by January 5. Write down what they say, even if it's bad. "We changed this because a student got stuck" is stronger than "everyone liked it."
 
+## A message to invite testers
+
+Send it yourself, and change anything that doesn't sound like you.
+
+> We made a free class planner for middle and high school students. Could you try it for 10 minutes and tell us what's confusing? https://educred.deployxa.online
+
 ## With a student (10 minutes)
 
 Give them the link and say: "Pretend you're planning your classes. Think out loud. I can't help you." Then watch and stay quiet.

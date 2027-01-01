@@ -1,11 +1,13 @@
 import { useEffect, useRef } from "react";
-import { EXAMPLE, shortName } from "./profile.js";
+import { EXAMPLE } from "./profile.js";
 import { Logo, Out } from "./ui.jsx";
 import { Schedule, usePlan } from "./Plan.jsx";
 import { Edge, Scenery, Seeds, Sides } from "./Plants.jsx";
 import { SplitText, calm, gsap } from "./motion.js";
 import Growth from "./Growth.jsx";
 import HeroSky from "./HeroSky.jsx";
+import CoveredColleges from "./Colleges.jsx";
+import Faq from "./Faq.jsx";
 import Menu, { SoundButton } from "./Menu.jsx";
 
 export default function Home({ catalog, started, onStart, onExample, onContinue }) {
@@ -33,7 +35,9 @@ export default function Home({ catalog, started, onStart, onExample, onContinue 
           </div>
         </section>
 
-        <Covered list={catalog?.covered ?? []} />
+        <CoveredColleges list={catalog?.covered ?? []} />
+
+        <div className="wrap"><Faq catalog={catalog} /></div>
       </main>
       <Edge />
       <footer className="foot"><div className="wrap">
@@ -74,23 +78,6 @@ function Hero({ started, onStart, onExample, onContinue }) {
           <a className="btn soft" href="#/calculator">Open the calculator</a></div>
         <p className="small rise">For grades 6 to 12.</p>
       </div>
-    </section>
-  );
-}
-
-// Whole state systems share one group, so the list stays short
-const GROUPS = [["University of California", /^uc/], ["California State University", /^csu/], ["Florida's public universities", /^florida/]];
-
-function Covered({ list }) {
-  const groups = GROUPS.map(([name, key]) => [name, list.filter((c) => key.test(c.key))]).filter(([, l]) => l.length);
-  const rest = list.filter((c) => !GROUPS.some(([, key]) => key.test(c.key)));
-  const item = (c) => <li key={c.id}><Out href={c.source_url}>{shortName(c.name)}</Out></li>;
-  return (
-    <section className="wrap checked">
-      <h2>{list.length || "Many"} colleges with credit rules</h2>
-      <p>Every rule links to an official page and shows the day we read it. You can add any of 2,649 US colleges, and we'll point you to the rules we don't have yet.</p>
-      <ul>{rest.map(item)}</ul>
-      {groups.map(([name, l]) => <details key={name}><summary>{name} ({l.length} campuses)</summary><ul>{l.map(item)}</ul></details>)}
     </section>
   );
 }
