@@ -12,13 +12,31 @@ export const useCost = (profile) => {
   return useLoad((o) => get(`/api/cost?${query}`, o), query);
 };
 
-export const post = (url, body, options) =>
+const send = (url, body, options) =>
   fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     ...options,
   }).then(read);
+
+// Keeps the last few plans in this browser, so they still open without internet
+const PLANS = "educred-offline";
+const kept = () => { try { return JSON.parse(localStorage.getItem(PLANS)) ?? []; } catch { return []; } };
+export const forgetPlans = () => { try { localStorage.removeItem(PLANS); } catch { /* nothing saved */ } };
+
+export function post(url, body, options) {
+  if (url !== "/api/plan") return send(url, body, options);
+  const key = JSON.stringify(body);
+  return send(url, body, options).then((data) => {
+    try { localStorage.setItem(PLANS, JSON.stringify([[key, data], ...kept().filter(([k]) => k !== key)].slice(0, 4))); } catch { /* full or private */ }
+    return data;
+  }).catch((error) => {
+    const old = error.name !== "AbortError" && kept().find(([k]) => k === key);
+    if (old) return old[1];
+    throw error;
+  });
+}
 
 // Loads something and tells the screen if it is waiting, ready or broken.
 // "key" is text that changes when we need to load again.

@@ -8,6 +8,7 @@ import { Scholarships } from "./Eligibility.jsx";
 import { AidNote, ResidencyNotes, ResidencyPicker } from "./Residency.jsx";
 import { loanChanges, noFederalAid, paysInState, tuitionFor } from "./insights.js";
 import { wordsFor } from "./insightText.js";
+import { CountUp } from "./Art.jsx";
 
 const HEADS = {
   prices: ["College prices, and what credit is worth", "What a year costs at your colleges, what your credit could save, and what graduates earn."],
@@ -24,6 +25,13 @@ export function worth(college, credits, profile) {
   return { tuition, inState: paysInState(college, profile), credits,
     value: tuition == null ? null : Math.round((tuition / YEAR) * credits / 100) * 100,
     semester: tuition != null && credits >= SEMESTER ? Math.round(tuition / 2 / 100) * 100 : null };
+}
+
+function Answer({ rows, profile }) {
+  const best = rows.filter((c) => c.total).map((c) => ({ short: c.total.short, value: worth(c, c.total.useful, profile).value })).sort((a, b) => (b.value ?? 0) - (a.value ?? 0))[0];
+  if (!best?.value) return null;
+  return <div className="answer"><strong><CountUp to={best.value} format={(n) => dollars(Math.round(n / 100) * 100)} /></strong>
+    <p>is about what your credit would cost to buy at {best.short}. It's an estimate, not money in your pocket.</p></div>;
 }
 
 export const examCount = (plan) => plan.years.flatMap((y) => y.classes).filter((c) => c.program === "AP").length;
@@ -60,6 +68,7 @@ export default function Cost({ profile, change, catalog, tab }) {
       <Scholarships profile={profile} /></>}
 
       {!tab && <>
+      <Answer rows={rows} profile={profile} />
       {rows.length > 0 && <YearCosts profile={profile} change={change} rows={rows} checkedOn={cost.data.housing_checked_on} />}
 
       <section><h2>What your credit is worth</h2>

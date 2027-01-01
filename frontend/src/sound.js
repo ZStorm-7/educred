@@ -24,11 +24,28 @@ export function note(frequency, wait = 0, loud = .09) {
   tone.type = "triangle";
   tone.frequency.value = frequency;
   volume.gain.setValueAtTime(0, start);
-  volume.gain.linearRampToValueAtTime(loud, start + .008);
+  volume.gain.linearRampToValueAtTime(Math.max(loud, .001), start + .008);
   volume.gain.exponentialRampToValueAtTime(.001, start + .35);
   tone.connect(volume).connect(audio.destination);
   tone.start(start);
   tone.stop(start + .36);
+}
+
+// A short rustle of leaves when the plan changes
+export function rustle() {
+  if (!on) return;
+  note(SCALE[0], 0, 0);   // wakes the audio
+  if (!audio) return;
+  const length = Math.round(audio.sampleRate * .35), buffer = audio.createBuffer(1, length, audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / length) * Math.PI) * (Math.random() > .6 ? 1 : .2);
+  const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), volume = audio.createGain();
+  source.buffer = buffer;
+  filter.type = "bandpass";
+  filter.frequency.value = 3200;
+  volume.gain.value = .12;
+  source.connect(filter).connect(volume).connect(audio.destination);
+  source.start();
 }
 
 export const play = (name) => { if (on) SOUNDS[name].forEach(([step, wait]) => note(SCALE[step], wait)); };

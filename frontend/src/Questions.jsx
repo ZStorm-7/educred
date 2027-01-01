@@ -6,6 +6,7 @@ import { Scenery, Sides } from "./Plants.jsx";
 import { ResidencyPicker } from "./Residency.jsx";
 import { wordsFor } from "./insightText.js";
 import ScoreFields from "./ScoreFields.jsx";
+import { WateringCan } from "./Art.jsx";
 import Search from "./Search.jsx";
 import { NearColleges, Where } from "./Near.jsx";
 import { Logo, Out } from "./ui.jsx";
@@ -95,6 +96,7 @@ export default function Questions({ profile, change, catalog, onDone }) {
         {profile.finished && <a href="#/plan">Back to my plan</a>}
       </header>
       <section className="wrap" aria-label="Your progress">
+        <WateringCan part={(at + 1) / steps.length} />
         <div className="progress" role="progressbar" aria-label="Questions answered" aria-valuemin={1}
           aria-valuemax={steps.length} aria-valuenow={at + 1}>
           <span style={{ width: `${((at + 1) / steps.length) * 100}%` }} />

@@ -2,7 +2,7 @@
 export const GROUPS = [
   { id: "mine", label: "My plan", pages: [["plan", "My classes", "Your advanced classes, year by year"], ["plan/colleges", "My colleges", "Credit and balance at your list"], ["plan/years", "Four years", "Regular classes and diploma"], ["compare", "Compare", "Saved plans side by side"], ["proof", "Credit rules", "Where each rule comes from"]] },
   { id: "money", label: "Money", pages: [["cost", "College prices", "What each college costs"], ["calculator", "Calculator", "Four years, credits and loans"], ["cost/applying", "Applying", "Fees and fee waivers"], ["cost/aid", "Aid", "Scholarships and residency"]] },
-  { id: "next", label: "Next steps", pages: [["journey", "To-do list", "What to do this year"], ["journey/careers", "Careers", "Jobs that match your major"], ["summary", "Summary", "Print it for your counselor"]] },
+  { id: "next", label: "Next steps", pages: [["journey", "To-do list", "What to do this year"], ["journey/careers", "Careers", "Jobs that match your major"], ["summary", "Summary", "Print it for your counselor"], ["summary/family", "Family view", "Time and money in plain words"], ["summary/counselor", "For your counselor", "The questions to ask"]] },
   { id: "help", label: "Help", pages: [["how", "How it works", "How Educred works"]] },
 ];
 

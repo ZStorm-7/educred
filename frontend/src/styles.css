@@ -439,3 +439,77 @@ a.next strong { display: block; font: 400 23px var(--display); } a.next b { font
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } .vine { display: none; } }
 .foot-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
 .foot .foot-buttons .btn { color: var(--green-dark); }
+
+/* Drawings, answers first, jump buttons and loading shapes */
+.group-art { float: right; color: #33472d; margin: 0 0 8px 16px; }
+.answer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 24px; padding: 20px 24px; background: var(--card); border: 2px solid var(--mint); border-radius: 20px; }
+.answer strong { font: 400 clamp(40px, 7vw, 60px)/1 var(--display); color: var(--green); } .answer p { flex: 1 1 260px; }
+.subject { flex: none; opacity: .75; } .tile .subject { align-self: flex-end; margin-bottom: -22px; }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 15px; } .jump span { color: var(--soft); }
+.jump button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.jump button:hover { border-color: var(--green); }
+.page h2 { scroll-margin-top: 16px; }
+.skeleton { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.skeleton i { height: 104px; border-radius: 14px; background: linear-gradient(100deg, var(--stone) 30%, var(--card) 50%, var(--stone) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+.loading .waiting { padding: 40px 0 20px; }
+.empty-art { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; } .empty-art .group-art { float: none; margin: 0; } .empty-art p { margin: 8px 0 14px; }
+
+/* Watering can, bee and jars */
+.can { display: block; margin-left: auto; color: #33472d; } .water { fill: #a9cbd2; transform-box: fill-box; transform-origin: bottom; transition: transform .5s cubic-bezier(.3, 1.4, .6, 1); }
+.garden { position: relative; }
+.bee { position: absolute; left: 10%; top: 45%; pointer-events: none; animation: bee 11s ease-in-out 2s infinite; opacity: 0; }
+.wing { fill: rgb(255 255 255 / .8); stroke: #33472d; stroke-width: 1; }
+@keyframes bee { 5% { opacity: 1; } 30% { translate: 25vw -30px; } 55% { translate: 45vw 20px; } 75% { translate: 20vw -10px; opacity: 1; } 95%, 100% { translate: 0 0; opacity: 0; } }
+.actions.no-print { gap: 8px; }
+.gardens { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; } .page .gardens section { margin-top: 24px; }
+.jars ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.jars li { display: grid; justify-items: center; text-align: center; max-width: 140px; } .jars li span { font-size: 15px; color: var(--soft); }
+.jar { display: flex; flex-direction: column-reverse; width: 74px; height: 110px; margin-bottom: 8px; border: 2px solid #33472d; border-top-width: 6px; border-radius: 12px 12px 22px 22px; overflow: hidden; background: var(--card); }
+.jar i { display: block; background: #92ab78; transform-origin: bottom; animation: pour 1s cubic-bezier(.2, .7, .3, 1) backwards; } .jar .fill-a { background: #dfb64f; }
+@keyframes pour { from { scale: 1 0; } }
+
+/* Family and counselor views, undo */
+.big { font: 400 24px/1.3 var(--display); margin-bottom: 8px; }
+.asks { display: grid; gap: 18px; margin-top: 28px; padding-left: 24px; } .asks span { display: block; height: 54px; border-bottom: 1px dashed var(--line); }
+.undo { position: fixed; z-index: 30; left: 50%; bottom: 16px; translate: -50% 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; width: max-content; max-width: calc(100vw - 24px); padding: 12px 18px; background: var(--card); border: 2px solid var(--green); border-radius: 16px; box-shadow: 0 12px 32px rgb(24 34 21 / .25); }
+
+/* Search and progress in the menu */
+.menu-search { display: block; width: 100%; min-height: 48px; padding: 8px 14px; margin-bottom: 12px; border: 2px solid #849079; border-radius: 12px; background: var(--card); }
+.menu-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; }
+.menu-steps a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 15px; }
+.menu-steps b { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--green); border-radius: 50%; font-size: 14px; } .menu-steps .done b { background: var(--green); color: var(--card); }
+
+/* The plants follow the season */
+[data-season="winter"] .seeds i { background: #fff; border-radius: 50%; } [data-season="spring"] .seeds i { background: #f2c7cf; }
+[data-season="summer"] .seeds i { background: #f6e08a; } [data-season="autumn"] .seeds i { background: #d99a55; }
+[data-season="spring"] .plant .petal path:first-child { fill: #f9dde1; } [data-season="summer"] .plant .petal path:first-child { fill: #fbecae; } [data-season="autumn"] .plant .petal path:first-child { fill: #f2cfa0; }
+
+/* Larger text */
+[data-text="large"] body { zoom: 1.15; }
+
+/* The old page fades into the new one */
+::view-transition-old(root) { animation-duration: .18s; } ::view-transition-new(root) { animation-duration: .3s; }
+
+/* Evening colors */
+[data-theme="evening"] { --ground: #182018; --card: #222c20; --ink: #eef2e2; --soft: #c2ccb4; --line: #46543f; --green: #a8d392; --green-dark: #c6e6b4; --mint: #33482b; --pink: #553832; --butter: #4b4224; --sky: #2a4248; --peach: #523c27; --lime: #414b1f; --stone: #364030; --warn: #f3b48c; --sage: #2c3a26; --sage-light: #243020; --cream: #3a4a31; color-scheme: dark; }
+[data-theme="evening"] :is(.btn:not(.soft), .btn:not(.soft):hover, .menu-steps .done b, .skip) { color: #13200f; }
+[data-theme="evening"] :is(.calc-banner) { background: #33482b; color: var(--ink); }
+[data-theme="evening"] :is(.year, .ib) { background: #1f281d; }
+[data-theme="evening"] .scenery { background: var(--ground); }
+[data-theme="evening"] .halo { opacity: .55; }
+[data-theme="evening"] .menu-groups a { background: rgb(0 0 0 / .22); }
+[data-theme="evening"] .toggle button:hover { background: rgb(255 255 255 / .08); }
+[data-theme="evening"] :is(.group-art, .can, .jar) { color: #cfe0bd; border-color: #cfe0bd; }
+[data-theme="evening"] .plant path { stroke: #8aa276; } [data-theme="evening"] :is(.soil) { stroke: #a48d66; }
+[data-theme="evening"] .garden text { fill: var(--ink); }
+
+/* Print only the garden, as a poster */
+@media print {
+  .jump, .group-art, .jars, .bee, .undo { display: none !important; }
+  .garden:not(.poster-this) { display: none; }
+  body.poster .page > *:not(div), body.poster .page > div > *:not(.poster-this) { display: none !important; }
+  body.poster .poster-this { border: 0; text-align: center; } body.poster .poster-this h2 { font-size: 30pt; } body.poster .poster-this svg { max-width: 100% !important; margin-top: 40px; }
+  .asks li { break-inside: avoid; }
+}
+.garden svg.bee { width: 34px; height: 26px; margin: 0; }

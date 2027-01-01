@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { hasExams, number } from "./profile.js";
+import { day, hasExams, number } from "./profile.js";
 import Search from "./Search.jsx";
 import { Failed, Waiting } from "./ui.jsx";
 import { usePlan } from "./Plan.jsx";
+import Garden from "./Garden.jsx";
+import { GroupArt } from "./Art.jsx";
+import { classNames, since } from "./extras.js";
 
 const all = (plan) => [...plan.ib, ...plan.years.flatMap((y) => y.classes)];
 
@@ -22,6 +25,7 @@ export default function Compare({ profile, change, catalog }) {
         onPick={setOther} /></div>
       {a.error || b.error ? <Failed onRetry={() => { a.retry(); b.retry(); }} /> : !a.data || !b.data ? <Waiting text="Making both plans" />
         : <Result a={a.data} b={b.data} mine={mine} other={other.title} same={profile.family === other.family} neither={!hasExams(profile)} />}
+      {a.data && <Capsule profile={profile} change={change} plan={a.data} mine={mine} />}
       <Saved profile={profile} change={change} />
     </>
   );
@@ -38,6 +42,7 @@ function Result({ a, b, mine, other, same, neither }) {
   return (
     <>
       {same && <p className="fact">These two majors are in the same subject family, so their plans match.</p>}
+      <div className="gardens"><Garden plan={a} title={mine} /><Garden plan={b} title={other} /></div>
       <div className="versus">
         <Column title={`Only for ${mine}`} items={A.filter((c) => !both.includes(c)).map(name)} />
         <Column title="Good for both" items={both.map(name)} tone="c-mint" />
@@ -55,7 +60,7 @@ function Result({ a, b, mine, other, same, neither }) {
 
 function Saved({ profile, change }) {
   const list = profile.versions ?? [];
-  if (!list.length) return <section><h2>Your saved plans</h2><p>Nothing saved yet. Change something on your <a href="#/plan">Plan</a>, then save each version to see them here.</p></section>;
+  if (!list.length) return <section className="empty-art"><GroupArt id="mine" /><div><h2>Your saved plans</h2><p>Nothing saved yet. Change something on your plan, then save each version to see them here.</p><a className="btn soft" href="#/plan">Go to my classes</a></div></section>;
   const colleges = [...new Set(list.flatMap((v) => v.credits.map((c) => c.short)))];
   const credit = (v, short) => { const c = v.credits.find((x) => x.short === short); return c ? `${number(c.semester)} credits` : "Not in this plan"; };
   return (
@@ -65,6 +70,21 @@ function Saved({ profile, change }) {
         <tbody>{list.map((v, i) => <tr key={i}><th scope="row">{v.name}<small>{v.major}</small></th><td data-label="Classes">{v.classes.join(", ")}</td>
           <td data-label="Busiest year">About {v.hours} hours a week</td>{colleges.map((c) => <td key={c} data-label={c}>{credit(v, c)}</td>)}
           <td><button type="button" className="link" aria-label={`Remove ${v.name}`} onClick={() => change({ versions: list.filter((_, j) => j !== i) })}>Remove</button></td></tr>)}</tbody></table></section>
+  );
+}
+
+// Put today's plan away, and see later what changed
+function Capsule({ profile, change, plan, mine }) {
+  const { capsule } = profile, now = classNames(plan);
+  const keep = () => change({ capsule: { date: new Date().toISOString().slice(0, 10), major: mine, classes: now } });
+  const diff = capsule && since(capsule, now);
+  return (
+    <section className="fact"><h2>Time capsule</h2>
+      {!capsule ? <><p>Put today's plan away. Come back next year to see how much you've changed.</p><button type="button" className="btn" onClick={keep}>Bury today's plan</button></>
+        : <><p><strong>Buried on {day(capsule.date)}</strong> for {capsule.major}, with {capsule.classes.length} classes.</p>
+          <p>{diff.added.length || diff.gone.length ? [diff.added.length && `New since then: ${diff.added.join(", ")}.`, diff.gone.length && `No longer there: ${diff.gone.join(", ")}.`].filter(Boolean).join(" ") : "Your plan is still the same."}</p>
+          <div className="btns"><button type="button" className="btn soft" onClick={keep}>Bury a new one</button><button type="button" className="btn soft" onClick={() => change({ capsule: null })}>Remove</button></div></>}
+    </section>
   );
 }
 

@@ -8,7 +8,12 @@ export const Logo = () => (
 export function Waiting({ text = "Working on it" }) {
   const [slow, setSlow] = useState(false);
   useEffect(() => { const t = setTimeout(() => setSlow(true), 4000); return () => clearTimeout(t); }, []);
-  return <p className="waiting" role="status">{text}…{slow && " The server may be waking up. This can take up to a minute."}</p>;
+  return (
+    <div className="loading">
+      <p className="waiting" role="status">{text}…{slow && " The server may be waking up. This can take up to a minute."}</p>
+      <div className="skeleton" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+    </div>
+  );
 }
 
 export const Failed = ({ onRetry }) => (

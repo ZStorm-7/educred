@@ -14,6 +14,7 @@ export const EMPTY = {
   diploma: null, credits: null,   // the Virginia diploma check
   must: [], skip: [],      // classes the student wants to try or leave out
   versions: [],            // up to three saved plans to compare
+  capsule: null,           // a plan put away to look back on later
   residency: "",           // optional: resident, outstate, visa or intl. Never sent or put in a link
   sat: true, otherFee: null, travel: false, travelCost: null,   // the Cost page. null means "use our guess"
   near: null,              // a rounded location, if the student shared it. Never put in a link

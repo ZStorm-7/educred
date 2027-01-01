@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { GroupArt } from "./Art.jsx";
+import Jump from "./Jump.jsx";
+import { visit } from "./prefs.js";
+import { calm } from "./motion.js";
 import { countVisit } from "./analytics.js";
-import { get, useLoad } from "./api.js";
+import { forgetPlans, get, useLoad } from "./api.js";
 import { EMPTY, EXAMPLE, load, save } from "./profile.js";
 import { readLink } from "./share.js";
 import { Failed, Logo, Waiting } from "./ui.jsx";
@@ -54,13 +59,18 @@ export default function App() {
   useEffect(() => {
     const move = () => {
       if (place().startsWith("shared/")) { const plan = openShared(); setShared(plan); setGuest(plan); }
-      setWhere(place()); window.scrollTo(0, 0);
+      const show = () => { setWhere(place()); window.scrollTo(0, 0); };
+      // Where the browser can, the old page fades into the new one
+      if (document.startViewTransition && !calm()) document.startViewTransition(() => flushSync(show));
+      else show();
     };
     window.addEventListener("hashchange", move);
     return () => window.removeEventListener("hashchange", move);
   }, []);
   useEffect(() => save(mine), [mine]);
   useEffect(() => countVisit(where), [where]);
+  useEffect(() => visit(findPage(where)?.path), [where]);
+  const [cleared, setCleared] = useState(null);   // the answers just cleared, so it can be undone
   useEffect(() => {   // on a phone the menu scrolls sideways, so bring the open page's tab into view
     for (const tab of document.querySelectorAll(".bar nav [aria-current], .subnav [aria-current]")) {
       tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
@@ -79,16 +89,19 @@ export default function App() {
   const start = () => { setExample(null); go("questions"); };
   const showExample = () => { setExample(EXAMPLE); go("plan"); };
   const startOver = () => {
-    if (window.confirm("Clear all your answers and start over?")) { setMine(EMPTY); setExample(null); go("questions"); }
+    if (window.confirm("Clear all your answers and start over?")) { setCleared(mine); forgetPlans(); setMine(EMPTY); setExample(null); go("home"); }
   };
 
   useEffect(() => {
     document.title = page ? `${page.label} | Educred` : "Educred: class planner for middle and high school students";
   }, [where]);
 
+  const undo = cleared && <div className="undo" role="status"><span>Your answers were cleared.</span>
+    <button type="button" className="btn small-btn" onClick={() => { setMine(cleared); setCleared(null); go("plan"); }}>Undo</button>
+    <button type="button" className="btn soft small-btn" onClick={() => setCleared(null)}>Dismiss</button></div>;
   if (where === "home" || (!page && where !== "questions")) {
-    return <Home catalog={catalog.data} started={mine.finished} onStart={start} onExample={showExample}
-      onContinue={() => { setExample(null); go("plan"); }} />;
+    return <>{undo}<Home catalog={catalog.data} started={mine.finished} onStart={start} onExample={showExample}
+      onContinue={() => { setExample(null); go("plan"); }} /></>;
   }
   if (!catalog.data) {
     return <main className="wrap page">{catalog.error ? <Failed onRetry={catalog.retry} /> : <Waiting />}</main>;
@@ -99,7 +112,7 @@ export default function App() {
   }
 
   const Screen = SCREENS[name];
-  const es = name === "summary" && profile.lang === "es" ? WORDS.es : null;   // the whole page is in Spanish then
+  const es = profile.lang === "es" ? WORDS.es : null;   // the menus follow this; the summary pages are fully translated
   const needsAnswers = !profile.finished && !isOpen(page.path);
   const next = profile.finished ? nextPage(page.path) : null;
   const say = (id, label) => es?.nav[id] ?? label;
@@ -117,7 +130,7 @@ export default function App() {
           <div className="tools">
             <a className="btn soft small-btn quiet" href="#/questions" onClick={() => setExample(null)}>{example || !profile.finished ? es?.begin ?? "Start my plan" : es?.edit ?? "Edit answers"}</a>
             <SoundButton es={es} />
-            <Menu es={es} answered={profile.finished} onEdit={() => setExample(null)} current={page.path} />
+            <Menu lang={profile.lang} onLang={(lang) => change({ lang })} answered={profile.finished} colleges={profile.colleges.length} onEdit={() => setExample(null)} current={page.path} />
           </div>
         </div>
       </header>
@@ -136,6 +149,8 @@ export default function App() {
       <Scenery />
       <Sides quiet />
       <main id="main" key={name} tabIndex={-1} className="wrap page">
+        {!needsAnswers && <GroupArt id={page.group.id} />}
+        {!needsAnswers && <Jump where={page.path} />}
         {needsAnswers ? <NeedsAnswers label={page.label} onStart={start} onExample={() => setExample(EXAMPLE)} />
           : <Screen profile={profile} change={change} catalog={catalog.data} tab={tab} />}
         {next && <a className="next no-print" lang={es ? "es" : undefined} href={`#/${next.path}`}>

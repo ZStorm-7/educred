@@ -10,8 +10,9 @@ import { wordsFor } from "./insightText.js";
 import { virginiaCheck } from "./eligibility.js";
 import { WORDS } from "./words.js";
 import { makeLink } from "./share.js";
+import Family from "./Family.jsx";
 
-export default function Summary({ profile, change, catalog }) {
+export default function Summary({ profile, change, catalog, tab }) {
   const { data: plan, error, retry } = usePlan(profile, catalog);
   const cost = useCost(profile);
   const lang = profile.lang === "es" ? "es" : "en";
@@ -37,6 +38,14 @@ export default function Summary({ profile, change, catalog }) {
     profile.residency === "visa" && more.askResidency,
     profile.transfer && canTransfer(profile) && more.askTransfer,
   ].filter(Boolean);
+  if (tab === "family") return <Family profile={profile} plan={plan} />;
+  if (tab === "counselor") return (
+    <div lang={lang}>
+      <div className="page-head"><div><h1>{w.questions}</h1><p className="lead">{w.grade} {profile.grade}. {profile.major?.title ?? w.families[plan.family.id] ?? plan.family.name}</p></div>
+        <button type="button" className="btn no-print" onClick={() => window.print()}>{w.print}</button></div>
+      <ol className="asks">{ask.map((q) => <li key={q}>{q}<span aria-hidden="true" /></li>)}</ol>
+    </div>
+  );
   return (
     <div className={`summary ${profile.colleges.length > 6 ? "dense" : ""}`} lang={lang}>
       <div className="page-head"><div><h1>{w.title}</h1><p className="lead">{w.lead}</p></div>

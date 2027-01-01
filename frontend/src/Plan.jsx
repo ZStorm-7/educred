@@ -1,9 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { post, useLoad } from "./api.js";
-import { amount, hasExams, isYoung, number, question, shortName } from "./profile.js";
+import { amount, dollars, hasExams, isYoung, number, question, shortName } from "./profile.js";
 import { Flip, calm, gsap } from "./motion.js";
 import Diploma from "./Diploma.jsx";
-import Garden from "./Garden.jsx";
+import Garden, { Jars } from "./Garden.jsx";
+import { CountUp, SubjectIcon } from "./Art.jsx";
+import { rustle } from "./sound.js";
+import { classValue } from "./extras.js";
+import { useCost } from "./api.js";
+import { tuitionFor } from "./insights.js";
 import Strategy, { GpaGuard, Transfer } from "./Strategy.jsx";
 import { Choices, FIT, Failed, Out, Sheet, Waiting, color } from "./ui.jsx";
 import { Colleges } from "./Journey.jsx";
@@ -32,6 +37,7 @@ export default function Plan({ profile, change, catalog, tab }) {
   const exams = hasExams(profile), young = isYoung(profile);
   // Make a change, and remember the old plan and answers
   const act = (changes) => {
+    rustle();
     setBefore({ plan, undo: Object.fromEntries(Object.keys(changes).map((k) => [k, profile[k]])) });
     change(changes);
   };
@@ -45,6 +51,7 @@ export default function Plan({ profile, change, catalog, tab }) {
         <p className="lead">How much credit each one may give you, and whether your list is balanced.</p></div></div>
       {profile.colleges.length === 0 && <div className="empty"><h2>No colleges yet</h2><p>Add the colleges you're curious about. You can change them any time.</p>
         <a className="btn" href="#/questions">Add colleges</a></div>}
+      {exams && plan.totals.length > 0 && cards.length > 0 && <Answer plan={plan} />}
       {exams && plan.totals.length > 0 && cards.length + Object.keys(profile.taken).length > 0 && <Totals plan={plan} />}
       {!young && <Strategy profile={profile} change={change} plan={plan} />}
       {profile.colleges.length > 0 && <Colleges colleges={profile.colleges} profile={profile} />}
@@ -94,7 +101,7 @@ export default function Plan({ profile, change, catalog, tab }) {
 
       {exams && (cards.length > 0 ? <>
         {young && <section><h2>Advanced classes you could take in high school</h2></section>}
-        <Garden plan={plan} onOpen={setOpen} />
+        <Garden plan={plan} onOpen={setOpen} lang={profile.lang} />
         <Schedule plan={plan} onOpen={setOpen} />
         <p className="hint hours-note">Hours are our estimate of homework in a week: 3 for a light class, 5 for a medium one and 7 for a heavy one.
           {profile.saved.length > 0 && ` Your ${profile.saved.length === 1 ? "saved activity" : `${profile.saved.length} saved activities`} could add about ${profile.saved.length * 2} more.`}</p>
@@ -104,6 +111,7 @@ export default function Plan({ profile, change, catalog, tab }) {
           <a className="btn" href="#/questions">Edit my answers</a></div>
       ))}
 
+      {exams && cards.length > 0 && <Jars plan={plan} activities={profile.saved.length} />}
       {exams && <GpaGuard profile={profile} plan={plan} onLeaveOut={leaveOut} />}
       {exams && !young && <Enough plan={plan} profile={profile} change={act} catalog={catalog} />}
 
@@ -219,7 +227,7 @@ export function Schedule({ plan, onOpen, words }) {
   }, [plan]);
   const tile = (c) => (
     <Tile key={c.id} data-flip-id={c.id} {...(onOpen && { type: "button", onClick: () => onOpen(c.id) })} className={`tile ${color(c.subject)}`}>
-      <strong>{c.program} {c.name}</strong><span>{fit[c.fit]}</span>
+      <SubjectIcon subject={c.subject} /><strong>{c.program} {c.name}</strong><span>{fit[c.fit]}</span>
     </Tile>
   );
   return (
@@ -238,6 +246,12 @@ export function Schedule({ plan, onOpen, words }) {
       )}
     </div>
   );
+}
+
+function Answer({ plan }) {
+  const best = [...plan.totals].sort((a, b) => b.semester - a.semester)[0];
+  if (!best.semester) return null;
+  return <div className="answer"><strong><CountUp to={Math.round(best.semester)} /></strong><p>semester credits is the most your plan could earn on your list, at {best.short}.</p></div>;
 }
 
 function Totals({ plan }) {
@@ -297,8 +311,21 @@ function ClassSheet({ card, profile, change, catalog, onClose, onLeaveOut }) {
               : c.kind === "exempt" ? `Lets you skip ${c.courses.join(", ")}. No credits` : c.text}
               {c.note && <small>{c.note}</small>}</span>
             <Out href={c.source_url}>Official page</Out></li>))}</ul></>}
+      {card.colleges.some((c) => c.kind === "credit") && <Value card={card} profile={profile} />}
       <button type="button" className="btn soft leave" onClick={onLeaveOut}>Leave this class out</button>
     </Sheet>
+  );
+}
+
+// The credit one class could give, and what those credits would cost to buy
+function Value({ card, profile }) {
+  const cost = useCost(profile);
+  if (!cost.data) return null;
+  const rows = classValue(card, cost.data.colleges, (c) => tuitionFor(c, profile));
+  return (
+    <div className="fact"><h3>What this one class could be worth</h3>
+      <ul className="plain">{rows.map((r) => <li key={r.id}><strong>{r.short}</strong>{amount(r.credits, r.unit)}{r.money > 0 && `, about ${dollars(r.money)} of tuition`}</li>)}</ul>
+      <p className="hint">An estimate: a year's tuition divided by 30 credits. You only save it if the credit lets you finish early or pay for fewer classes.</p></div>
   );
 }
 
